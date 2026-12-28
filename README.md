@@ -49,5 +49,8 @@ place of every picture in a screen.
 - Pick a licence: there is none yet.
 - Some screens show sentences the original's writers wrote (mission briefings, what a building
   is for). Decide whether they stay; what is committed once stays in the history.
-- `css/`, `js/`, `fonts/` and `tokens/` began as a copy of galius-iv/modern-ui at `c958b84`, which
-  still has its own. One of the two should go.
+
+## modern-ui
+
+`css/`, `js/`, `fonts/` and `tokens/` began as a copy of galius-iv/modern-ui at `c958b84`. Both
+repositories stay, each with its own copy: a change to a shared part that both should have is made in both.
