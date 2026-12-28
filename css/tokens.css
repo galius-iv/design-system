@@ -1,0 +1,93 @@
+/* Design tokens. GENERATED from tokens/tokens.json by tools/build-tokens.mjs: edit the JSON,
+   then `npm run tokens`. Every size is in --u (the scale): 1px on a web page, the window's
+   height times the UI scale in the game. */
+:root {
+  /* scale */
+  --u: 1px; /* The unit every size is a multiple of. 1px on a web page; the game sets it from the window's height times the player's UI scale (css/game-window.css). */
+
+  /* color */
+  --bg: #07090d; /* Behind everything: the page, the space around the map. */
+  --steel-0: #0d1219; /* Panel fill. */
+  --steel-1: #141b25; /* Raised: rows, inputs, plain buttons. */
+  --steel-2: #1d2733; /* Hover. */
+  --steel-3: #2a3646; /* Pressed, selected fill. */
+  --well: #06090d; /* Recessed: text fields, quotes, readouts. */
+  --track: #222c39; /* The empty part of a bar or slider. */
+  --edge: #3a4859; /* Panel and control borders, dividers. */
+  --edge-hi: #6b7d93; /* The lit top edge (bevel) of panels and buttons. */
+  --rivet: #8a97a8; /* The rivets in a riveted panel's corners. */
+  --text: #dde6ef; /* Body text. */
+  --text-dim: #a4b1c0; /* Secondary text: labels, metadata. */
+  --text-faint: #808d9c; /* Quiet text: section titles, hints. 5:1 or better on a panel. */
+  --green: #6ef08e; /* Confirms; the game's list text; input text. */
+  --green-dim: #3c9a57; /* A filled slider, a done step. */
+  --gold: #f3c454; /* Money, credits, medals, notices. */
+  --red: #ff5f56; /* Loss, alerts, destruction. */
+  --blue: #4fb6ff; /* What is selected: rows, tabs, segments; the focus ring. */
+  --cyan: #46e0ff; /* Tactical's interface colour (the default look): edges, lit keys, the selection. The steel look uses blue instead. */
+  --violet: #b98cff; /* Research. */
+  --ok: #57d685; /* A rise, the check mark, a full bar. */
+  --primary-hi: #2c7a49; /* The main action's fill, top. */
+  --primary-lo: #1a5232; /* The main action's fill, bottom. */
+  --primary-edge: #5fcf87; /* The main action's border. */
+  --primary-hover-hi: #34905a;
+  --primary-hover-lo: #1a5232; /* The game keeps the bottom colour on hover. */
+  --danger-hi: #7a2c2c; /* A destructive action's fill, top (Delete, Disband, Quit). */
+  --danger-lo: #521a1a;
+  --danger-edge: #cf5f5f;
+  --danger-hover-hi: #8f3434;
+  --danger-hover-lo: #521a1a;
+  --tactical-text: #d8f6ff; /* Text in the Tactical look. */
+  --tactical-text-dim: #8fc3d2; /* Secondary text. */
+  --tactical-text-faint: #5f8e9c; /* Quiet text, a control that is off. */
+  --tactical-glass-hi: #061c26; /* A glass panel's fill, top. */
+  --tactical-glass-lo: #030c12; /* A glass panel's fill, bottom. */
+  --tactical-card: #031016; /* A picture card's fill, top. */
+  --tactical-field: #000a0e; /* Recessed: fields, the backing of a chosen box. */
+  --tip-bg: rgba(11, 16, 22, .97); /* The tooltip, as the game's modern UI draws it (modern_hud.c): near-black, its edge --edge-hi. The classic UI keeps the original's yellow Balloon Help. */
+  --tip-text: #dde6ef;
+  --panel: rgba(13, 18, 25, .86); /* A floating panel over a picture: a little of it shows through. */
+  --panel-solid: #0d1219; /* An opaque panel. */
+  --scrim: rgba(4, 6, 9, .55); /* Darkens what is behind a dialog. */
+
+  /* motion */
+  --motion-hover-in: 90ms; /* The pointer arrives: a control's glow eases in (about 95% of the way). */
+  --motion-hover-out: 160ms; /* The pointer leaves: the glow eases out. */
+  --motion-press: 50ms; /* A button held down sinks: darker, its edge in the accent. */
+  --motion-flash: 280ms; /* A click let go: a wash over the control and a ring that spreads 6u and fades. */
+  --motion-deny: 450ms; /* A click on a control that is off: a red ring shaken three times, 4u each way. */
+  --motion-deny-why: 1600ms; /* The reason under a refused control: shown, then fading over its last 300ms. */
+  --motion-screen: 200ms; /* Another screen or tab: the last picture fades out over the new one, growing 2.5%. */
+  --motion-count: 450ms; /* A figure that changes counts from the old value to the new. */
+  --motion-delta: 1600ms; /* The change beside a figure that just changed stays this long. */
+  --motion-drawer: 220ms; /* A drawer opened slides in from the right edge (ease-out). */
+  --motion-row: 220ms; /* A list's rows fade and slide in, one after another (a saved game, an event). */
+  --motion-row-stagger: 25ms; /* Between one row's start and the next's. */
+  --motion-pop: 260ms; /* A thing chosen or added pops from 86% (ease-back): a selected tile, a queued unit. */
+  --motion-toast-in: 180ms; /* A toast slides up 10u and fades in. */
+  --motion-toast-out: 200ms; /* A toast taken down slides down 6u and fades out. */
+  --motion-check: 160ms; /* A check box switched: it fills in and its tick draws itself, the short stroke then the long; a segment's highlight slides to the one chosen. */
+  --motion-busy: 1100ms; /* A control whose action is under way is drawn held, a bar a third of its width running along its foot once in this time. */
+  --motion-busy-step: 90ms; /* The working note's ring of eight dots turns a dot in this time. */
+  --motion-banner: 1500ms; /* A new turn's banner: sweeps in over 260ms, holds, sweeps on and out over the last 300ms. */
+  --motion-toast-linger: 1500ms; /* A toast stays this long after the pointer leaves it. */
+  --motion-ease-out: cubic-bezier(.33, 1, .68, 1); /* Every slide, fade and count: a cubic ease-out (mo_out). */
+  --motion-ease-back: cubic-bezier(.34, 1.56, .64, 1); /* A pop: an ease-out that overshoots a little and settles (mo_back). */
+
+  /* font */
+  --font: "Rajdhani", "Bahnschrift", "Roboto Condensed", system-ui, sans-serif; /* Everything, as in the game: Rajdhani, the face OpenDeadlock builds in (css/fonts.css loads the same three files from fonts/). 600 and 700 are its SemiBold, the game's BOLD; 800 is its Bold, the game's HEAVY, for names and figures over a picture. */
+  --mono: "SF Mono", "Consolas", ui-monospace, monospace; /* Code and file paths on the web and in documents only: the game has no mono face, its numbers, keys and fields are Rajdhani. */
+
+  /* size */
+  --fs-xs: calc(11.5 * var(--u)); /* The smallest text there is. */
+  --fs-s: calc(13 * var(--u));
+  --fs-m: calc(15 * var(--u)); /* Body text. */
+  --fs-l: calc(18 * var(--u)); /* Window titles, the main numbers. */
+  --fs-xl: calc(24 * var(--u));
+  --r: calc(8 * var(--u)); /* Corner radius of panels and windows (the game's 8u; Tactical squares every corner). */
+  --r-control: calc(6 * var(--u)); /* Buttons, menu items, cards. */
+  --r-field: calc(4 * var(--u)); /* Text fields, dropdowns, check boxes, key caps, pictures in a row. */
+  --gap: calc(8 * var(--u)); /* Space between things in a row or stack. */
+  --pad: calc(12 * var(--u)); /* Inside a panel's head, body and foot. */
+  --icon: calc(28 * var(--u)); /* A picture's default size (.gi). */
+}

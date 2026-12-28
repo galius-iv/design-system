@@ -1,0 +1,20 @@
+<script type="application/json">
+{
+  "title": "Resource bar",
+  "layer": "game",
+  "css": [".res-bar", ".res", ".res-n", ".credits", ".turn-chip"],
+  "native": ["platform/modern_hud.c:draw_top", "platform/modern_hud_res.c:mh_res_rows"],
+  "about": "Every stock, always, over its change a turn; then credits and the turn.",
+  "screens": ["hud/hud", "hud/hud-settlement"]
+}
+</script>
+<div class="hstack" style="height: var(--bar-h); gap: 8px">
+  <div class="panel res-bar">
+    <div class="res"><span class="gi missing">food</span><span class="res-n"><b class="fig">412</b><small class="delta up">+18</small></span></div>
+    <div class="res"><span class="gi missing">wood</span><span class="res-n"><b class="fig">175</b><small class="delta up">+6</small></span></div>
+    <div class="res"><span class="gi missing">energy</span><span class="res-n"><b class="fig">96</b><small class="delta down">-4</small></span></div>
+    <div class="res"><span class="gi missing">iron</span><span class="res-n"><b class="fig">150</b><small class="delta ">+0</small></span></div>
+  </div>
+  <div class="panel credits">$ 1,246</div>
+  <div class="panel turn-chip">Turn <b>12</b></div>
+</div>

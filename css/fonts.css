@@ -1,0 +1,8 @@
+/* The type: Rajdhani, the three faces OpenDeadlock builds into the program (platform/mfont.c:
+   REG Regular, BOLD SemiBold, HEAVY Bold), from fonts/ (SIL Open Font License, fonts/OFL.txt).
+   600 and 700 are the SemiBold face, the game's BOLD for every label and title; 800 and over
+   are Bold, the game's HEAVY, kept for names and figures over a picture (the native world
+   map's territory names, ringed in black: GALI-295). */
+@font-face { font-family: "Rajdhani"; src: url("../fonts/Rajdhani-Regular.ttf") format("truetype"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("../fonts/Rajdhani-SemiBold.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("../fonts/Rajdhani-Bold.ttf") format("truetype"); font-weight: 800 900; font-display: swap; }

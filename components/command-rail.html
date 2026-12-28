@@ -1,0 +1,22 @@
+<script type="application/json">
+{
+  "title": "Command rail",
+  "layer": "game",
+  "css": [".hud-rail", ".sep"],
+  "native": ["platform/modern_hud.c:mh_button", "platform/modern_hud.c:mh_button_as"],
+  "about": "The commands, sorted by what a button opens: the view, side panels, full screens, Help. No text: the tooltip has the name and the key.",
+  "screens": ["hud/hud", "hud/hud-build"]
+}
+</script>
+<div class="panel hud-rail" style="position: static; transform: none">
+  <button class="btn icon"><span class="gi missing">zoom</span></button>
+  <div class="sep"></div>
+  <button class="btn icon on"><span class="gi missing">build</span></button>
+  <button class="btn icon"><span class="gi missing">army</span></button>
+  <button class="btn icon"><span class="gi missing">tax</span></button>
+  <div class="sep"></div>
+  <button class="btn icon"><span class="gi missing">tech</span></button>
+  <button class="btn icon"><span class="gi missing">ally</span></button>
+  <div class="sep"></div>
+  <button class="btn icon"><span class="gi missing">help</span></button>
+</div>

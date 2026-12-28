@@ -1,0 +1,440 @@
+/* The game's own parts, over the system's components (components.css): the HUD, the drawers,
+   sheets and full windows, cards, queues, the turn banner. A page that is a whole game window
+   also links game-window.css, which scales everything with the window as the game does. */
+:root {
+  --rail-w: calc(52 * var(--u));
+  --bar-h: calc(38 * var(--u));
+}
+
+/* ------------------------------------------------------------------ backdrop */
+.backdrop {
+  position: fixed; inset: 0; z-index: 0;
+  background: #000 center / cover no-repeat;
+  image-rendering: pixelated;
+}
+.backdrop.dim::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
+/* the original's check and X buttons, kept: players know them */
+/* ================================================================ HUD
+   The main interface, as floating panels at the window's edges. */
+.hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.hud > * { pointer-events: auto; position: absolute; }
+
+/* top bar: resources (the original's bottom strip), turn, credits, menu */
+.hud-top {
+  top: var(--gap); left: calc(var(--rail-w) + var(--gap) * 2); right: var(--gap);
+  height: var(--bar-h); display: flex; align-items: center; gap: var(--gap);
+  pointer-events: none;
+}
+.hud-top > * { pointer-events: auto; }
+.res-bar { display: flex; align-items: center; height: 100%; padding: 0 calc(12 * var(--u)); gap: calc(16 * var(--u)); overflow: hidden; }
+.res { display: flex; align-items: center; gap: calc(4 * var(--u)); white-space: nowrap; }
+.res .gi { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.res.zero b { color: var(--text-faint); font-weight: 400; }
+.res.zero .gi { opacity: .5; }
+.res-sep { width: 1px; align-self: stretch; margin: calc(8 * var(--u)) 0; background: var(--edge); flex: none; }
+button.res { background: none; border: 1px solid transparent; border-radius: calc(4 * var(--u)); padding: calc(3 * var(--u)) calc(6 * var(--u)); color: inherit; font: inherit; cursor: pointer; }
+button.res:hover { border-color: var(--edge-hi); background: var(--steel-1); }
+.res b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.res small { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+/* a stock over its change a turn, always (modern_hud.c draw_top, GALI-98, GALI-110: the change
+   red when falling, green when rising, faint at +0); the stock counts when it changes (.fig) */
+.res-n { display: flex; flex-direction: column; line-height: 1.1; }
+.res-n b { font-size: var(--fs-m); }
+.res-n .delta { line-height: 1; }
+.credits { display: flex; align-items: center; gap: calc(6 * var(--u)); height: 100%; padding: 0 calc(12 * var(--u)); color: var(--gold); font-weight: 600; font-size: var(--fs-l); }
+.turn-chip { display: flex; align-items: center; height: 100%; padding: 0 calc(12 * var(--u)); gap: calc(6 * var(--u)); color: var(--text-dim); white-space: nowrap; }
+.turn-chip b { color: var(--text); }
+
+/* command rail: the original's button row */
+.hud-rail {
+  left: var(--gap); top: 50%; transform: translateY(-50%);
+  width: var(--rail-w); display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding: calc(7 * var(--u));
+  align-items: center;
+}
+.hud-rail .sep { width: 70%; height: 1px; background: var(--edge); margin: calc(3 * var(--u)) 0; }
+.hud-rail .btn.icon { width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.hud-rail .btn.icon .gi { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+.hud-rail .btn { position: relative; }
+
+/* the original's button pictures carry their own bevel: show them bare */
+.hud-rail .btn.icon { background: transparent; border-color: transparent; }
+.hud-rail .btn.icon:hover { background: var(--steel-2); }
+.hud-rail .btn.icon.on { background: rgba(79,182,255,.15); }
+/* the game's $ sign: the left end of the credits box picture */
+.gi.dollar { object-fit: cover; object-position: left center; width: calc(14 * var(--u)); }
+/* the Taxes button is the credits box: its $ end is the icon */
+.gi.gi-taxes, .gi.gi-credits { object-fit: cover; object-position: left center; }
+
+/* research ticker */
+.hud-research { display: flex; align-items: center; gap: calc(8 * var(--u)); height: 100%; padding: 0 calc(10 * var(--u)); min-width: calc(200 * var(--u)); cursor: pointer; }
+.hud-research .gi { width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-radius: 3px; }
+.hud-research .bar { width: 100%; margin-top: calc(3 * var(--u)); }
+.hud-research .t { font-size: var(--fs-s); white-space: nowrap; }
+
+/* minimap: the satellite panel */
+.hud-mini { right: var(--gap); bottom: var(--gap); width: calc(200 * var(--u)); padding: calc(5 * var(--u)); }
+.hud-mini .map { aspect-ratio: 1; border-radius: calc(4 * var(--u)); background: #000 center / cover no-repeat; image-rendering: pixelated; position: relative; }
+.hud-mini .tools { display: flex; gap: calc(4 * var(--u)); margin-top: calc(5 * var(--u)); }
+.hud-mini .tools .btn.icon { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+.end-turn {
+  right: var(--gap); bottom: calc(var(--gap) * 1.5 + 200 * var(--u) + 40 * var(--u) + 7 * var(--u)); width: calc(200 * var(--u));
+  min-height: calc(50 * var(--u)); padding: 0 calc(14 * var(--u)); font-size: var(--fs-l); font-weight: 600;
+}
+
+/* the army box: the selected army's picture, View Armies, Destroy */
+.hud-sel { left: calc(var(--rail-w) + var(--gap) * 2); bottom: var(--gap); display: flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(8 * var(--u)); }
+.hud-sel .btn.icon { width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.hud-sel .btn.icon .gi { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+
+/* map labels drawn by the modern renderer over the terrain */
+
+/* ================================================================ screen containers
+   Where a screen's own panel goes. One of: */
+.stage { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.stage > * { pointer-events: auto; }
+
+/* drawer: docks at the right over the map, the map stays live at the left */
+.drawer {
+  position: absolute; top: calc(var(--bar-h) + var(--gap) * 2); bottom: var(--gap); right: var(--gap);
+  width: clamp(calc(360 * var(--u)), 38vw, calc(620 * var(--u)));
+  display: flex; flex-direction: column;
+}
+.drawer.wide { width: clamp(calc(480 * var(--u)), 56vw, calc(980 * var(--u))); }
+/* sheet: centred dialog over a dimmed map */
+.sheet {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(calc(560 * var(--u)), calc(100vw - 2 * var(--gap)));
+  max-height: calc(100vh - 2 * var(--gap));
+  display: flex; flex-direction: column;
+}
+.sheet.wide { width: min(calc(860 * var(--u)), calc(100vw - 2 * var(--gap))); }
+/* full: a whole-window screen (tech tree, diplomacy, battle) keeps the top bar */
+.full {
+  position: absolute; inset: calc(var(--bar-h) + var(--gap) * 2) var(--gap) var(--gap) var(--gap);
+  display: flex; flex-direction: column;
+}
+.full.no-hud { inset: var(--gap); }
+.scrim { position: absolute; inset: 0; background: var(--scrim); }
+
+/* ================================================================ layouts
+   wide: >= 1100 px of width. compact: narrower (half-screen windows, small
+   laptops). portrait: taller than wide (a rotated monitor, a tablet).
+   shell.js sets body[data-layout]; CSS alone would do with media queries, the
+   attribute lets the gallery force one. */
+body[data-layout="compact"] { --rail-w: calc(46 * var(--u)); }
+body[data-layout="compact"] .hud-mini { width: calc(160 * var(--u)); }
+body[data-layout="compact"] .end-turn { width: calc(160 * var(--u)); bottom: calc(var(--gap) * 1.5 + 160 * var(--u) + 40 * var(--u) + 7 * var(--u)); }
+body[data-layout="compact"] .drawer, body[data-layout="compact"] .drawer.wide { width: calc(100vw - var(--rail-w) - var(--gap) * 3); }
+
+body[data-layout="portrait"] { --u: clamp(1px, calc(100vw / 640), 2.4px); }
+body[data-layout="portrait"] .hud-rail {
+  top: auto; bottom: var(--gap); left: var(--gap); right: var(--gap); transform: none;
+  width: auto; flex-direction: row; justify-content: space-between; overflow-x: auto;
+}
+body[data-layout="portrait"] .hud-rail .sep { width: 1px; height: calc(28 * var(--u)); margin: 0; }
+body[data-layout="portrait"] .hud-top { left: var(--gap); }
+body[data-layout="portrait"] .hud-research { display: none; }
+body[data-layout="portrait"] .hud-mini { bottom: calc(var(--gap) * 2 + 52 * var(--u)); width: 32vw; }
+body[data-layout="portrait"] .end-turn { top: calc(var(--bar-h) + var(--gap) * 2); bottom: auto; width: auto; }
+body[data-layout="portrait"] .hud-sel { left: var(--gap); bottom: calc(var(--gap) * 2 + 52 * var(--u)); }
+/* drawers become bottom sheets above the dock */
+body[data-layout="portrait"] .drawer, body[data-layout="portrait"] .drawer.wide {
+  left: var(--gap); right: var(--gap); width: auto;
+  top: 38vh; bottom: calc(var(--gap) * 2 + 52 * var(--u));
+}
+body[data-layout="portrait"][data-hud="world"] .full, body[data-layout="portrait"][data-hud="settlement"] .full { bottom: calc(var(--gap) * 2 + 52 * var(--u)); }
+body[data-layout="portrait"] .full.no-hud { bottom: var(--gap); }
+
+/* ?dock=bottom (shell.js): the rail is a row along the bottom, centred, as the original's
+   console had its buttons; the top bar and the army box take the left edge it leaves, and
+   drawers and full screens stop above the row. Portrait does this already. */
+html[data-dock="bottom"] body:not([data-layout="portrait"]) { --rail-w: 0px; --dock-h: calc(54 * var(--u)); }
+html[data-dock="bottom"] body:not([data-layout="portrait"]) .hud-rail {
+  top: auto; bottom: var(--gap); left: 50%; transform: translateX(-50%); width: auto; flex-direction: row; }
+html[data-dock="bottom"] body:not([data-layout="portrait"]) .hud-rail .sep { width: 1px; height: calc(28 * var(--u)); margin: 0 calc(3 * var(--u)); }
+html[data-dock="bottom"] body:not([data-layout="portrait"]) .hud-top,
+html[data-dock="bottom"] body:not([data-layout="portrait"]) .hud-sel { left: var(--gap); }
+html[data-dock="bottom"] body:not([data-layout="portrait"]):is([data-hud="world"], [data-hud="settlement"]) :is(.drawer:not(.fit), .full:not(.no-hud)) { bottom: calc(var(--gap) * 2 + var(--dock-h)); }
+html[data-dock="bottom"] body:not([data-layout="portrait"]):is([data-hud="world"], [data-hud="settlement"]) .drawer.fit { max-height: calc(100vh - var(--bar-h) - var(--dock-h) - var(--gap) * 4); }
+html[data-dock="bottom"] body[data-layout="compact"] :is(.drawer, .drawer.wide) { width: calc(100vw - var(--gap) * 2); }
+html[data-dock="bottom"] body:not([data-layout="portrait"]) .demo-pill { bottom: auto; top: calc(var(--bar-h) + var(--gap) * 1.2); border-radius: calc(6 * var(--u)); border: 1px solid var(--edge-hi); }
+
+/* responsive helpers for screen content */
+body[data-layout="portrait"] .wide-only, body[data-layout="compact"] .wide-only { display: none !important; }
+body[data-layout="wide"] .narrow-only { display: none !important; }
+
+/* ------------------------------------------------------------------ shared screen parts */
+/* the new-game frame: .fe centred (.fill: the whole window), the step bar that
+   shell.js draws into <div class="fe-steps" data-step="N"> (settings, world, landing
+   site), the footer */
+.fe { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(calc(1320 * var(--u)), calc(100vw - 2 * var(--gap))); max-height: calc(100vh - 2 * var(--gap)); display: flex; flex-direction: column; }
+.fe.fill { left: var(--gap); top: var(--gap); right: var(--gap); bottom: var(--gap); width: auto; max-height: none; transform: none; }
+.fe-steps { display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: var(--fs-s); color: var(--text-faint); }
+.fe-steps .s { display: flex; align-items: center; gap: calc(6 * var(--u)); }
+.fe-steps .s b { display: inline-grid; place-items: center; width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; border: 1px solid var(--edge); font-size: var(--fs-xs); }
+.fe-steps .s.on { color: var(--text); } .fe-steps .s.on b { background: var(--green-dim); border-color: var(--green); color: #fff; }
+.fe-steps .s.done { color: var(--text-dim); } .fe-steps .s.done b { border-color: var(--green-dim); color: var(--green); }
+.fe-steps .line { width: calc(24 * var(--u)); height: 1px; background: var(--edge); }
+body[data-layout="compact"] .fe-steps .s span, body[data-layout="portrait"] .fe-steps .s span { display: none; }
+body[data-layout="compact"] .fe-steps .s.on span, body[data-layout="portrait"] .fe-steps .s.on span { display: inline; }
+.fe-foot { display: flex; align-items: center; gap: var(--gap); padding: calc(10 * var(--u)) var(--pad); border-top: 1px solid var(--edge); }
+.fe-foot .btn { min-height: calc(40 * var(--u)); }
+.fe-foot .btn .gi { width: calc(34 * var(--u)); height: calc(26 * var(--u)); }
+/* an original button picture inside a footer button; footer icons of full screens */
+.foot-img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); image-rendering: pixelated; object-fit: contain; }
+.full > .panel-foot .btn .gi, .full > .panel-head .btn .gi { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+
+/* a race's face cropped from its race film (style="background-image:..."); .big taller */
+.race-face { display: block; flex: none; width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 3px; image-rendering: pixelated; background: #000 50% 40% / 300% auto no-repeat; }
+.race-face.big { width: calc(44 * var(--u)); height: calc(52 * var(--u)); background-size: 260% auto; }
+
+/* picture choice card: a race film still with its name and radio (race, campaign) */
+.pcard { position: relative; border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; cursor: pointer; background: #000; }
+.pcard .f { background: #000 50% 40% / 170% auto no-repeat; image-rendering: pixelated; }
+.pcard .n { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(16 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)); background: linear-gradient(transparent, rgba(0,0,0,.9)); font-weight: 600; display: flex; align-items: center; gap: calc(5 * var(--u)); }
+.pcard .n .radio { padding: 0; }
+/* chosen: a 2px edge in the accent, as m_card_pic (blue; Tactical's cyan) */
+.pcard.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+
+/* a talking head's words: .q the line, .meta / .acts under it */
+.say { background: var(--well); border: 1px solid var(--edge); border-radius: var(--r); padding: calc(10 * var(--u)) calc(12 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.say .q { color: var(--green); font-size: var(--fs-l); line-height: 1.3; }
+.say .meta { margin-top: auto; font-size: var(--fs-xs); color: var(--text-faint); }
+.say .acts { margin-top: auto; display: flex; gap: calc(6 * var(--u)); flex-wrap: wrap; }
+.say .acts .btn { min-height: calc(26 * var(--u)); font-size: var(--fs-s); }
+
+/* requirement lines: .ok met, .col met by the colony's stock, .bad missing */
+.req { display: flex; flex-direction: column; gap: calc(3 * var(--u)); }
+.req > div { display: flex; align-items: center; gap: calc(8 * var(--u)); padding: calc(5 * var(--u)) calc(8 * var(--u)); background: var(--steel-1); border-radius: calc(4 * var(--u)); font-size: var(--fs-s); }
+.req > div .gi { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.req > div .have { margin-left: auto; font-variant-numeric: tabular-nums; font-size: var(--fs-xs); }
+.req .ok { color: var(--green); } .req .col { color: var(--gold); } .req .bad { color: var(--red); }
+
+/* production queue row (.row.qr): unit picture, name, turns */
+.qr { gap: calc(8 * var(--u)); padding: calc(5 * var(--u)) calc(8 * var(--u)); }
+.qr .upic { width: calc(36 * var(--u)); height: calc(36 * var(--u)); display: grid; place-items: center; background: #0a0e14; border-radius: calc(4 * var(--u)); flex: none; }
+.qr .upic img { max-width: calc(30 * var(--u)); max-height: calc(32 * var(--u)); image-rendering: pixelated; }
+.qr .eta { font-size: var(--fs-s); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the ten resources in a row (a building's output, the colony's totals) */
+.resgrid { flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: calc(4 * var(--u)); }
+.resgrid > div { display: flex; flex-direction: column; align-items: center; font-size: var(--fs-xs); line-height: 1.15; min-width: 0; }
+.resgrid img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+.resgrid b { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+body[data-layout="compact"] .resgrid, body[data-layout="portrait"] .resgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: calc(6 * var(--u)); }
+
+/* every resource always shows (DESIGN.md, "Numbers"): where they do not fit in one row,
+   the bar takes two, and everything placed under the bar follows --bar-h */
+body[data-layout="compact"], body[data-layout="portrait"] { --bar-h: calc(62 * var(--u)); }
+body[data-layout="compact"] .res-bar, body[data-layout="portrait"] .res-bar { flex-wrap: wrap; align-content: center; row-gap: calc(4 * var(--u)); column-gap: calc(10 * var(--u)); padding-top: calc(4 * var(--u)); padding-bottom: calc(4 * var(--u)); }
+body[data-layout="compact"] .res .gi, body[data-layout="portrait"] .res .gi { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+
+
+.hud-rail .btn.icon:hover .gi { filter: brightness(1.2); }
+/* a window is read, not looked through: only the HUD's small panels let the map show */
+.drawer, .sheet, .full { background: rgba(13, 18, 25, .96); }
+
+/* a window as tall as what it holds, so the map stays in sight below it */
+body:not([data-layout="portrait"]) .drawer.fit { bottom: auto; max-height: calc(100vh - var(--bar-h) - var(--gap) * 3); }
+/* windows arrive (only in the demo: the gallery and screenshots stay still) */
+/* in the demo, as the game moves (modern_panels.c, modern_motion.c): a drawer slides in from
+   the right edge; another screen comes in under the last picture, which fades out growing
+   2.5% (a cross-document view transition; the game's mo_frame_end) */
+@keyframes win-side { from { translate: calc(100% + var(--gap)) 0; } }
+body[data-demo] .drawer { animation: win-side var(--motion-drawer) var(--motion-ease-out); }
+@keyframes win-up { from { translate: 0 calc(100% + var(--gap)); } }
+body[data-demo][data-layout="portrait"] .drawer { animation-name: win-up; }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: screen-out var(--motion-screen) var(--motion-ease-out) forwards; }
+::view-transition-new(root) { animation: none; }
+@keyframes screen-out { to { opacity: 0; scale: 1.025; } }
+html[data-motion="reduced"]::view-transition-old(root), html[data-motion="off"]::view-transition-old(root) { animation: none; }
+/* ------------------------------------------------------------ the buttons' pictures */
+/* modern-ui's shell.js draws a control with the game's own picture cleaned of its plate (img.ci,
+   assets/clean/, already enlarged: drawn smooth); the game's other pictures (units,
+   buildings, resources) stay img.gi. Sized by height: the pictures are of all widths. */
+img.ci { height: calc(22 * var(--u)); width: auto; max-width: calc(56 * var(--u)); object-fit: contain; flex: none;
+  display: inline-block; vertical-align: middle; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .5)); }
+img.ci.s { height: calc(18 * var(--u)); }
+img.ci.l { height: calc(34 * var(--u)); max-width: calc(80 * var(--u)); }
+img.ci.xl { height: calc(52 * var(--u)); max-width: calc(110 * var(--u)); }
+.hud-rail .btn.icon { width: calc(48 * var(--u)); height: calc(40 * var(--u)); }
+.hud-rail .btn.icon img.ci { width: calc(42 * var(--u)); height: calc(30 * var(--u)); max-width: none; opacity: .9; }
+.hud-rail .btn.icon:hover img.ci, .hud-rail .btn.icon.on img.ci { opacity: 1; }
+.panel-head .win-help img.ci, .panel-head .win-close img.ci { height: calc(18 * var(--u)); width: auto; }
+.btn.icon img.ci { width: calc(34 * var(--u)); height: calc(24 * var(--u)); max-width: none; }
+/* the money box and End Turn's picture are mostly an empty black box: only the $ and the red part */
+img.ci.gi-taxes { object-fit: cover; object-position: left center; width: calc(18 * var(--u)) !important; }
+img.ci.gi-end_turn { object-fit: cover; object-position: right center; width: calc(28 * var(--u)); }
+.btn:disabled img.ci, .btn.disabled img.ci { filter: grayscale(1); opacity: .5; }
+.theme-loading *, .theme-loading *::before, .theme-loading *::after { transition: none !important; }
+
+/* ================================================================ the port's additions on the map HUD
+   (the map HUD and military mockups; each with its issue and opendeadlock.ini setting;
+   the several-line tooltips, incomedetail #235, moraledetail #154, richtooltips #156,
+   are the system's .tip.live) */
+/* hotseat: the main panel's player items by the turn, a race each, checked when that
+   player's turn is done (DrawWhosDone); the human at the computer is named */
+.hud-seats { display: flex; align-items: center; height: 100%; padding: 0 calc(8 * var(--u)); gap: calc(6 * var(--u)); }
+.hud-seats .seat { position: relative; display: flex; align-items: center; gap: calc(5 * var(--u)); padding: calc(2 * var(--u)); border-radius: calc(4 * var(--u)); opacity: .75; }
+.hud-seats .seat .gi { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+.hud-seats .seat.you { opacity: 1; background: rgba(79,182,255,.15); padding-right: calc(7 * var(--u)); }
+.hud-seats .seat b { font-size: var(--fs-s); white-space: nowrap; }
+.hud-seats .seat .ok { position: absolute; right: calc(-3 * var(--u)); bottom: calc(-3 * var(--u)); font-style: normal; font-weight: 700;
+  font-size: var(--fs-xs); line-height: 1; color: var(--ok); text-shadow: 0 0 2px #000, 0 0 3px #000; }
+body[data-layout="portrait"] .hud-seats .seat b { display: none; }
+/* showreach (#184): while units are dragged the satellite map lightens the seen territories
+   they can reach this turn and darkens the other seen ones (an SVG over .hud-mini .map) */
+.hud-mini .map .reach-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.reach-fx .seen { fill: rgba(0,0,0,.5); }
+.reach-fx .can { fill: rgba(255,255,255,.28); }
+/* a game message box over the map (the advisor's word, a Yes/No question): the picture,
+   the text, the answers in the foot */
+.msgbox { width: min(calc(470 * var(--u)), calc(100vw - 2 * var(--gap))); }
+.msgbox .mb-body { display: grid; grid-template-columns: calc(64 * var(--u)) 1fr; gap: calc(14 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u)); align-items: start; }
+.msgbox .mb-body > img { width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: var(--r); border: 1px solid var(--edge-hi); image-rendering: pixelated; }
+.msgbox .txt { color: var(--green); font-size: var(--fs-m); line-height: 1.4; white-space: pre-line; }
+.msgbox .panel-foot { justify-content: flex-end; }
+
+/* ================================================================ the game's toast and hint
+   toasts (on by default; toasts=0 the original's boxes): an OK box that only says why
+   something was refused -- Oolan's advice, Insufficient Funds, Not enough Stuff!... --
+   shows for a few seconds and the game goes on: a building in hand stays in hand. It is
+   the system's .toast (components.css, js/motion.js; shell.js: gameToast({title, text,
+   pic, info})); here only where it goes, as modern_toast.c puts it: centred over the view,
+   20u above its foot -- above the hint while a building is in hand. The hint (.game-hint,
+   the system's .keyhint) is 24u above the foot: "Hold [Shift] while placing to build more",
+   and with Shift held "Placing more: [Right-click] to stop" after a green dot. Neither
+   takes a click; the toast is held while the pointer rests on it. */
+.game-toast, .game-hint { position: fixed; left: 50%; z-index: 60; transform: translateX(-50%); }
+.game-toast { bottom: calc(var(--foot-h, 0px) + 20 * var(--u)); max-width: min(calc(560 * var(--u)), calc(100vw - 16 * var(--u))); }
+.game-hint { bottom: calc(var(--foot-h, 0px) + 24 * var(--u)); pointer-events: none; }
+body:has(.game-hint) .game-toast { bottom: calc(var(--foot-h, 0px) + 78 * var(--u)); }
+/* the main view's foot: the lower HUD (selection, satellite view) leaves the middle free */
+body[data-hud="world"], body[data-hud="settlement"] { --foot-h: calc(var(--gap) * 2); }
+body[data-layout="portrait"] { --foot-h: calc(var(--gap) * 3 + 180 * var(--u)); }
+
+/* ------------------------------------------------------------------ campaign medals
+   The expedition campaign (campaign=expedition; opendeadlock #355, #358, #359): a mission
+   has three objectives, the original goal and two more. Winning it earns a medal: bronze
+   (the goal), silver (and one more), gold (all three). .medal draws it as one star in
+   that metal, <span class="medal gold"><i></i></span>, sized by its font-size; gold also
+   glows. .medal.none is one not won (yet). .medals is a row
+   of counts, <span class="medals"><span class="medal gold"><i></i></span>3 ...</span>.
+   .obj is one objective: a mark (✓ won, ✕ missed, ○ open), what it asks, how far, a bar. */
+.medal { --m1: #e8a36d; --m2: #c27a42; --m3: #5e3013;
+  position: relative; display: inline-block; flex: none; width: 1em; height: 1em; font-size: var(--fs-l); vertical-align: middle; line-height: 1; }
+.medal::before { content: "\2605"; position: absolute; inset: -.25em; display: grid; place-items: center; font-size: 1.2em;
+  background: linear-gradient(160deg, var(--m1), var(--m2) 55%, var(--m3)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 .04em rgba(0,0,0,.9)) drop-shadow(0 .05em .08em rgba(0,0,0,.6)); }
+.medal.silver { --m1: #ffffff; --m2: #b4bec9; --m3: #5b6672; }
+.medal.gold { --m1: #fff3c0; --m2: #f3c454; --m3: #a06c08; }
+.medal.gold::before { filter: drop-shadow(0 0 .04em rgba(0,0,0,.9)) drop-shadow(0 0 .2em rgba(243,196,84,.6)); }
+.medal i { display: none; }
+.medal.none::before { background: none; color: #3a4554; }
+.medals { display: inline-flex; align-items: center; gap: calc(4 * var(--u)); font-variant-numeric: tabular-nums; }
+.medals .medal { font-size: 1.15em; }
+.medals .medal + * { margin-right: calc(4 * var(--u)); }
+.obj { display: grid; grid-template-columns: calc(22 * var(--u)) minmax(0, 1fr) auto; gap: calc(2 * var(--u)) calc(8 * var(--u)); align-items: center; padding: calc(6 * var(--u)) 0; }
+.obj .st { color: #3a4554; font-size: var(--fs-l); text-align: center; line-height: 1; }
+.obj .st::before { content: "\25CB"; }
+.obj.done .st { color: var(--gold); }
+.obj.done .st::before { content: "\2713"; font-weight: 700; }
+.obj.failed .st { color: var(--red); }
+.obj.failed .st::before { content: "\2715"; }
+.obj .k { display: block; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--text-faint); }
+.obj .t { font-weight: 600; }
+.obj.failed .t { color: var(--text-dim); text-decoration: line-through; text-decoration-color: rgba(255,107,94,.6); }
+.obj .v { font-size: var(--fs-s); color: var(--text-dim); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obj.done .v { color: var(--gold); }
+.obj .bar { grid-column: 2 / -1; height: calc(3 * var(--u)); background: var(--track); border-radius: 2px; overflow: hidden; }
+.obj .bar i { display: block; height: 100%; background: var(--blue); }
+.obj.done .bar i { background: var(--gold); }
+.obj .new { font-size: var(--fs-xs); font-weight: 700; color: var(--tip-text); background: var(--gold); border-radius: 99px; padding: 0 calc(6 * var(--u)); margin-left: calc(6 * var(--u)); vertical-align: middle; }
+
+/* ------------------------------------------------------------------ touch
+   html[data-touch] (shell.js: a coarse pointer, or ?touch=1): the system makes every
+   target 44 px (components.css, "touch"); here the rail and the dock grow with them. The
+   layouts are the same: a tablet is the compact layout (1024 x 768) or the wide one
+   (1366 x 1024). */
+html[data-touch]:not([data-dock="bottom"]) body:not([data-layout="portrait"]) { --rail-w: max(58px, calc(52 * var(--u))); }
+html[data-touch][data-dock="bottom"] body:not([data-layout="portrait"]) { --dock-h: max(60px, calc(54 * var(--u))); }
+html[data-touch] .hud-rail { gap: 2px; }
+html[data-touch] .hud-rail .sep { margin: 2px 0; }
+
+/* a drawer's x turns red under the pointer (modern_panels.c); a sheet's stays steel */
+.drawer .panel-head .win-close:hover { background: rgba(255,95,86,.18); }
+
+/* ------------------------------------------------------------------ player list
+   A network game's players above the satellite view (the mockups: above End Turn, which the
+   game draws under the satellite view) (modern_hud.c draw_turn_roster,
+   GALI-170): a row each, no heading, 24u; the name as the lobby had it in the player's
+   colour (--pc: its race's flag colour, lightened a quarter so the blue reads), its race
+   (or "computer") beside it in dim 12u, at the right a green tick once its turn is ended,
+   else a clock. Your row lit. At its foot, 26u, PLAYERS and a chevron that folds the list
+   to the foot (.folded); folded, the foot shows a bar for each player, grey while it plays,
+   its colour once its turn is ended. Nothing else to click. */
+.hud-players { right: var(--gap); width: calc(200 * var(--u)); padding: calc(3 * var(--u)) 0 0; display: flex; flex-direction: column; }
+.hud-players .p { display: flex; align-items: center; gap: calc(8 * var(--u)); height: calc(24 * var(--u)); padding: 0 calc(10 * var(--u)); white-space: nowrap; }
+.hud-players .p.you { background: rgba(255,255,255,.07); }
+.hud-players .p b { font-size: calc(14 * var(--u)); color: var(--pc, var(--text)); overflow: hidden; text-overflow: ellipsis; }
+.hud-players .p small { flex: 1; min-width: 0; font-size: calc(12 * var(--u)); color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; }
+.hud-players .p::after { content: ""; flex: none; margin-left: auto; width: calc(14 * var(--u)); height: calc(14 * var(--u)); border-radius: 50%; box-sizing: border-box;
+  border: max(1px, calc(1.6 * var(--u))) solid var(--text-dim);
+  background: linear-gradient(var(--text-dim), var(--text-dim)) 50% 30% / max(1px, calc(1.4 * var(--u))) 35% no-repeat,
+              linear-gradient(var(--text-dim), var(--text-dim)) 70% 50% / 30% max(1px, calc(1.4 * var(--u))) no-repeat; }
+.hud-players .p.done::after { border: 0; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7l2.8 2.8L10.9 3.9' fill='none' stroke='%2306090d' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.hud-players .foot { display: flex; align-items: center; gap: calc(4 * var(--u)); height: calc(26 * var(--u)); margin: calc(3 * var(--u)) calc(10 * var(--u)) 0; padding: 0;
+  border: 0; border-top: 1px solid var(--edge); font: 600 calc(12 * var(--u))/1 var(--font); color: var(--text-dim); background: none; text-align: left; cursor: pointer; }
+.hud-players .foot > span:first-child { flex: 1; }
+.hud-players .foot i { display: none; width: calc(7 * var(--u)); height: calc(14 * var(--u)); background: #3a4654; box-shadow: inset 0 0 0 1px rgba(0,0,0,.55); }
+.hud-players .foot i.done { background: var(--pc); }
+.hud-players .foot::after { content: ""; width: calc(7 * var(--u)); height: calc(7 * var(--u)); margin: 0 calc(3 * var(--u)) calc(4 * var(--u)) calc(10 * var(--u));
+  border: solid currentColor; border-width: 0 max(1px, calc(1.6 * var(--u))) max(1px, calc(1.6 * var(--u))) 0; rotate: 45deg; }
+.hud-players .foot:hover { color: var(--text); }
+.hud-players.folded { padding-top: 0; }
+.hud-players.folded .p { display: none; }
+.hud-players.folded .foot { border-top: 0; margin-top: 0; }
+.hud-players.folded .foot i { display: block; }
+.hud-players.folded .foot::after { rotate: -135deg; margin-bottom: calc(-4 * var(--u)); }
+
+/* ------------------------------------------------------------------ turn banner
+   A new turn (modern_hud.c turn_banner, GALI-58): "Turn 14" sweeps in across the map's top
+   from the left (260ms), holds, and sweeps on out to the right over its last 300ms; 54u high,
+   24u under the resource bar, a dark band fading out at both ends between two accent
+   lines, the words 26u SemiBold white (lit in Tactical). Not the turn a game starts or is
+   loaded at; none with motion off. */
+.turn-banner { position: fixed; z-index: 15; left: 50%; top: calc(var(--gap) + var(--bar-h) + 24 * var(--u)); translate: -50% 0;
+  height: calc(54 * var(--u)); display: flex; align-items: center; pointer-events: none;
+  font: 600 calc(26 * var(--u))/1 var(--font); color: #fff; white-space: nowrap;
+  background: linear-gradient(90deg, transparent, rgba(2,8,12,.85) calc(80 * var(--u)), rgba(2,8,12,.85) calc(100% - 80 * var(--u)), transparent);
+  padding: 0 calc(120 * var(--u));   /* 40u round the words, 80u of fade each side */
+  border-block: 1px solid; border-image: linear-gradient(90deg, transparent calc(20 * var(--u)), color-mix(in srgb, var(--blue) 70%, transparent) calc(20 * var(--u)) calc(100% - 20 * var(--u)), transparent calc(100% - 20 * var(--u))) 1;
+  animation: turn-banner var(--motion-banner) linear forwards; }
+@keyframes turn-banner {
+  0% { opacity: 0; translate: calc(-50% - 15vw) 0; }
+  17% { opacity: 1; translate: -50% 0; animation-timing-function: linear; }
+  80% { opacity: 1; translate: -50% 0; }
+  100% { opacity: 0; translate: calc(-50% + 15vw) 0; } }
+html[data-motion="off"] .turn-banner, html[data-motion="reduced"] .turn-banner { display: none; }
+
+/* ------------------------------------------------------------------ yield plate
+   What a building in hand would make on the site under the pointer (modern_hud.c
+   mh_site_plate, GALI-122): a pill under its footprint ringed green with a faint green glow,
+   each material's picture (the resource bar's) and its figure a turn, fully staffed. Its
+   height follows the map's zoom, 22 to 34u; the pictures 68% of it, the figures 60% SemiBold. */
+.yield-plate { --h: calc(26 * var(--u)); display: inline-flex; align-items: center; gap: calc(var(--h) * .16); height: var(--h); padding: 0 calc(var(--h) * .3);
+  border-radius: calc(var(--h) / 2); border: max(1px, calc(var(--h) / 14)) solid rgba(110,240,142,.9);
+  background: linear-gradient(rgba(20,27,37,.94), rgba(7,9,13,.94)); box-shadow: 0 0 0 max(1px, calc(var(--h) / 14)) rgba(110,240,142,.22);
+  font: 600 calc(var(--h) * .6)/1 var(--font); color: var(--text); font-variant-numeric: tabular-nums; }
+.yield-plate .gi { width: calc(var(--h) * .68); height: calc(var(--h) * .68); }
+.yield-plate b + .gi { margin-left: calc(var(--h) * .26); }
+
+/* ------------------------------------------------------------------ main menu item (modern_draw.c m_item) */
+.mm-item { display: flex; align-items: center; gap: var(--pad); padding: calc(11 * var(--u)) calc(14 * var(--u)); border-radius: var(--r); cursor: pointer; font-size: calc(19 * var(--u)); font-weight: 600; letter-spacing: .02em;
+  border: 1px solid transparent; color: var(--text); }
+.mm-item:hover, .mm-item.open { background: rgba(29,39,51,.8); border-color: var(--edge); }
+.mm-item .ic { width: calc(6 * var(--u)); align-self: stretch; border-radius: 3px; background: var(--edge); }
+.mm-item.open .ic, .mm-item:hover .ic { background: var(--green); }
+.mm-item .more { margin-left: auto; color: var(--text-faint); font-weight: 400; transition: transform .15s; }
+.mm-item.open .more { transform: rotate(90deg); }

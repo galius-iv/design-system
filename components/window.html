@@ -1,0 +1,22 @@
+<script type="application/json">
+{
+  "title": "Window",
+  "layer": "system",
+  "css": [".panel", ".panel-head", ".panel-body", ".panel-foot", ".section-title"],
+  "native": ["platform/modern_draw.c:m_sheet", "platform/modern_draw.c:m_glass", "platform/modern_draw.c:m_panel"],
+  "about": "A panel with a head, a body and a foot. Head: the title, then the tools, then ? and ✕, always last. Foot: extra actions at the left, Cancel then the one main action at the right; a window that only shows has no foot.",
+  "screens": ["ingame/save", "ingame/exitbox"]
+}
+</script>
+<div class="panel" style="width: 420px">
+  <div class="panel-head">Save Game<span class="grow"></span>
+    <button class="btn ghost win-help" title="Help">?</button><button class="btn ghost win-close" title="Cancel">✕</button></div>
+  <div class="panel-body">
+    <div class="section-title">Saved games</div>
+    <div class="list">
+      <div class="row sel"><span class="grow name green">Human002</span><span class="meta">Turn 12</span></div>
+      <div class="row"><span class="grow name green">Maug001</span><span class="meta">Turn 27</span></div>
+    </div>
+  </div>
+  <div class="panel-foot"><button class="btn danger">Delete</button><span class="grow"></span><button class="btn">Cancel</button><button class="btn primary">Save</button></div>
+</div>

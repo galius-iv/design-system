@@ -1,0 +1,119 @@
+/* Draft A, "Foundry": the original's plated metal, made crisp. Square bolted plates
+   with a hard bevel, engraved headings, chunky raised keys that press in, and numbers in
+   recessed amber and green readouts. The faint horizontal grain is the original's
+   striped plates. */
+:root {
+  --font: "DIN Alternate", "Bahnschrift", "Roboto Condensed", sans-serif;
+  --head: "DIN Condensed", "Bahnschrift Condensed", "Roboto Condensed", sans-serif;
+  --plate: #39424d; --plate-hi: #59636f; --plate-lo: #1c2229;
+  --well: #07090b;
+  --amber: #ffb43a;
+  --edge: #12171c; --edge-hi: #78838f;
+  --blue: #ffb43a;               /* selection: lit amber, not web blue */
+  --r: 0px;
+}
+
+/* plates: grain, a hard bevel, a bolt in each corner */
+.panel, .drawer, .sheet, .full {
+  background:
+    radial-gradient(circle at calc(9 * var(--u)) calc(9 * var(--u)), #c9d0d8 0 calc(1.5 * var(--u)), #4b545e calc(2.2 * var(--u)), #12171c calc(3.2 * var(--u)), transparent calc(3.6 * var(--u))),
+    radial-gradient(circle at calc(100% - 9 * var(--u)) calc(9 * var(--u)), #c9d0d8 0 calc(1.5 * var(--u)), #4b545e calc(2.2 * var(--u)), #12171c calc(3.2 * var(--u)), transparent calc(3.6 * var(--u))),
+    radial-gradient(circle at calc(9 * var(--u)) calc(100% - 9 * var(--u)), #c9d0d8 0 calc(1.5 * var(--u)), #4b545e calc(2.2 * var(--u)), #12171c calc(3.2 * var(--u)), transparent calc(3.6 * var(--u))),
+    radial-gradient(circle at calc(100% - 9 * var(--u)) calc(100% - 9 * var(--u)), #c9d0d8 0 calc(1.5 * var(--u)), #4b545e calc(2.2 * var(--u)), #12171c calc(3.2 * var(--u)), transparent calc(3.6 * var(--u))),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #333b45, #252b33) !important;
+  border: 2px solid #0b0e11 !important; border-radius: 0 !important;
+  box-shadow: inset 2px 2px 0 var(--plate-hi), inset -2px -2px 0 var(--plate-lo), 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.6) !important;
+  backdrop-filter: none !important;
+}
+.panel.riveted::before, .panel.riveted::after { display: none; }
+
+/* window titles: an engraved strip */
+.panel-head {
+  background: linear-gradient(180deg, #232a32, #1a1f25);
+  border-bottom: 2px solid #0b0e11; box-shadow: 0 1px 0 #4a535d;
+  margin: calc(4 * var(--u)) calc(4 * var(--u)) 0; padding-left: calc(16 * var(--u));
+  font: 600 calc(22 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .08em;
+  color: #c7ced6; text-shadow: 0 -1px 0 #000, 0 1px 0 rgba(255,255,255,.12);
+}
+.panel-head .sub { font-family: var(--font); text-transform: none; letter-spacing: 0; text-shadow: none; }
+.section-title { font: 600 calc(15 * var(--u))/1 var(--head); letter-spacing: .14em; color: #8e98a3;
+  text-shadow: 0 -1px 0 #000; display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.section-title::after { content: ""; flex: 1; height: 2px; background: linear-gradient(#0b0e11 50%, #4a535d 50%); }
+.panel-foot { border-top: 2px solid #0b0e11; box-shadow: inset 0 1px 0 #4a535d; }
+
+/* keys: raised metal that presses in */
+.btn {
+  border-radius: 0; border: 2px solid #0b0e11;
+  background: linear-gradient(180deg, #5c6672, #3a424c 55%, #313840);
+  box-shadow: inset 2px 2px 0 #8a95a1, inset -2px -2px 0 #20262c, 0 2px 0 #0b0e11;
+  color: #eef2f5; text-shadow: 0 1px 0 #000;
+  font: 600 calc(17 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .06em;
+}
+.btn:hover { background: linear-gradient(180deg, #6a7480, #46505b 55%, #3a424c); }
+.btn:active { box-shadow: inset 2px 2px 0 #20262c, inset -1px -1px 0 #6c7783; transform: translateY(1px); }
+.btn.primary { background: linear-gradient(180deg, #3d8a4c, #24612f 55%, #1d4f26); box-shadow: inset 2px 2px 0 #79c784, inset -2px -2px 0 #123519, 0 2px 0 #0b0e11; }
+.btn.danger { background:
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.18) 0 calc(5 * var(--u)), transparent calc(5 * var(--u)) calc(10 * var(--u))),
+    linear-gradient(180deg, #9a3a2e, #6c2219); box-shadow: inset 2px 2px 0 #d27a6c, inset -2px -2px 0 #3b0f0a, 0 2px 0 #0b0e11; }
+.btn.on { box-shadow: inset 2px 2px 0 #20262c, inset -1px -1px 0 #6c7783, 0 0 0 2px var(--amber); }
+.btn.ghost, .panel-head .win-help, .panel-head .win-close, .hud-rail .btn.icon { background: transparent; box-shadow: none; border-color: transparent; }
+.hud-rail .btn.icon { background: linear-gradient(180deg, #4a535e, #2e353d); border: 2px solid #0b0e11;
+  box-shadow: inset 2px 2px 0 #77828e, inset -2px -2px 0 #1a1f25; }
+.hud-rail .btn.icon:hover { background: linear-gradient(180deg, #58626e, #363e47); }
+.hud-rail .btn.icon.on { background: linear-gradient(180deg, #2a3038, #1d2227); box-shadow: inset 2px 2px 0 #12161a, 0 0 0 2px var(--amber); }
+.hud-rail .sep { height: 2px; background: linear-gradient(#0b0e11 50%, #4a535d 50%); }
+
+/* recessed wells: rows, inputs, readouts */
+.row, .input, .res-bar .res, .seg > *, .bar, .slider .track {
+  background: var(--well); border-radius: 0;
+  box-shadow: inset 2px 2px 0 #000, inset -1px -1px 0 #3d454f;
+}
+.row { border: 0; margin: 0 calc(2 * var(--u)); }
+.row:hover { background: #0e1216; }
+.row.sel { background: linear-gradient(90deg, rgba(255,180,58,.18), rgba(255,180,58,.04)); box-shadow: inset 0 0 0 2px var(--amber); }
+.res-bar { gap: calc(4 * var(--u)); padding: 0 calc(16 * var(--u)); }
+.res-bar .res { padding: calc(3 * var(--u)) calc(7 * var(--u)); }
+.res b, .credits, .turn-chip b, .num, .stats dd { font-family: var(--mono); color: var(--amber); text-shadow: 0 0 calc(6 * var(--u)) rgba(255,180,58,.45); }
+.credits { color: var(--gold); }
+.bar > i { background: linear-gradient(var(--amber), #c47a10); border-radius: 0; }
+.bar.violet > i { background: linear-gradient(#c79bff, #7c4dd6); } .bar.green > i { background: linear-gradient(#7af08f, #2c9a45); }
+.chip { border-radius: 0; background: var(--well); box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #3d454f; }
+.tab { font: 600 calc(16 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .06em; }
+.tab.on { border-bottom-color: var(--amber); color: var(--amber); }
+.seg > .on, .seg > .on:hover { background: #2a1d07; color: var(--amber); box-shadow: inset 0 0 0 2px var(--amber); }
+.radio::before, .check::before { border-radius: 0; background: var(--well); border: 2px solid #4a535d; }
+.radio.on::before, .check.on::before { background: var(--amber); border-color: #0b0e11; box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--well), 0 0 calc(6 * var(--u)) var(--amber); }
+.portrait { border-radius: 0; border: 2px solid #0b0e11; box-shadow: inset 0 0 0 1px #4a535d; }
+.end-turn { font: 600 calc(26 * var(--u))/1 var(--head); }
+.hud-mini .map { border-radius: 0; box-shadow: inset 0 0 0 2px #000; }
+
+/* main menu: a column of heavy plates; the open item lit amber */
+.mm-cont { border-radius: 0; border: 2px solid #0b0e11;
+  background: linear-gradient(180deg, #2f6b3a, #1d4724); box-shadow: inset 2px 2px 0 #6fbf7c, inset -2px -2px 0 #0f2a14, 0 3px 0 #0b0e11; }
+.mm-cont b { font: 600 calc(24 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .06em; }
+.mm-item { border-radius: 0; border: 2px solid #0b0e11; margin-bottom: calc(2 * var(--u));
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), linear-gradient(180deg, #48515c, #2c333b);
+  box-shadow: inset 2px 2px 0 #7a8591, inset -2px -2px 0 #1a1f25, 0 3px 0 #0b0e11;
+  font: 600 calc(23 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .07em; color: #e4e9ee; text-shadow: 0 -1px 0 #000; }
+.mm-item:hover, .mm-item.open { background: linear-gradient(180deg, #57616d, #353d46); border-color: #0b0e11; }
+.mm-item .ic { width: calc(10 * var(--u)); border-radius: 0; background: #0b0e11; box-shadow: inset 1px 1px 0 #000, 0 1px 0 #5a636d; }
+.mm-item.open .ic, .mm-item:hover .ic { background: var(--amber); box-shadow: 0 0 calc(8 * var(--u)) var(--amber); }
+.mm-sub .c { border-radius: 0; border: 2px solid #0b0e11; background: linear-gradient(180deg, #333b45, #252b33); box-shadow: inset 2px 2px 0 #59636f, inset -2px -2px 0 #1c2229; }
+.mm-sub .c:hover { box-shadow: inset 2px 2px 0 #59636f, inset -2px -2px 0 #1c2229, 0 0 0 2px var(--amber); border-color: #0b0e11; }
+.mm-sub .c img { border-radius: 0; border: 2px solid #0b0e11; }
+.mm-foot .btn { background: linear-gradient(180deg, #5c6672, #3a424c 55%, #313840); }
+.mm-foot .btn.danger { background: repeating-linear-gradient(-45deg, rgba(0,0,0,.18) 0 calc(5 * var(--u)), transparent calc(5 * var(--u)) calc(10 * var(--u))), linear-gradient(180deg, #9a3a2e, #6c2219); }
+
+/* settings: the section list as a column of keys, each setting on its own plate */
+.st-nav { border-right: 2px solid #0b0e11; box-shadow: 1px 0 0 #4a535d; gap: calc(5 * var(--u)); }
+.st-nav a { border-radius: 0; border: 2px solid #0b0e11; background: linear-gradient(180deg, #48515c, #2c333b);
+  box-shadow: inset 2px 2px 0 #7a8591, inset -2px -2px 0 #1a1f25; color: #dfe5ea;
+  font: 600 calc(18 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .06em; }
+.st-nav a.on { background: linear-gradient(180deg, #2a3038, #1d2227); color: var(--amber); box-shadow: inset 2px 2px 0 #12161a, inset 0 0 0 2px var(--amber); }
+.st-sec > h2 { font: 600 calc(26 * var(--u))/1 var(--head); text-transform: uppercase; letter-spacing: .08em; color: #c7ced6; text-shadow: 0 -1px 0 #000, 0 1px 0 rgba(255,255,255,.12); }
+.st-row { border-bottom: 2px solid #0b0e11; box-shadow: 0 1px 0 #3d454f; }
+.st-ui .opt { border-radius: 0; border: 2px solid #0b0e11; background: var(--well); }
+.st-ui .opt.on { box-shadow: 0 0 0 2px var(--amber); }
+.src { border-radius: 0; }
+.check { --check-tick: #0b0e11; }   /* the tick dark on the lit box */

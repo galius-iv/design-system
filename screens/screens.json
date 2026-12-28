@@ -1,0 +1,645 @@
+{
+ "game": "c8744f2a (2026-12-28)",
+ "screens": [
+  {
+   "id": "modern/menu",
+   "title": "Main menu",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/single",
+   "title": "Single Player",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/campaign",
+   "title": "Campaign",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/race",
+   "title": "Quick start: the race",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/multiplayer",
+   "title": "Multiplayer",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/hotseat",
+   "title": "Multiplayer: hotseat",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/load",
+   "title": "Load Game",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/hiscore",
+   "title": "High Scores",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/settings",
+   "title": "Settings",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "pages/tutorial",
+   "title": "Tutorial",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "pages/keys",
+   "title": "Keyboard shortcuts",
+   "group": "Front end",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/options",
+   "title": "New game",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "lobby/hotseat",
+   "title": "New game: hotseat, in teams",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "lobby/seat-menu",
+   "title": "New game: a seat's menu",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "lobby/climate-menu",
+   "title": "New game: the climate's menu",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "planettraits/planet-open",
+   "title": "New game: the planet's details",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "lobby/race-screen",
+   "title": "Choose a race",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "mphost/lobby",
+   "title": "Network game",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/landing",
+   "title": "Landing site",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "hud/hud",
+   "title": "World map",
+   "group": "Main view",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "armies/armies-selected",
+   "title": "World map: armies",
+   "group": "Main view",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "hud/hud-settlement",
+   "title": "Settlement",
+   "group": "Main view",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "siteyield/moved",
+   "title": "Settlement: a building in hand",
+   "group": "Main view",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "advisor/video",
+   "title": "An advisor's message",
+   "group": "Main view",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "handover/handover",
+   "title": "Hotseat: the next player",
+   "group": "Main view",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "hud/hud-build",
+   "title": "Build",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "hud/hud-bpanel",
+   "title": "A building",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "bqueue/add",
+   "title": "Add to the queue",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "armies/armies-orders",
+   "title": "A unit's orders",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "hud/hud-taxes",
+   "title": "Taxes",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "small/small-chat",
+   "title": "Chat",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "elog/elog-drawer",
+   "title": "Event Log",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "combat/combat-battles",
+   "title": "Event Log: battles",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "small/small-status",
+   "title": "Scenario Status",
+   "group": "Side panels",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "research/frame-assistant",
+   "title": "Colony Assistant",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "research/frame-research2",
+   "title": "Research",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "research/frame-techdet",
+   "title": "A technology",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "market/market-page",
+   "title": "Black Market",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "blackmarket/mk-units",
+   "title": "Black Market: units",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "blackmarket/mk-tech",
+   "title": "Black Market: technologies",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "alliances/alliances-offer",
+   "title": "Alliances",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "pactoffer/pactoffer",
+   "title": "A pact offered",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "combat/combat-over",
+   "title": "A battle",
+   "group": "Full screens",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "ingame/gamemenu",
+   "title": "Game Options",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "ingame/playsettings",
+   "title": "Play Settings",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "ingame/save",
+   "title": "Save a Game",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "ingame/exitbox",
+   "title": "Quit Game",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "surrendermodern/panel",
+   "title": "Exit Scenario",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "hud/hud-morale",
+   "title": "Morale",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "survey/survey-sheet",
+   "title": "Mineral Survey",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "trade/trade-offer",
+   "title": "Trade",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "settlers/settlers-two",
+   "title": "Move Settlers",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "port/port-sheet",
+   "title": "Ship launch site",
+   "group": "Boxes",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "score/score-score",
+   "title": "Score",
+   "group": "After the game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "score/score-eco",
+   "title": "Score: economy",
+   "group": "After the game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "score/score-mil",
+   "title": "Score: military",
+   "group": "After the game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "modern/editor",
+   "title": "New or open",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/options",
+   "title": "Scenario Options",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/view",
+   "title": "The map",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/terrain",
+   "title": "Change Territory Types",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/tile",
+   "title": "Edit Tile Resources",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/units",
+   "title": "Add Units",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/resources",
+   "title": "A territory's resources",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "editor/rename",
+   "title": "Rename Territory",
+   "group": "Editor",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  }
+ ]
+}

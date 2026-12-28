@@ -1,0 +1,125 @@
+/* "Tactical", the default look in the game too (uitheme=tactical; steel the other) (css/index.css): a command-table hologram. Square glass panels with a thin cyan
+   edge, faint scanlines, upper-case labels, keys that light up.
+   Cold cyan for the interface, the game's green, gold and red kept for what they mean. */
+:root {
+  --cyan-dim: color-mix(in srgb, var(--cyan) 35%, transparent); --cyan-faint: color-mix(in srgb, var(--cyan) 12%, transparent);
+  --blue: var(--cyan);   /* Tactical selects in cyan */
+  --edge: color-mix(in srgb, var(--cyan) 28%, transparent); --edge-hi: color-mix(in srgb, var(--cyan) 50%, transparent);
+  --text: var(--tactical-text); --text-dim: var(--tactical-text-dim); --text-faint: var(--tactical-text-faint);
+}
+
+/* panels: a glass fill, scanlines, a thin edge brighter along the top */
+.panel, .drawer, .sheet, .full {
+  border: 1px solid var(--edge) !important; border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 var(--edge-hi), 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.5) !important;
+  background:
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cyan) 3.5%, transparent) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, color-mix(in srgb, var(--tactical-glass-hi) 90%, transparent), color-mix(in srgb, var(--tactical-glass-lo) 92%, transparent)) !important;
+  backdrop-filter: blur(calc(4 * var(--u))) !important;
+}
+.panel.riveted::before, .panel.riveted::after { display: none; }
+
+.panel-head { border-bottom: 1px solid var(--edge); font: 700 var(--fs-l)/1.1 var(--font); text-transform: uppercase; letter-spacing: .12em; color: #fff;
+  text-shadow: 0 0 calc(10 * var(--u)) color-mix(in srgb, var(--cyan) 60%, transparent); }
+.panel-head .sub { font: calc(12.5 * var(--u)) var(--font); letter-spacing: .04em; text-transform: none; color: var(--text-dim); text-shadow: none; }
+/* a section heading is the cyan text alone, upper case (modern_panels.c section) */
+.section-title { font: 600 var(--fs-xs) var(--font); text-transform: uppercase; letter-spacing: .12em; color: var(--cyan); }
+.panel-foot { border-top: 1px solid var(--edge); }
+
+/* keys: outlined, lit on hover */
+.btn {
+  border-radius: 0; border: 0; color: var(--text);
+  background: linear-gradient(var(--cyan-dim), var(--cyan-dim)) left / 2px 100% no-repeat, var(--cyan-faint);
+  font: 600 var(--fs-s)/1 var(--font); text-transform: uppercase; letter-spacing: .1em;
+}
+.btn:hover { background: linear-gradient(var(--cyan), var(--cyan)) left / 2px 100% no-repeat, color-mix(in srgb, var(--cyan) 24%, transparent); color: #fff; }
+.btn.primary { background: linear-gradient(var(--green), var(--green)) left / 3px 100% no-repeat, color-mix(in srgb, var(--green) 20%, transparent); color: #c9ffd6; }
+.btn.danger { background: linear-gradient(var(--red), var(--red)) left / 3px 100% no-repeat, color-mix(in srgb, var(--red) 18%, transparent); color: #ffd1cd; }
+.btn.on, .hud-rail .btn.icon.on { background: color-mix(in srgb, var(--cyan) 30%, transparent); box-shadow: none; }
+.btn.ghost, .panel-head .win-help, .panel-head .win-close { background: transparent; }
+.hud-rail .btn.icon { background: transparent; }
+.hud-rail .btn.icon:hover { background: color-mix(in srgb, var(--cyan) 16%, transparent); }
+.hud-rail .sep { background: var(--edge); }
+
+/* rows and data */
+.row { border-radius: 0; background: color-mix(in srgb, var(--cyan) 5%, transparent); border: 0; border-left: 2px solid transparent; }
+.row:hover { background: color-mix(in srgb, var(--cyan) 10%, transparent); border-left-color: var(--cyan-dim); }
+.row.sel { background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 24%, transparent), color-mix(in srgb, var(--cyan) 4%, transparent)); border-left-color: var(--cyan); }
+.res b { color: #fff; }
+.bar { border-radius: 0; height: calc(4 * var(--u)); background: color-mix(in srgb, var(--cyan) 12%, transparent); }
+.bar > i { border-radius: 0; background: var(--cyan); }
+.bar.green > i { background: var(--green); }
+.chip { border-radius: 0; background: color-mix(in srgb, var(--cyan) 8%, transparent); border: 1px solid var(--edge); font-size: var(--fs-xs); }
+.input { border-radius: 0; background: color-mix(in srgb, var(--tactical-field) 80%, transparent); border-color: var(--edge); }
+.seg { border-radius: 0; border-color: var(--edge); }
+.seg > * { background: transparent; border-color: var(--edge); font-weight: 600; font-size: calc(13.5 * var(--u)); }
+.seg > .on, .seg > .on:hover { background: color-mix(in srgb, var(--cyan) 25%, transparent); box-shadow: inset 0 -2px 0 var(--cyan); }
+.tab { text-transform: uppercase; letter-spacing: .1em; font-size: var(--fs-s); }
+.tab.on { color: #fff; border-bottom-color: var(--cyan); }
+/* a radio is a ring with a lit dot, a check box a square with a lit tick */
+.radio::before { border-radius: 50%; background: transparent; border-color: var(--cyan-dim); }
+.radio.on::before { background: var(--cyan); border-color: var(--cyan);
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) #031016; }
+.check::before { border-radius: 0; background: var(--tactical-field); border-color: var(--cyan-dim); }
+.check:hover::before { border-color: var(--cyan); }
+/* ticked: a faint cyan fill and a cyan tick (modern_settings.c, modern_lobby.c) */
+.check.on::before { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 15%, transparent); }
+.check { --check-tick: var(--cyan); }
+.portrait { border-radius: 0; border-color: var(--edge); }
+.hud-mini .map { border-radius: 0; }
+.end-turn { font-size: var(--fs-l); letter-spacing: .2em; }
+
+/* main menu: a target list; the open item lit */
+.mm-cont { border: 0; border-radius: 0;
+  background: linear-gradient(var(--green), var(--green)) left / 3px 100% no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--green) 25%, transparent), color-mix(in srgb, var(--green) 4%, transparent)); }
+.mm-item { border-radius: 0; border: 0; text-transform: uppercase; letter-spacing: .16em; font-size: calc(18 * var(--u)); color: var(--text-dim); }
+.mm-item .ic { width: calc(2 * var(--u)); border-radius: 0; background: var(--edge); }
+.mm-item:hover, .mm-item.open { color: #fff; border-color: transparent; text-shadow: 0 0 calc(10 * var(--u)) var(--cyan);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 20%, transparent), color-mix(in srgb, var(--cyan) 2%, transparent)); }
+.mm-item.open .ic, .mm-item:hover .ic { background: var(--cyan); box-shadow: 0 0 calc(8 * var(--u)) var(--cyan); }
+.mm-sub .c { border-radius: 0; border: 1px solid var(--edge); background: color-mix(in srgb, var(--tactical-card) 85%, transparent); }
+.mm-sub .c:hover { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, transparent); }
+.mm-sub .c img { border-radius: 0; filter: saturate(.7) contrast(1.1); }
+.mm-sub .c:hover img { filter: none; }
+
+/* settings */
+.st-nav { border-right: 1px solid var(--edge); }
+.st-nav a { border-radius: 0; text-transform: uppercase; letter-spacing: .14em; font-size: var(--fs-s); }
+.st-nav a.on { background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 22%, transparent), transparent); box-shadow: inset 2px 0 0 var(--cyan); color: #fff; }
+.st-sec > h2 { text-transform: uppercase; letter-spacing: .14em; color: #fff; text-shadow: 0 0 calc(10 * var(--u)) color-mix(in srgb, var(--cyan) 60%, transparent); }
+.st-row { border-bottom: 1px solid color-mix(in srgb, var(--cyan) 10%, transparent); }
+.st-ui .opt { border-radius: 0; border-color: var(--edge); background: color-mix(in srgb, var(--tactical-card) 85%, transparent); }
+.st-ui .opt.on { border-color: var(--cyan); box-shadow: 0 0 calc(14 * var(--u)) color-mix(in srgb, var(--cyan) 35%, transparent); }
+.src { border-radius: 0; }
+
+/* the toast, the hint and the click feedback (components.css), as the game draws them in
+   this look (modern_toast.c, modern_motion.c): square, the glass fill and its scanlines, a
+   cyan edge brighter along the top; the toast's title upper case */
+.toast, .keyhint {
+  border-radius: 0; border-color: color-mix(in srgb, var(--cyan) 28%, transparent);
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--cyan) 3.5%, transparent) 0 1px, transparent 1px 3px),
+              linear-gradient(color-mix(in srgb, var(--tactical-glass-hi) 92%, transparent), color-mix(in srgb, var(--tactical-glass-lo) 94%, transparent));
+}
+.toast { box-shadow: inset calc(3 * var(--u)) 0 0 var(--toast-c), inset 0 1px 0 color-mix(in srgb, var(--cyan) 45%, transparent), 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.5); }
+.keyhint { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cyan) 45%, transparent); }
+.toast .ttl { text-transform: uppercase; }
+.toast > img, .toast > .gi, .keyhint .kbd, .mo-fx, .mo-why { border-radius: 0; }
+/* the key caps keep the steel edge (C_EDGEHI) in this look too */
+.keyhint .kbd { border-color: #6b7d93; box-shadow: inset 0 -1px 0 #6b7d93; }
+/* under the pointer a halo 2u outside the control too */
+.btn:hover:not([disabled], .off) { box-shadow: 0 0 0 calc(2 * var(--u)) color-mix(in srgb, var(--cyan) 18%, transparent); }
+/* the newer parts: square, cyan where the steel look is green */
+.tag { border-radius: 0; }
+.stepper > button { border-radius: 0; background: color-mix(in srgb, var(--cyan) 8%, transparent); border-color: var(--edge); }
+.stepper > button:hover { background: color-mix(in srgb, var(--cyan) 20%, transparent); }
+.stepper > input { border-radius: 0; background: var(--tactical-field); border-color: var(--edge-hi); }
+.stepper > input:focus { border-color: var(--cyan); caret-color: var(--cyan); }
+.busy, .busy-note { --busy-c: var(--cyan); }
+.btn.busy { background: color-mix(in srgb, var(--cyan) 8%, transparent); }
+/* the game's own parts (css/game.css) in this look */
+.turn-banner { text-shadow: 0 0 calc(10 * var(--u)) var(--cyan); }
+.yield-plate { background: linear-gradient(color-mix(in srgb, var(--tactical-glass-hi) 94%, transparent), color-mix(in srgb, var(--tactical-glass-lo) 94%, transparent)); }
+/* a picture card is square here, and so is its mark, filled when chosen (modern_draw.c m_card_pic) */
+.pcard { border-radius: 0; }
+.pcard .radio::before { border-radius: 0; }
+.pcard .radio::after { border-radius: 0; }

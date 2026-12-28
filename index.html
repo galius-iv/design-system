@@ -1,0 +1,257 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galius IV Design System</title>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/web.css">
+<link rel="stylesheet" id="theme-css" href="css/themes/tactical.css">
+<style>
+  /* the docs page's own parts */
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ex { padding: 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .ex.col { flex-direction: column; align-items: stretch; }
+  .demo { margin: 0 0 22px; overflow: hidden; }
+  .demo > .panel-head { font-size: var(--fs-m); }
+  .demo pre { margin: 0; border: 0; border-top: 1px solid var(--edge); border-radius: 0 0 var(--r) var(--r); font-size: 12.5px; max-height: 260px; }
+  .demo .note { padding: 0 20px 16px; color: var(--text-dim); font-size: var(--fs-s); margin: 0; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .sw { display: grid; grid-template-columns: 44px 1fr; gap: 2px 12px; align-items: center; padding: 10px; }
+  .sw i { grid-row: span 3; width: 44px; height: 44px; border-radius: 4px; border: 1px solid var(--edge); }
+  .sw b { font: 600 13px var(--mono); color: var(--text); }
+  .sw code { background: none; border: 0; padding: 0; color: var(--text-faint); font-size: 12px; }
+  .sw span { font-size: var(--fs-xs); color: var(--text-dim); line-height: 1.3; }
+  .typescale > div { display: grid; grid-template-columns: 130px 1fr; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+  .typescale code { background: none; border: 0; color: var(--text-faint); font-size: 12px; }
+  .spaces > div { display: grid; grid-template-columns: 90px 70px 1fr; align-items: center; gap: 12px; padding: 4px 0; font-size: var(--fs-s); }
+  .spaces i { display: block; height: 10px; background: var(--blue); border-radius: 2px; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+  .rules .panel-body > p { margin: 0 0 10px; color: var(--text-dim); }
+  .do, .dont { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; font-size: var(--fs-s); }
+  .do::before { content: "Do"; color: var(--ok); font-weight: 700; width: 46px; }
+  .dont::before { content: "Don't"; color: var(--red); font-weight: 700; width: 46px; }
+  .window-demo { max-width: 520px; width: 100%; }
+  .dd-menu.static { position: static; }
+  .tip.static { position: static; display: inline-block; }
+  .themebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #motion > div { grid-template-columns: 190px 120px 1fr; }
+  .docs-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; }
+  .demo .note.top { padding: 14px 20px 0; }
+  .demo .note.meta { line-height: 2; } .demo .nat { color: var(--gold); }
+  .demo summary { padding: 0 20px 14px; color: var(--text-dim); font-size: var(--fs-s); cursor: pointer; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .shot { display: block; color: var(--text-dim); font-size: var(--fs-s); }
+  .shot img { display: block; width: 100%; border: 1px solid var(--edge); margin-bottom: 5px; }
+  .shot:target img { border-color: var(--blue); }
+</style></head>
+<body>
+
+<header class="site-header"><div class="container">
+  <a class="site-brand" href="#top">Galius IV</a>
+  <nav class="site-nav">
+    <a href="#foundations">Foundations</a><a href="#components">Components</a>
+    <a href="#screens">Screens</a><a href="#writing">Writing</a><a href="#use">Use</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="container">
+  <p class="kicker">Design system</p>
+  <h1>Dark steel, green text, gold credits</h1>
+  <p class="lead">The tokens, components and screens of OpenDeadlock's modern interface, kept in step with the game's own code. Born from Deadlock 2's own look: bevelled steel panels, the game's
+    green list text, its gold money and red alerts, pixel art kept sharp.</p>
+  <div class="actions">
+    <a class="btn primary large" href="#components">Components</a>
+    <a class="btn large" href="#screens">Screens</a>
+  </div>
+</div></section>
+
+<!-- ============================================================ foundations -->
+<section class="section" id="foundations"><div class="container">
+  <h2>Foundations</h2>
+  <p class="dim">Every value comes from <code>tokens/tokens.json</code>; <code>npm run build</code> writes
+    <code>css/tokens.css</code>. Use the variables, never the raw values.</p>
+
+  <div class="themebar">
+    <h3>Colour</h3><span class="grow"></span>
+    <span class="faint">Theme</span>
+    <span class="seg" id="themes"><span class="on" data-theme="tactical">Tactical</span><span data-theme="">Steel</span><span data-theme="foundry">Foundry (draft)</span><span data-theme="console">Console (draft)</span></span>
+  </div>
+  <p class="dim">Tactical and Steel are the game's two looks (<code>uitheme</code>); Foundry and Console are drafts the
+    game does not draw. A colour the game defines shows its name in <code>platform/modern.h</code>
+    (<code>C_BG</code> ...): <code>npm run native:check</code> fails when the two differ.</p>
+  <p class="dim">Colour means one thing: <span style="color: var(--blue)">blue</span> is what is selected,
+    <span class="green">green</span> confirms, <span class="gold">gold</span> is money,
+    <span class="red">red</span> is loss or destruction.</p>
+  <div class="swatches" id="swatches"></div>
+
+  <h3>Type</h3>
+  <p class="dim">One face, <code>--font</code>: Rajdhani, Regular, SemiBold and Bold, the same three files the game builds in
+    (<code>fonts/</code>, loaded by <code>css/fonts.css</code>). <code>font-weight: 600</code> (and 700) is SemiBold, every
+    label and title; <code>800</code> is Bold, only for names and figures over a picture (the world map's
+    territories). <code>--mono</code> is for code on the
+    web only: the game's numbers, keys and fields are Rajdhani too. Nothing smaller than <code>--fs-xs</code>.</p>
+  <div class="typescale" id="typescale"></div>
+
+  <h3>Scale and space</h3>
+  <p class="dim">Every size is a multiple of <code>--u</code>: <code>calc(12 * var(--u))</code>, never bare px.
+    On the web <code>--u</code> is 1px; in the game it follows the window's height times the
+    player's UI scale, so 720p and 4K look alike.</p>
+  <div class="spaces" id="spaces"></div>
+
+  <div class="themebar">
+    <h3>Motion</h3><span class="grow"></span>
+    <span class="faint">Motion</span>
+    <span class="seg" id="motions"><span class="on" data-motion="">Full</span><span data-motion="reduced">Reduced</span><span data-motion="off">Off</span></span>
+  </div>
+  <p class="dim">As the game's <code>uimotion</code> (<code>html[data-motion]</code>): full by default; reduced keeps what
+    answers the pointer (the glow, the press, a click's flash) and drops what slides, fades or counts; off moves
+    nothing. The system's reduced-motion setting is reduced. Every slide, fade and count eases out
+    (<code>--motion-ease-out</code>); a pop overshoots a little (<code>--motion-ease-back</code>).</p>
+  <div class="spaces" id="motion"></div>
+</div></section>
+
+<!-- ============================================================ components -->
+<section class="section" id="components"><div class="container">
+  <h2>Components</h2>
+  <p class="dim">One file each in <code>components/</code>: what it is for, its markup, its classes, and the C function
+    of OpenDeadlock that draws it.</p>
+  <h3>System</h3>
+  <p class="dim">For any surface: <code>css/components.css</code>.</p>
+  <div id="lib-system"></div>
+  <h3>Game</h3>
+  <p class="dim">The game's own: <code>css/game.css</code> over the system.</p>
+  <div id="lib-game"></div>
+</div></section>
+
+<!-- ============================================================ screens -->
+<section class="section" id="screens"><div class="container">
+  <div class="themebar"><h2>Screens</h2><span class="grow"></span>
+    <span class="seg" id="sizes"><span class="on" data-size="wide">Wide</span><span data-size="compact">Compact</span><span data-size="portrait">Portrait</span></span></div>
+  <p class="dim">Drawn by the game itself (<span id="shots-rev"></span>), at three window sizes. The game's pictures are
+    not in this repository: a hatched box holds each one's place.</p>
+  <div id="shots"></div>
+</div></section>
+
+<!-- ============================================================ writing -->
+<section class="section" id="writing"><div class="container">
+  <h2>Writing</h2>
+  <p class="dim">The words are part of the system. These hold on every surface.</p>
+  <div class="rules">
+    <div class="panel"><div class="panel-head">Buttons say what they do</div><div class="panel-body">
+      <p>One plain word: Continue, Select, Next, Accept, Load, Start, Clear, Search. Back, Delete, Join and New Map keep their names.</p>
+      <div class="do"><button class="btn primary">Continue</button><button class="btn primary">Select</button></div>
+      <div class="dont"><button class="btn primary">Continue with Modern</button></div>
+      <p>Never fold the current choice into the button: the selection shows on the selected card.</p>
+    </div></div>
+    <div class="panel"><div class="panel-head">Only what the person needs</div><div class="panel-body">
+      <p>No descriptive sub-lines under names, no counts that repeat what is on the screen, no subtitle after a title,
+        no summary in the foot. A foot line only says why the main button cannot be pressed.</p>
+      <div class="do"><span class="faint">Needs at least two players</span></div>
+      <div class="dont"><span class="faint">Three players in two teams</span></div>
+    </div></div>
+    <div class="panel"><div class="panel-head">No decoration that repeats a choice</div><div class="panel-body">
+      <p>No numbers on rows, no coloured stripes for a team, no coloured dots beside a level. A choice with pictures is
+        chosen on its own screen of cards, opened from the picture.</p>
+    </div></div>
+    <div class="panel"><div class="panel-head">Say each number once</div><div class="panel-body">
+      <p>A screen shows a number in one place, and only the numbers someone acts on; the rest are a hover or a click away.
+        Hints go into tooltips or help, not paragraphs on the screen.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- ============================================================ use -->
+<section class="section" id="use"><div class="container narrow prose">
+  <h2>Use</h2>
+  <p>No build step. Link the system, then what the surface needs:</p>
+<pre>&lt;link rel="stylesheet" href="css/index.css"&gt;   &lt;!-- tokens, base, components, utilities; the Tactical look --&gt;
+&lt;link rel="stylesheet" href="css/game.css"&gt;    &lt;!-- the game's own parts --&gt;
+&lt;link rel="stylesheet" href="css/web.css"&gt;     &lt;!-- a website or a document --&gt;</pre>
+  <p>To change something, and to bring it into the game: <code>CONTRIBUTING.md</code>.</p>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="container">Galius IV Design System · the game's pictures come from the
+  player's own copy of Deadlock 2 and are never in the repository.</div></footer>
+
+<script src="docs/tokens.js"></script>
+<script src="docs/library.js"></script>
+<script src="js/motion.js"></script>
+<script>
+  const T = window.DS_TOKENS || [];
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // colour swatches, read from the live variables so a theme shows its own values
+  function swatches() {
+    const cs = getComputedStyle(document.documentElement);
+    // a look's own value has not the token's name in the game
+    const live = t => { const v = cs.getPropertyValue(t.name).trim(), m = /^color-mix\(in srgb, (#\w+) (\d+)%/.exec(v);
+      return v === t.value ? v + (/^C_/.test(t.native) ? ' · ' + t.native : '') : m ? `${m[1]}, ${m[2]}%` : v; };
+    document.getElementById('swatches').innerHTML = T.filter(t => t.type === 'color').map(t =>
+      `<div class="panel sw"><i style="background: var(${t.name})"></i><b>${t.name}</b><code>${esc(live(t))}</code><span>${esc(t.description)}</span></div>`).join('');
+  }
+  swatches();
+  document.getElementById('typescale').innerHTML = T.filter(t => t.name.startsWith('--fs-')).map(t =>
+    `<div><code>${t.name} · ${t.value}</code><span style="font-size: var(${t.name})">Fusion Reactor 340 credits</span></div>`).join('');
+  document.getElementById('spaces').innerHTML = T.filter(t => t.group === 'size' && !t.name.startsWith('--fs-')).map(t =>
+    `<div><code>${t.name}</code><span class="faint">${t.value}</span><i style="width: var(${t.name})"></i></div>`).join('');
+  document.getElementById('motion').innerHTML = T.filter(t => t.group === 'motion').map(t =>
+    `<div title="${esc(t.description)}"><code>${t.name}</code><span class="faint">${esc(t.value.replace('cubic-bezier', 'bezier'))}</span>${
+      t.type === 'duration' ? `<i style="width: calc(${parseFloat(t.value)} / 1600 * 100%)"></i>` : `<span class="dim">${esc(t.description)}</span>`}</div>`).join('');
+
+  document.getElementById('motions').addEventListener('click', e => {
+    const t = e.target.closest('[data-motion]'); if (!t) return;
+    for (const p of t.parentElement.children) p.classList.toggle('on', p === t);
+    if (t.dataset.motion) document.documentElement.dataset.motion = t.dataset.motion; else delete document.documentElement.dataset.motion;
+  });
+
+  // the components: each with its code, its classes and the game's function
+  const L = window.DS_LIBRARY, shotOf = Object.fromEntries(L.screens.screens.map(x => [x.id, x]));
+  for (const layer of ['system', 'game'])
+    document.getElementById('lib-' + layer).innerHTML = L.components.filter(c => c.layer === layer).map(c =>
+      `<div class="panel demo" id="c-${c.id}"><div class="panel-head">${esc(c.title)}</div>
+        <p class="note top">${esc(c.about)}</p>
+        ${c.html ? `<div class="ex">${c.html}</div>` : '<p class="note faint">Drawn by the game only: its markup is still to be written.</p>'}
+        <p class="note meta">${c.css.map(x => `<code>${x}</code>`).join(' ')} ${c.native.map(x => `<code class="nat">${x.replace('platform/', '').replace(':', ' ')}</code>`).join(' ')}
+          ${c.screens.map(x => `<a href="#s-${x.replace('/', '-')}">${esc(shotOf[x].title)}</a>`).join(', ')}</p>
+        ${c.html ? `<details><summary>Code</summary><pre>${esc(c.html)}</pre></details>` : ''}</div>`).join('');
+
+  // the screens, at the size chosen
+  let size = 'wide';
+  function shots() {
+    const groups = [...new Set(L.screens.screens.map(x => x.group))];
+    document.getElementById('shots').innerHTML = groups.map(g => `<h3>${esc(g)}</h3><div class="shots">` + L.screens.screens.filter(x => x.group === g).map(x => {
+      const z = x.sizes.includes(size) ? size : x.sizes[0];
+      return `<a class="shot" id="s-${x.id.replace('/', '-')}" href="screens/${x.id}.${z}.png"><img loading="lazy" src="screens/${x.id}.${z}.png" alt=""><span>${esc(x.title)}</span></a>`; }).join('') + '</div>').join('');
+  }
+  shots();
+  document.getElementById('shots-rev').textContent = 'opendeadlock ' + L.screens.game;
+  document.getElementById('sizes').addEventListener('click', e => {
+    const t = e.target.closest('[data-size]'); if (!t) return;
+    for (const p of t.parentElement.children) p.classList.toggle('on', p === t);
+    size = t.dataset.size; shots();
+  });
+
+  // the controls answer
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.seg > *, .tab, .row, .radio, .check, .dd-menu > div');
+    if (!t || t.closest('#themes, #motions, #sizes')) return;
+    if (t.classList.contains('check')) return t.classList.toggle('on');
+    const cls = t.classList.contains('row') ? 'sel' : 'on';
+    const peers = t.classList.contains('radio') ? t.parentElement.querySelectorAll('.radio') : t.parentElement.children;
+    for (const p of peers) p.classList.remove(cls);
+    t.classList.add(cls);
+  });
+
+  // themes: one stylesheet over the same components
+  const themeCss = document.getElementById('theme-css');
+  document.getElementById('themes').addEventListener('click', e => {
+    const t = e.target.closest('[data-theme]'); if (!t) return;
+    for (const p of t.parentElement.children) p.classList.toggle('on', p === t);
+    if (t.dataset.theme) themeCss.href = `css/themes/${t.dataset.theme}.css`; else themeCss.removeAttribute('href');
+    themeCss.onload = swatches; if (!t.dataset.theme) swatches();
+    try { localStorage.setItem('ds-theme', t.dataset.theme); } catch (e) {}
+  });
+  try { const k = localStorage.getItem('ds-theme'); if (k !== null && k !== 'tactical') document.querySelector(`[data-theme="${k}"]`)?.click(); } catch (e) {}
+</script>
+</body></html>

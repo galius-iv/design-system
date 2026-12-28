@@ -1,0 +1,14 @@
+<script type="application/json">
+{
+  "title": "Drawer",
+  "layer": "game",
+  "css": [".drawer"],
+  "native": ["platform/modern_drawer.c:mp_drawer_box", "platform/modern_drawer.c:mp_section", "platform/modern_drawer.c:mp_card"],
+  "about": "A screen beside the live map, docked at the right under the resource bar. It slides in; in a tall window it comes from below.",
+  "screens": ["hud/hud-taxes", "hud/hud-build"]
+}
+</script>
+<div class="panel drawer" style="position: static; width: 380px; height: 260px; animation: none">
+  <div class="panel-head">Taxes<span class="grow"></span><button class="btn ghost win-help">?</button><button class="btn ghost win-close">✕</button></div>
+  <div class="panel-body"><div class="section-title">Colonies</div><div class="row"><span class="grow name">Human Landing</span><span class="num gold">+74</span></div></div>
+</div>

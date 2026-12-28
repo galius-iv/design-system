@@ -1,0 +1,16 @@
+<script type="application/json">
+{
+  "title": "Button",
+  "layer": "system",
+  "css": [".btn", ".primary", ".danger", ".ghost", ".on", ".off"],
+  "native": ["platform/modern_draw.c:m_button", "platform/modern_draw.c:m_button_w"],
+  "about": "Says what it does in one plain word. .primary is the one main action, .danger only what destroys, .on a toggle that is on.",
+  "screens": ["modern/options", "ingame/exitbox"]
+}
+</script>
+<button class="btn primary">Continue</button>
+<button class="btn">Cancel</button>
+<button class="btn danger">Delete</button>
+<button class="btn ghost">Clear</button>
+<button class="btn on">Global</button>
+<button class="btn" disabled>Load</button>

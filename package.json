@@ -1,0 +1,24 @@
+{
+  "name": "@galius-iv/design-system",
+  "version": "0.1.0",
+  "description": "OpenDeadlock's design system: tokens, components and the game's screens, kept in step with the game's own code.",
+  "private": true,
+  "type": "module",
+  "style": "css/index.css",
+  "exports": {
+    ".": "./css/index.css",
+    "./css/*": "./css/*",
+    "./tokens.json": "./tokens/tokens.json",
+    "./js/*": "./js/*"
+  },
+  "files": ["css/", "tokens/", "fonts/", "js/"],
+  "scripts": {
+    "build": "node tools/build-tokens.mjs && node tools/build-docs.mjs",
+    "check": "node tools/build-tokens.mjs --check && node tools/build-docs.mjs --check",
+    "start": "python3 -m http.server 8791 --bind 127.0.0.1",
+    "native:check": "node tools/native.mjs check",
+    "native:push": "node tools/native.mjs push",
+    "native:pull": "node tools/native.mjs pull",
+    "screens": "python3 tools/export/export.py"
+  }
+}

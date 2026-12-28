@@ -1,0 +1,6 @@
+/* The design system in one sheet: the core (tokens, base, components, utilities) in the
+   default look, Tactical. <link rel="stylesheet" href="css/index.css">, then a surface's
+   sheet if it needs one (css/web.css for a website or a document; the game has its own,
+   game.css). Another look: link css/core.css and css/themes/NAME.css instead. */
+@import "core.css";
+@import "themes/tactical.css";

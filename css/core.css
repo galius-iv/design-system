@@ -1,0 +1,10 @@
+/* The system without a look of its own: tokens, base, components, utilities, in the
+   plain steel look. css/index.css is this and the default theme (Tactical); link this one
+   instead to pick another theme:
+     <link rel="stylesheet" href="css/core.css">
+     <link rel="stylesheet" href="css/themes/foundry.css"> */
+@import "fonts.css";
+@import "tokens.css";
+@import "base.css";
+@import "components.css";
+@import "utilities.css";
