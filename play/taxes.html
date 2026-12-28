@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Taxes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  .drawer.tax { top: calc(var(--bar-h) + var(--gap) * 2); }
+  .tax .panel-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--pad); }
+  .tax .panel-body > * { flex: none; }
+  .foot-img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); image-rendering: pixelated; object-fit: contain; }
+
+  /* the hero: net credits per turn and where they come from */
+  .hero { display: flex; gap: var(--pad); align-items: center; padding: var(--pad); border-radius: var(--r);
+    background: linear-gradient(120deg, rgba(243,196,84,.14), rgba(13,18,25,0) 60%), var(--steel-1); border: 1px solid var(--edge); }
+  .hero .pic { width: calc(72 * var(--u)); height: calc(72 * var(--u)); image-rendering: pixelated; border-radius: calc(4 * var(--u)); border: 1px solid var(--edge); flex: none; }
+  .hero .big { font-size: calc(40 * var(--u)); font-weight: 700; color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+  .hero .big small { font-size: var(--fs-m); font-weight: 400; color: var(--text-dim); }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(5 * var(--u)); }
+  .flow > div { background: var(--steel-1); border-radius: calc(5 * var(--u)); padding: calc(7 * var(--u)) calc(9 * var(--u)); }
+  .flow b { display: block; font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+  .flow span { font-size: var(--fs-xs); color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* the global rate: a ladder, each level with its morale and its revenue */
+  .ladder { display: flex; flex-direction: column; gap: calc(3 * var(--u)); }
+  .lvl { display: grid; grid-template-columns: calc(22 * var(--u)) 1fr calc(64 * var(--u)) calc(90 * var(--u)) calc(60 * var(--u)); align-items: center; gap: var(--gap);
+    padding: calc(6 * var(--u)) calc(9 * var(--u)); border-radius: calc(4 * var(--u)); background: var(--steel-1); border: 1px solid transparent; cursor: pointer; }
+  .lvl:hover { background: var(--steel-2); }
+  .lvl.sel { border-color: var(--blue); background: linear-gradient(90deg, rgba(79,182,255,.22), rgba(79,182,255,.06)); }
+  .lvl img { width: calc(15 * var(--u)); height: calc(15 * var(--u)); image-rendering: pixelated; }
+  .lvl .n { color: var(--green); font-weight: 600; }
+  .lvl .m, .lvl .r { text-align: right; font-variant-numeric: tabular-nums; font-size: var(--fs-s); }
+  .lvl .y { height: calc(6 * var(--u)); background: #222c39; border-radius: 3px; overflow: hidden; }
+  .lvl .y > i { display: block; height: 100%; background: var(--gold); }
+  .ladder .hdr { display: grid; grid-template-columns: calc(22 * var(--u)) 1fr calc(64 * var(--u)) calc(90 * var(--u)) calc(60 * var(--u)); gap: var(--gap);
+    padding: 0 calc(10 * var(--u)); font-size: var(--fs-xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: .08em; }
+  .ladder .hdr span:nth-child(3), .ladder .hdr span:nth-child(5) { text-align: right; }
+
+  /* local adjustment */
+  .local { border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; }
+  .local > header { display: flex; align-items: center; gap: var(--gap); padding: calc(8 * var(--u)) var(--pad); background: var(--steel-1); }
+  .local > header .t { font-weight: 600; font-size: var(--fs-l); }
+  .local .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(4 * var(--u)); padding: var(--pad) var(--pad) 0; }
+  .local .opt { display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--u)); padding: calc(7 * var(--u)); border-radius: calc(4 * var(--u));
+    background: var(--steel-1); border: 1px solid var(--edge); color: var(--green); cursor: pointer; font-size: var(--fs-s); text-align: center; }
+  .local .opt.on { border-color: var(--blue); background: rgba(79,182,255,.16); }
+  .local .opt img { width: calc(15 * var(--u)); height: calc(15 * var(--u)); image-rendering: pixelated; }
+  .local .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(4 * var(--u)); padding: var(--pad); }
+  .local .nums > div { text-align: center; }
+  .local .nums b { display: block; font-size: var(--fs-l); font-variant-numeric: tabular-nums; }
+  .local .nums span { font-size: var(--fs-xs); color: var(--text-dim); }
+  .terrs .row .num { width: calc(60 * var(--u)); text-align: right; }
+  .terrs .row .chip { min-width: calc(76 * var(--u)); justify-content: center; }
+  .map-pick { position: absolute; transform: translate(-50%, -50%); z-index: 15; pointer-events: none;
+    border: 2px solid var(--gold); border-radius: 50%; width: calc(290 * var(--u)); height: calc(130 * var(--u)); box-shadow: 0 0 calc(18 * var(--u)) rgba(243,196,84,.6); }
+  .map-pick span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, calc(6 * var(--u))); background: var(--panel-solid); border: 1px solid var(--gold);
+    color: var(--gold); padding: calc(2 * var(--u)) calc(8 * var(--u)); border-radius: 99px; font-size: var(--fs-s); white-space: nowrap; }
+
+  body[data-layout="compact"] .drawer.tax { width: calc(560 * var(--u)); }
+  body[data-layout="portrait"] .drawer.tax { top: 34vh; }
+  body[data-layout="portrait"] .flow { grid-template-columns: repeat(4, 1fr); }
+</style></head>
+<body data-hud="world" data-backdrop="world" data-active="taxes" data-nosel="1">
+<main class="stage">
+  <div class="map-pick" data-mx="1000" data-my="720"><span>Human Landing · picked for local adjustment</span></div>
+  <div class="panel drawer tax">
+    <div class="panel-head" data-help="Help" data-close="Cancel">
+      <i data-gi="taxes"></i><div>Set Tax Rates<div class="sub">Human Colony · turn 12</div></div>
+      <span class="grow"></span>
+    </div>
+    <div class="panel-body">
+      <div class="hero">
+        <img class="pic" src="../art/pictures/ME01_9017_0_0.png" alt="">
+        <div class="grow">
+          <div class="dim" style="font-size:var(--fs-s)">Credits per turn from the colony</div>
+          <div class="big">+34 <small>Cr. / turn</small></div>
+          <div class="dim" style="font-size:var(--fs-s);margin-top:calc(4*var(--u))">after taxes, trade and upkeep · treasury <span class="gold">1,246 Cr.</span></div>
+        </div>
+      </div>
+      <div class="flow">
+        <div title="Tax Revenue"><span>Tax Revenue</span><b class="gold">36</b></div>
+        <div title="Trade Revenue"><span>Trade Revenue</span><b>0</b></div>
+        <div title="Troop Upkeep"><span>Troop Upkeep</span><b class="red">-2</b></div>
+        <div title="Morale Effect"><span>Morale Effect</span><b>0</b></div>
+      </div>
+
+      <div>
+        <div class="section-title">Human Colony's Global Tax Rate</div>
+        <div class="ladder" id="ladder">
+          <div class="hdr"><span></span><span>Rate</span><span>Morale</span><span>Yield</span><span>Taxes</span></div>
+        </div>
+      </div>
+
+      <div class="local">
+        <header><i data-gi="race_human_mini" class="s"></i><div class="grow"><div class="dim" style="font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em">Local Tax Adjustment</div>
+          <div class="t">Human Landing</div></div><span class="dim" style="font-size:var(--fs-s)">population 432 · click a territory on the map</span></header>
+        <div class="opts">
+          <div class="opt" title="Reduced Taxes"><img src="../art/pictures/CO01_1005_0_0.png" alt="">Reduced Taxes</div>
+          <div class="opt on" title="Standard Taxes"><img src="../art/pictures/CO01_1005_3_0.png" alt="">Standard Taxes</div>
+          <div class="opt" title="Increased Taxes"><img src="../art/pictures/CO01_1005_0_0.png" alt="">Increased Taxes</div>
+        </div>
+        <div class="nums">
+          <div title="Morale Effect"><b>0</b><span>Morale Effect</span></div>
+          <div title="Tax Revenue"><b class="gold">30 Cr.</b><span>Tax Revenue</span></div>
+          <div title="Trade Revenue"><b>0 Cr.</b><span>Trade Revenue</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Your territories</div>
+        <div class="list terrs">
+          <div class="row sel"><div class="grow"><div class="name">Human Landing</div><div class="meta">432 colonists · Light</div></div><span class="chip">Standard</span><span class="num gold">30 Cr.</span></div>
+          <div class="row"><div class="grow"><div class="name">Many Hills</div><div class="meta">64 colonists · Light</div></div><span class="chip">Standard</span><span class="num gold">6 Cr.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <span class="dim grow" style="font-size:var(--fs-s)">Changes apply when you press OK</span>
+      <button class="btn" title="Cancel"><i data-gi="cancel"></i>Cancel</button>
+      <button class="btn primary" title="OK"><i data-gi="ok"></i>OK</button>
+    </div>
+  </div>
+</main>
+<script>
+  /* the six levels: morale g_taxMorale, yield g_taxRateYieldPct; taxes scale with the
+     yield from the 36 Cr. Light Taxes brings in (75 %) */
+  const L = [['No Taxes', 10, 0], ['Minimal Taxes', 5, 40], ['Light Taxes', 0, 75], ['Moderate', -5, 100], ['Heavy Taxes', -10, 125], ['Oppressive Taxes', -15, 150]];
+  document.getElementById('ladder').insertAdjacentHTML('beforeend', L.map(([n, m, y], i) => {
+    const on = i === 2;
+    return `<div class="lvl${on ? ' sel' : ''}" title="${n}"><img src="../art/pictures/CO01_1005_${on ? 3 : 0}_0.png" alt="">
+      <span class="n">${n}</span><span class="m ${m > 0 ? 'up' : m < 0 ? 'down' : 'dim'}">${m > 0 ? '+' : ''}${m}</span>
+      <div class="y" title="${y} % yield"><i style="width:${y / 1.5}%"></i></div><span class="r gold">${Math.round(36 * y / 75)} Cr.</span></div>`;
+  }).join(''));
+</script>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+</body></html>

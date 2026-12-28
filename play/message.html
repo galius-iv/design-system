@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Message box</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  .mb-pair { position: absolute; inset: 0; display: grid; place-content: center; grid-template-columns: minmax(0, min(calc(470 * var(--u)), calc(100vw - 2 * var(--gap)))); pointer-events: none; }
+  .mb-pair > * { pointer-events: auto; }
+  .mb-col { display: flex; flex-direction: column; gap: calc(6 * var(--u)); min-width: 0; }
+  .mb .mb-body { display: grid; grid-template-columns: calc(72 * var(--u)) 1fr; gap: calc(14 * var(--u)); padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u)); align-items: start; }
+  .mb .pic { width: calc(72 * var(--u)); height: calc(72 * var(--u)); border-radius: var(--r); border: 1px solid var(--edge-hi); image-rendering: pixelated; box-shadow: 0 0 0 calc(3 * var(--u)) rgba(0,0,0,.35); }
+  .mb .ttl { font-size: var(--fs-l); font-weight: 600; margin-bottom: calc(6 * var(--u)); }
+  .mb .txt { font-size: var(--fs-m); line-height: 1.4; color: var(--green); white-space: pre-line; overflow-wrap: anywhere; }
+  .mb .sub { font-size: var(--fs-s); color: var(--text-dim); margin-top: calc(8 * var(--u)); }
+  .mb .panel-foot { justify-content: flex-end; flex-wrap: wrap; row-gap: calc(6 * var(--u)); }
+  .mb > .panel-head { min-height: calc(32 * var(--u)); }
+  .mb .panel-foot .btn { min-height: calc(38 * var(--u)); }
+  .mb .panel-foot .btn .gi { width: calc(34 * var(--u)); height: calc(26 * var(--u)); }
+  .mb .panel-foot .btn.icon { width: calc(38 * var(--u)); }
+  .mb.alert { border-color: #8a6a20; border-top-color: var(--gold); }
+  .mb.err { border-color: #8a3a3a; border-top-color: var(--red); }
+</style></head>
+<body data-hud="world" data-backdrop="world" data-dim="1" data-nosel="1">
+<main class="stage">
+  <div class="mb-pair">
+    <div class="mb-col">
+      <div class="panel solid mb alert riveted">
+        <div class="panel-head" data-help="Help" data-close="Cancel">Exit Scenario<span class="grow"></span></div>
+        <div class="mb-body">
+          <img class="pic" src="../art/pictures/ME01_9001_0_0.png" alt="!">
+          <div>
+            <div class="txt">Would you like to save the current game before continuing?</div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <button class="btn" title="Don't Save"><i data-gi="d005_don_t_save"></i>Don't Save</button>
+          <span class="grow"></span>
+          <button class="btn" title="Cancel"><i data-gi="d005_cancel"></i>Cancel</button>
+          <button class="btn primary" title="Save"><i data-gi="d005_save"></i>Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+</body></html>

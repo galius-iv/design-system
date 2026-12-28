@@ -108,7 +108,7 @@ window.DS_LIBRARY = {
    "title": "Command rail",
    "layer": "game",
    "about": "The commands, sorted by what a button opens: the view, side panels, full screens, Help. No text: the tooltip has the name and the key.",
-   "html": "<div class=\"panel hud-rail\" style=\"position: static; transform: none\">\n  <button class=\"btn icon\"><span class=\"gi missing\">zoom</span></button>\n  <div class=\"sep\"></div>\n  <button class=\"btn icon on\"><span class=\"gi missing\">build</span></button>\n  <button class=\"btn icon\"><span class=\"gi missing\">army</span></button>\n  <button class=\"btn icon\"><span class=\"gi missing\">tax</span></button>\n  <div class=\"sep\"></div>\n  <button class=\"btn icon\"><span class=\"gi missing\">tech</span></button>\n  <button class=\"btn icon\"><span class=\"gi missing\">ally</span></button>\n  <div class=\"sep\"></div>\n  <button class=\"btn icon\"><span class=\"gi missing\">help</span></button>\n</div>"
+   "html": "<div class=\"panel hud-rail\" style=\"position: static; transform: none\">\n  <button class=\"btn icon\"><img class=\"gi\" src=\"art/icons/settlement_view.png\" alt=\"\"></button>\n  <div class=\"sep\"></div>\n  <button class=\"btn icon on\"><img class=\"gi\" src=\"art/icons/build.png\" alt=\"\"></button>\n  <button class=\"btn icon\"><img class=\"gi\" src=\"art/icons/chat.png\" alt=\"\"></button>\n  <button class=\"btn icon\"><span class=\"gi cash\">$</span></button>\n  <div class=\"sep\"></div>\n  <button class=\"btn icon\"><img class=\"gi\" src=\"art/icons/research.png\" alt=\"\"></button>\n  <button class=\"btn icon\"><img class=\"gi\" src=\"art/icons/alliances.png\" alt=\"\"></button>\n  <div class=\"sep\"></div>\n  <button class=\"btn icon\"><img class=\"gi\" src=\"art/icons/help.png\" alt=\"\"></button>\n</div>"
   },
   {
    "id": "drawer",
@@ -327,23 +327,24 @@ window.DS_LIBRARY = {
    ],
    "title": "Picture card",
    "layer": "game",
-   "about": "A choice with a picture: a race. Chosen, its edge is the accent, 2px.",
-   "html": "<div class=\"hstack\">\n  <div class=\"pcard on\" style=\"width: 110px; height: 140px\"><div class=\"n\"><span class=\"radio on\"></span>Maug</div></div>\n  <div class=\"pcard\" style=\"width: 110px; height: 140px\"><div class=\"n\"><span class=\"radio\"></span>Tarth</div></div>\n</div>"
+   "about": "A choice with a picture: a race, a kind of game. Chosen, its edge is the accent, 2px.",
+   "html": "<div class=\"hstack\">\n  <div class=\"pcard on\" style=\"width: 150px; height: 120px\"><img src=\"art/pictures/ME01_9009_0_0.png\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\"><div class=\"n\"><span class=\"radio on\"></span>Random world</div></div>\n  <div class=\"pcard\" style=\"width: 150px; height: 120px\"><img src=\"art/pictures/ME01_9012_0_0.png\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover\"><div class=\"n\"><span class=\"radio\"></span>Scenario file</div></div>\n</div>"
   },
   {
    "id": "picture",
    "screens": [],
    "css": [
     ".gi",
-    ".missing"
+    ".missing",
+    ".cash"
    ],
    "native": [
     "platform/modern_art.c:ma_contain"
    ],
    "title": "Picture",
    "layer": "system",
-   "about": "A pixel-art picture, drawn sharp at any size. The game's own pictures are never in this repository: .missing holds the place.",
-   "html": "<span class=\"gi missing s\">food</span> <span class=\"gi missing\">unit</span> <span class=\"gi missing l\">race</span>"
+   "about": "A pixel-art picture, drawn sharp at any size: .s, .l, .xl. The original's icons are in art/icons, by name. .missing holds the place of one that is not there; .cash is money, the letter in gold.",
+   "html": "<img class=\"gi s\" src=\"art/icons/food.png\" alt=\"\"> <img class=\"gi\" src=\"art/icons/unit_infantry.png\" alt=\"\"> <img class=\"gi l\" src=\"art/icons/building_housing.png\" alt=\"\"> <span class=\"gi missing\">shrine</span> <span class=\"gi cash\">$</span>"
   },
   {
    "id": "player-list",
@@ -375,7 +376,7 @@ window.DS_LIBRARY = {
    "title": "Queue row",
    "layer": "game",
    "about": "One thing being made: its picture, its name, how far, the turns left.",
-   "html": "<div class=\"list\" style=\"width: 340px\">\n  <div class=\"row qr\"><div class=\"upic\"><span class=\"gi missing\">unit</span></div><div class=\"grow\"><div class=\"name\">Laser Squad</div><div class=\"bar green\" style=\"margin-top: 4px\"><i style=\"width: 40%\"></i></div></div><span class=\"eta\">4 turns</span></div>\n  <div class=\"row qr sel\"><div class=\"upic\"><span class=\"gi missing\">unit</span></div><div class=\"grow\"><div class=\"name\">Laser Cannon</div></div><span class=\"eta\">8 turns</span></div>\n</div>"
+   "html": "<div class=\"list\" style=\"width: 340px\">\n  <div class=\"row qr\"><div class=\"upic\"><img class=\"gi\" src=\"art/pictures/UL01_9016_15_0.png\" alt=\"\"></div><div class=\"grow\"><div class=\"name\">Laser Squad</div><div class=\"bar green\" style=\"margin-top: 4px\"><i style=\"width: 40%\"></i></div></div><span class=\"eta\">4 turns</span></div>\n  <div class=\"row qr sel\"><div class=\"upic\"><img class=\"gi\" src=\"art/pictures/UL01_9032_36_0.png\" alt=\"\"></div><div class=\"grow\"><div class=\"name\">Laser Cannon</div></div><span class=\"eta\">8 turns</span></div>\n</div>"
   },
   {
    "id": "radio",
@@ -442,7 +443,7 @@ window.DS_LIBRARY = {
    "title": "Requirements",
    "layer": "game",
    "about": "What something costs, a line each: green the colony has it, gold another colony has, red nobody.",
-   "html": "<div class=\"req\" style=\"width: 300px\">\n  <div class=\"ok\"><span class=\"gi missing\">Cr</span>75 credits<span class=\"have\">1,246</span></div>\n  <div class=\"col\"><span class=\"gi missing\">iron</span>25 tons of iron<span class=\"have\">150 elsewhere</span></div>\n  <div class=\"bad\"><span class=\"gi missing\">steel</span>10 tons of steel<span class=\"have\">0</span></div>\n</div>"
+   "html": "<div class=\"req\" style=\"width: 300px\">\n  <div class=\"ok\"><span class=\"gi cash\">$</span>75 credits<span class=\"have\">1,246</span></div>\n  <div class=\"col\"><img class=\"gi\" src=\"art/icons/iron.png\" alt=\"\">25 tons of iron<span class=\"have\">150 elsewhere</span></div>\n  <div class=\"bad\"><img class=\"gi\" src=\"art/icons/steel.png\" alt=\"\">10 tons of steel<span class=\"have\">0</span></div>\n</div>"
   },
   {
    "id": "research-box",
@@ -458,7 +459,7 @@ window.DS_LIBRARY = {
    "title": "Research box",
    "layer": "game",
    "about": "What is being researched and how far it is; a click opens Research.",
-   "html": "<div class=\"panel hud-research\" style=\"height: var(--bar-h)\"><span class=\"gi missing\">tech</span><div class=\"grow\"><div class=\"t\">Advanced Medicine</div><div class=\"bar violet\"><i style=\"width: 62%\"></i></div></div></div>"
+   "html": "<div class=\"panel hud-research\" style=\"height: var(--bar-h)\"><img class=\"gi\" src=\"art/icons/tech_advanced_medicine.png\" alt=\"\"><div class=\"grow\"><div class=\"t\">Advanced Medicine</div><div class=\"bar violet\"><i style=\"width: 62%\"></i></div></div></div>"
   },
   {
    "id": "resource-bar",
@@ -480,7 +481,7 @@ window.DS_LIBRARY = {
    "title": "Resource bar",
    "layer": "game",
    "about": "Every stock, always, over its change a turn; then credits and the turn.",
-   "html": "<div class=\"hstack\" style=\"height: var(--bar-h); gap: 8px\">\n  <div class=\"panel res-bar\">\n    <div class=\"res\"><span class=\"gi missing\">food</span><span class=\"res-n\"><b class=\"fig\">412</b><small class=\"delta up\">+18</small></span></div>\n    <div class=\"res\"><span class=\"gi missing\">wood</span><span class=\"res-n\"><b class=\"fig\">175</b><small class=\"delta up\">+6</small></span></div>\n    <div class=\"res\"><span class=\"gi missing\">energy</span><span class=\"res-n\"><b class=\"fig\">96</b><small class=\"delta down\">-4</small></span></div>\n    <div class=\"res\"><span class=\"gi missing\">iron</span><span class=\"res-n\"><b class=\"fig\">150</b><small class=\"delta \">+0</small></span></div>\n  </div>\n  <div class=\"panel credits\">$ 1,246</div>\n  <div class=\"panel turn-chip\">Turn <b>12</b></div>\n</div>"
+   "html": "<div class=\"hstack\" style=\"height: var(--bar-h); gap: 8px\">\n  <div class=\"panel res-bar\">\n    <div class=\"res\"><img class=\"gi\" src=\"art/icons/food.png\" alt=\"\"><span class=\"res-n\"><b class=\"fig\">412</b><small class=\"delta up\">+18</small></span></div>\n    <div class=\"res\"><img class=\"gi\" src=\"art/icons/wood.png\" alt=\"\"><span class=\"res-n\"><b class=\"fig\">175</b><small class=\"delta up\">+6</small></span></div>\n    <div class=\"res\"><img class=\"gi\" src=\"art/icons/energy.png\" alt=\"\"><span class=\"res-n\"><b class=\"fig\">96</b><small class=\"delta down\">-4</small></span></div>\n    <div class=\"res\"><img class=\"gi\" src=\"art/icons/iron.png\" alt=\"\"><span class=\"res-n\"><b class=\"fig\">150</b><small class=\"delta \">+0</small></span></div>\n  </div>\n  <div class=\"panel credits\"><span class=\"gi cash dollar\">$</span>1,246</div>\n  <div class=\"panel turn-chip\">Turn <b>12</b></div>\n</div>"
   },
   {
    "id": "segment",
@@ -624,7 +625,7 @@ window.DS_LIBRARY = {
    "title": "Toast",
    "layer": "system",
    "about": "Why something was refused (red), or only news (.info, gold). It goes by itself after 2.5 s and 45 ms a character, and waits while the pointer rests on it.",
-   "html": "<div class=\"toast\" style=\"animation: none\"><span class=\"gi missing\">pic</span><div><div class=\"ttl\">Insufficient Funds</div><div class=\"txt\">You need 120 more credits to build the Laser Cannon.</div></div><i class=\"time\" style=\"animation: none; transform: scaleX(.6)\"></i></div>\n<div class=\"toast info no-pic\" style=\"animation: none\"><div><div class=\"ttl\">Event Log</div><div class=\"txt\">Nothing happened this turn.</div></div></div>"
+   "html": "<div class=\"toast\" style=\"animation: none\"><img src=\"art/pictures/ME01_9017_0_0.png\" alt=\"\"><div><div class=\"ttl\">Insufficient Funds</div><div class=\"txt\">You need 120 more credits to build the Laser Cannon.</div></div><i class=\"time\" style=\"animation: none; transform: scaleX(.6)\"></i></div>\n<div class=\"toast info no-pic\" style=\"animation: none\"><div><div class=\"ttl\">Event Log</div><div class=\"txt\">Nothing happened this turn.</div></div></div>"
   },
   {
    "id": "tooltip",

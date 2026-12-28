@@ -1,0 +1,20 @@
+use_save saves/Demo-sp.SAV
+set ui modern
+set mapzoom 1
+set mapview native
+dismiss D017 1
+waitfor D007 4 60000
+settle
+modern size 1920 1080
+modern click Continue
+waitfor D000 21 90000
+settle
+modern size 1920 1080
+settle
+modern shot world.modern.bmp 1920 1080
+settle
+ga zoom_territory 14
+waitfor D000 21 10000
+settle
+modern shot settlement.modern.bmp 1920 1080
+settle

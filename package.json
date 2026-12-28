@@ -19,6 +19,7 @@
     "native:check": "node tools/native.mjs check",
     "native:push": "node tools/native.mjs push",
     "native:pull": "node tools/native.mjs pull",
-    "screens": "python3 tools/export/export.py"
+    "screens": "python3 tools/export/export.py",
+    "backdrops": "python3 tools/export/backdrops.py"
   }
 }

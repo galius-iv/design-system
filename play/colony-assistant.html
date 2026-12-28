@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Colony assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  .ca .panel-head { gap: calc(12 * var(--u)); }
+  .ca .panel-head .race { width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: calc(4 * var(--u)); object-fit: cover; image-rendering: pixelated; border: 1px solid var(--edge); }
+  .ca .kpis { display: flex; gap: calc(6 * var(--u)); }
+  .ca .kpis > div { background: var(--steel-1); border-radius: calc(5 * var(--u)); padding: calc(4 * var(--u)) calc(10 * var(--u)); font-size: var(--fs-xs); color: var(--text-dim); font-weight: 400; line-height: 1.2; }
+  .ca .kpis b { display: block; font-size: var(--fs-l); color: var(--text); font-variant-numeric: tabular-nums; }
+  .ca .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 1fr; }
+  .ca .main > section { min-height: 0; display: flex; flex-direction: column; padding: var(--pad); }
+  .ca .main > section + section { border-left: 1px solid var(--edge); }
+
+  /* the task table: one line per labour kind of the whole colony (FillCALines) */
+  .thead, .line { display: grid; grid-template-columns: calc(40 * var(--u)) minmax(calc(130 * var(--u)), 1fr) 2.2fr calc(64 * var(--u)) calc(64 * var(--u)); gap: calc(10 * var(--u)); align-items: center; }
+  .thead { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--text-faint); padding: 0 calc(9 * var(--u)) calc(5 * var(--u)); }
+  .thead .r, .line .r { text-align: right; }
+  .line { padding: calc(4 * var(--u)) calc(9 * var(--u)); background: var(--steel-1); border: 1px solid transparent; border-radius: calc(4 * var(--u)); margin-bottom: calc(3 * var(--u)); cursor: pointer; }
+  .line:hover { background: var(--steel-2); }
+  .line.sel { border-color: var(--blue); background: linear-gradient(90deg, rgba(79,182,255,.2), rgba(79,182,255,.05)); }
+  .line .ic { width: calc(36 * var(--u)); height: calc(30 * var(--u)); display: grid; place-items: center; background: #0a0e14; border-radius: calc(3 * var(--u)); }
+  .line .ic img { max-width: calc(28 * var(--u)); max-height: calc(28 * var(--u)); image-rendering: pixelated; }
+  .line .nm { font-weight: 600; }
+  .line .cnt { font-variant-numeric: tabular-nums; color: var(--text-dim); }
+  .line .cnt b { color: var(--text); }
+  .line .out { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .grp { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em; color: var(--text-faint); margin: calc(10 * var(--u)) 0 calc(4 * var(--u)); }
+  .grp:first-child { margin-top: 0; }
+  .figs { display: flex; flex-wrap: wrap; gap: calc(1 * var(--u)); }
+  .figs img { width: calc(15 * var(--u)); height: calc(18 * var(--u)); image-rendering: pixelated; }
+  .figs img.room { opacity: .45; }
+  .figs img.rest, .pool img.rest { opacity: .55; filter: saturate(.5); }
+
+  /* the selected line: its worker pool and, for unit lines, its queue */
+  .det h3 { margin: 0; font-size: var(--fs-l); font-weight: 600; display: flex; align-items: center; gap: var(--gap); }
+  .pool { display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); padding: calc(10 * var(--u)); background: #0a0e14; border: 1px solid var(--edge); border-radius: var(--r); margin-top: calc(8 * var(--u)); }
+  .pool img { width: calc(22 * var(--u)); height: calc(26 * var(--u)); image-rendering: pixelated; }
+  .pool img.room { opacity: .45; }
+  .key { display: flex; gap: calc(14 * var(--u)); font-size: var(--fs-xs); color: var(--text-dim); margin-top: calc(6 * var(--u)); flex-wrap: wrap; }
+  .key img { width: calc(11 * var(--u)); height: calc(13 * var(--u)); vertical-align: -2px; margin-right: calc(3 * var(--u)); image-rendering: pixelated; }
+  .qr { gap: calc(9 * var(--u)); }
+  .qr .upic { width: calc(34 * var(--u)); height: calc(34 * var(--u)); display: grid; place-items: center; background: #0a0e14; border-radius: calc(4 * var(--u)); flex: none; }
+  .qr .upic img { max-width: calc(28 * var(--u)); max-height: calc(30 * var(--u)); image-rendering: pixelated; }
+  .qtools { display: flex; gap: calc(6 * var(--u)); align-items: center; margin-top: calc(8 * var(--u)); }
+
+  .ca .panel-foot { justify-content: flex-start; }
+  .resgrid > div { flex-direction: row; justify-content: center; gap: calc(5 * var(--u)); line-height: normal; }
+
+  body[data-layout="compact"] .ca .kpis .opt { display: none; }
+  body[data-layout="compact"] .thead, body[data-layout="compact"] .line { grid-template-columns: calc(36 * var(--u)) minmax(calc(110 * var(--u)), 1fr) 1.4fr calc(52 * var(--u)) calc(44 * var(--u)); gap: calc(7 * var(--u)); }
+  body[data-layout="compact"] .resgrid { grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: calc(4 * var(--u)); }
+  body[data-layout="compact"] .resgrid > div { flex-direction: column; gap: 0; }
+  body[data-layout="portrait"] .ca .kpis { display: none; }
+  body[data-layout="portrait"] .panel.full.ca { bottom: var(--gap); }
+  body[data-layout="portrait"] .ca .main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
+  body[data-layout="portrait"] .ca .main > section + section { border-left: 0; border-top: 1px solid var(--edge); }
+  body[data-layout="portrait"] .resgrid { row-gap: calc(4 * var(--u)); }
+  body[data-layout="portrait"] .thead, body[data-layout="portrait"] .line { grid-template-columns: calc(36 * var(--u)) minmax(calc(120 * var(--u)), 1fr) 1.6fr calc(52 * var(--u)) calc(44 * var(--u)); gap: calc(7 * var(--u)); }
+  body[data-layout="portrait"] .ca .main > section.det { overflow: auto; }
+</style></head>
+<body data-hud="top" data-backdrop="settlement" data-dim="1" data-nosel="1" data-active="colony_assistant">
+<main class="stage">
+  <div class="panel full ca riveted">
+    <div class="panel-head" data-help="Help" data-close="Done">
+      <img class="race" src="../art/pictures/CA01_1004_0_0.png" alt="">
+      <div>Colony Assistant <span class="sub">· Human Landing</span></div>
+      <div class="grow"></div>
+      <div class="kpis">
+        <div>Population<b>432 <small class="dim">/ 500</small></b></div>
+        <div>Working<b>37</b></div>
+        <div>In housing<b>14 <small class="dim">/ 15</small></b></div>
+        <div class="opt" title="Morale (Morale Information)"><span>Morale</span><b class="up">62 → 66</b></div>
+      </div>
+      <button class="btn primary" title="Optimize: every worker back to housing, then shared out again"><i data-gi="d913_optimize" class="s"></i>Optimize</button>
+    </div>
+
+    <div class="main">
+      <section>
+        <div class="thead"><span></span><span>Task</span><span>Workers</span><span class="r">Filled</span><span class="r">Output</span></div>
+        <div class="scroll grow" id="lines"></div>
+      </section>
+
+      <section class="det">
+        <h3><img class="gi" src="../art/pictures/CA01_1011_0_0.png" alt="" style="width:calc(56*var(--u));height:auto">
+          <span class="grow">Build Land Units <span class="sub">· Factory</span></span><span class="dim tabnum" style="font-size:var(--fs-m)">3 / 8</span></h3>
+        <div class="pool" id="pool"></div>
+        <div class="key">
+          <span><img src="../art/pictures/BU01_1008_2_0.png" alt="">working here (3)</span>
+          <span><img src="../art/pictures/BU01_1009_2_0.png" alt="" style="opacity:.5">room (1)</span>
+          <span><img src="../art/pictures/BU01_1011_2_0.png" alt="">on the building's other tasks (4)</span>
+        </div>
+
+        <div class="section-title" style="margin-top:calc(16*var(--u))">Land units queue · 9 labor/turn</div>
+        <div class="list">
+          <div class="row qr"><div class="upic"><img src="../art/pictures/UL01_9016_15_0.png" alt=""></div>
+            <div class="grow"><div class="name">Laser Squad</div><div class="bar green" style="margin-top:calc(4*var(--u))"><i style="width:40%"></i></div></div><span class="eta"> 4 turns</span></div>
+          <div class="row qr sel"><div class="upic"><img src="../art/pictures/UL01_9032_36_0.png" alt=""></div>
+            <div class="grow"><div class="name">Laser Cannon</div></div><span class="eta"> 8 turns</span></div>
+          <div class="row qr"><div class="upic"><img src="../art/pictures/UL01_9016_15_0.png" alt=""></div>
+            <div class="grow"><div class="name">Laser Squad</div></div><span class="eta">12 turns</span></div>
+        </div>
+        <div class="qtools">
+          <button class="btn primary" title="Add Unit"><i data-gi="d913_add_unit" class="s"></i>Add unit</button>
+          <button class="btn" title="Delete Unit"><i data-gi="d913_delete_unit" class="s"></i>Delete</button>
+          <span class="grow"></span>
+          <span class="check on" title="Toggle the Circular Queue"><i data-gi="d913_toggle_the_circular_queue" class="s"></i>Circular</span>
+        </div>
+        <div class="section-title" style="margin-top:calc(16*var(--u))">Buildings with this task</div>
+        <div class="row bl"><img src="../art/pictures/BU01_9000_13_0.png" alt="" style="width:calc(50*var(--u));image-rendering:pixelated">
+          <div class="grow"><div class="name">Factory</div><div class="meta">Trade 1 · Iron -&gt; Steel 3 (locked) · Build Units 3</div></div>
+          <span class="tabnum">7 / 8</span><button class="btn" title="Open the building panel">Open</button></div>
+      </section>
+    </div>
+
+  </div>
+</main>
+<script>
+  const D = '../art/pictures/';
+  const fig = (f, n, cls) => Array.from({ length: n }, () => `<img ${cls ? `class="${cls}"` : ''} src="${D}BU01_${f}_2_0.png" alt="">`).join('');
+  // [icon (alias or file), name, filled, room, rest, output, outClass]
+  const L = [
+    ['Labor', [
+      ['food', 'Food', 9, 2, 5, '30', 'up'],
+      ['wood', 'Wood', 5, 2, 9, '6', 'up'],
+      ['iron', 'Mine Iron', 4, 1, 0, '10', 'up'],
+      ['energy', 'Energy', 4, 1, 0, '12', 'up'],
+      ['research', 'Research', 3, 0, 1, '18', 'violet'],
+      ['electronics', 'Electronic Parts', 1, 0, 3, '2', 'up'],
+      ['happy', 'Culture', 2, 9, 2, '4', 'up'],
+      ['steel', 'Iron -> Steel', 3, 1, 4, '4', 'up'],
+      ['taxes', 'Trade', 2, 6, 8, '24', 'gold'],
+      ['@BU01_9000_46_0.png', 'House Populace', 14, 1, 0, '—', 'dim'],
+    ]],
+    ['Unit production', [
+      ['@UL01_9016_15_0.png', 'Build Land Units', 3, 1, 4, '9', '', 1],
+      ['@UL01_9001_2_0.png', 'Build Special Units', 1, 5, 2, '3', ''],
+    ]],
+  ];
+  const icon = k => k[0] === '@' ? `<img src="${D}${k.slice(1)}" alt="">` : `<i data-gi="${k}"></i>`;
+  let h = '';
+  for (const [g, rows] of L) {
+    h += `<div class="grp">${g}</div>`;
+    for (const [k, n, f, r, o, out, oc, sel] of rows)
+      h += `<div class="line${sel ? ' sel' : ''}" title="Select Task"><div class="ic">${icon(k)}</div><div class="nm">${n}</div>
+        <div class="figs">${fig(1008, f)}${fig(1009, r, 'room')}${fig(1011, o, 'rest')}</div>
+        <div class="cnt r"><b>${f}</b> / ${f + r + o}</div><div class="out r ${oc}" ${oc === 'violet' ? 'style="color:var(--violet)"' : ''}>${out}</div></div>`;
+  }
+  document.getElementById('lines').innerHTML = h;
+  document.getElementById('pool').innerHTML = fig(1008, 3) + fig(1009, 1, 'room') + fig(1011, 4, 'rest');
+</script>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+</body></html>

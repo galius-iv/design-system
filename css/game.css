@@ -60,10 +60,6 @@ button.res:hover { border-color: var(--edge-hi); background: var(--steel-1); }
 .hud-rail .btn.icon { background: transparent; border-color: transparent; }
 .hud-rail .btn.icon:hover { background: var(--steel-2); }
 .hud-rail .btn.icon.on { background: rgba(79,182,255,.15); }
-/* the game's $ sign: the left end of the credits box picture */
-.gi.dollar { object-fit: cover; object-position: left center; width: calc(14 * var(--u)); }
-/* the Taxes button is the credits box: its $ end is the icon */
-.gi.gi-taxes, .gi.gi-credits { object-fit: cover; object-position: left center; }
 
 /* research ticker */
 .hud-research { display: flex; align-items: center; gap: calc(8 * var(--u)); height: 100%; padding: 0 calc(10 * var(--u)); min-width: calc(200 * var(--u)); cursor: pointer; }
@@ -250,7 +246,7 @@ body[data-demo][data-layout="portrait"] .drawer { animation-name: win-up; }
 @keyframes screen-out { to { opacity: 0; scale: 1.025; } }
 html[data-motion="reduced"]::view-transition-old(root), html[data-motion="off"]::view-transition-old(root) { animation: none; }
 /* ------------------------------------------------------------ the buttons' pictures */
-/* modern-ui's shell.js draws a control with the game's own picture cleaned of its plate (img.ci,
+/* play/shell.js draws a control with the game's own picture cleaned of its plate (img.ci,
    assets/clean/, already enlarged: drawn smooth); the game's other pictures (units,
    buildings, resources) stay img.gi. Sized by height: the pictures are of all widths. */
 img.ci { height: calc(22 * var(--u)); width: auto; max-width: calc(56 * var(--u)); object-fit: contain; flex: none;
@@ -438,3 +434,12 @@ html[data-motion="off"] .turn-banner, html[data-motion="reduced"] .turn-banner {
 .mm-item.open .ic, .mm-item:hover .ic { background: var(--green); }
 .mm-item .more { margin-left: auto; color: var(--text-faint); font-weight: 400; transition: transform .15s; }
 .mm-item.open .more { transform: rotate(90deg); }
+
+/* ------------------------------------------------------------------ over the map */
+/* money: the letter in gold, where the original had a picture (modern_hud.c mh_button) */
+.gi.cash { display: inline-grid; place-items: center; color: var(--gold); font-weight: 700; font-size: calc(24 * var(--u)); line-height: 1; }
+.gi.cash.s, .gi.cash.dollar { font-size: calc(17 * var(--u)); }
+.gi.cash.dollar { width: calc(12 * var(--u)); }
+/* a place on the map's picture that can be clicked: a diamond, as the tiles are (play/shell.js puts it there) */
+.map-spot { position: absolute; transform: translate(-50%, -50%); padding: 0; border: 0; cursor: pointer; background: transparent; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.map-spot:hover, .map-spot:focus-visible { background: color-mix(in srgb, var(--blue) 35%, transparent); }

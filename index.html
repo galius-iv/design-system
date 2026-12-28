@@ -41,6 +41,11 @@
   .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 26px; }
   .shot { display: block; color: var(--text-dim); font-size: var(--fs-s); }
   .shot img { display: block; width: 100%; border: 1px solid var(--edge); margin-bottom: 5px; }
+  .live { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--edge); margin-bottom: 5px; background: #000; }
+  .live iframe { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .icons > div { display: flex; align-items: center; gap: 10px; font: 12px var(--mono); color: var(--text-dim); overflow-wrap: anywhere; min-width: 0; }
+  .icons .gi { width: 36px; height: 28px; }
   .shot:target img { border-color: var(--blue); }
 </style></head>
 <body>
@@ -48,7 +53,7 @@
 <header class="site-header"><div class="container">
   <a class="site-brand" href="#top">Galius IV</a>
   <nav class="site-nav">
-    <a href="#foundations">Foundations</a><a href="#components">Components</a>
+    <a href="#play">Play</a><a href="#foundations">Foundations</a><a href="#components">Components</a>
     <a href="#screens">Screens</a><a href="#writing">Writing</a><a href="#use">Use</a>
   </nav>
 </div></header>
@@ -60,9 +65,19 @@
   <p class="lead">The tokens, components and screens of OpenDeadlock's modern interface, kept in step with the game's own code. Born from Deadlock 2's own look: bevelled steel panels, the game's
     green list text, its gold money and red alerts, pixel art kept sharp.</p>
   <div class="actions">
-    <a class="btn primary large" href="#components">Components</a>
+    <a class="btn primary large" href="play/main-menu.html">Play</a>
+    <a class="btn large" href="#components">Components</a>
     <a class="btn large" href="#screens">Screens</a>
   </div>
+</div></section>
+
+<!-- ============================================================ play -->
+<section class="section" id="play"><div class="container">
+  <h2>Play</h2>
+  <p class="dim">The components put together over in-game screenshots: a page each in <code>play/</code>, plain HTML,
+    joined into one game to click through. Change a token, a component's CSS or a page, reload, and see it in place.
+    No rule of the game runs here.</p>
+  <div class="shots" id="plays"></div>
 </div></section>
 
 <!-- ============================================================ foundations -->
@@ -91,6 +106,10 @@
     territories). <code>--mono</code> is for code on the
     web only: the game's numbers, keys and fields are Rajdhani too. Nothing smaller than <code>--fs-xs</code>.</p>
   <div class="typescale" id="typescale"></div>
+
+  <h3>Icons</h3>
+  <p class="dim">The original's own, in <code>art/icons/</code>: only those used here.</p>
+  <div class="icons" id="icons"></div>
 
   <h3>Scale and space</h3>
   <p class="dim">Every size is a multiple of <code>--u</code>: <code>calc(12 * var(--u))</code>, never bare px.
@@ -127,8 +146,8 @@
 <section class="section" id="screens"><div class="container">
   <div class="themebar"><h2>Screens</h2><span class="grow"></span>
     <span class="seg" id="sizes"><span class="on" data-size="wide">Wide</span><span data-size="compact">Compact</span><span data-size="portrait">Portrait</span></span></div>
-  <p class="dim">Drawn by the game itself (<span id="shots-rev"></span>), at three window sizes. The game's pictures are
-    not in this repository: a hatched box holds each one's place.</p>
+  <p class="dim">Drawn by the game itself (<span id="shots-rev"></span>), at three window sizes: the reference for the
+    interface alone, so a hatched box holds each picture's place.</p>
   <div id="shots"></div>
 </div></section>
 
@@ -171,11 +190,13 @@
 </div></section>
 </main>
 
-<footer class="site-footer"><div class="container">Galius IV Design System · the game's pictures come from the
-  player's own copy of Deadlock 2 and are never in the repository.</div></footer>
+<footer class="site-footer"><div class="container">Galius IV Design System · the icons, pictures and in-game
+  screenshots are from Deadlock II: Shrine Wars (Cyberlore Studios, Accolade, 1998) and stay their owner's.</div></footer>
 
 <script src="docs/tokens.js"></script>
 <script src="docs/library.js"></script>
+<script src="art/icons.js"></script>
+<script src="play/screens.js"></script>
 <script src="js/motion.js"></script>
 <script>
   const T = window.DS_TOKENS || [];
@@ -215,6 +236,14 @@
         <p class="note meta">${c.css.map(x => `<code>${x}</code>`).join(' ')} ${c.native.map(x => `<code class="nat">${x.replace('platform/', '').replace(':', ' ')}</code>`).join(' ')}
           ${c.screens.map(x => `<a href="#s-${x.replace('/', '-')}">${esc(shotOf[x].title)}</a>`).join(', ')}</p>
         ${c.html ? `<details><summary>Code</summary><pre>${esc(c.html)}</pre></details>` : ''}</div>`).join('');
+
+  document.getElementById('icons').innerHTML = DS_ICONS.map(n => `<div><img class="gi" loading="lazy" src="art/icons/${n}.png" alt="">${n}</div>`).join('');
+
+  // the playable screens, live and small
+  document.getElementById('plays').innerHTML = SCREENS.map(x =>
+    `<a class="shot" href="play/${x.file}.html"><div class="live"><iframe loading="lazy" tabindex="-1" src="play/${x.file}.html?layout=wide" title="${esc(x.title)}"></iframe></div><span>${esc(x.title)}</span></a>`).join('');
+  const fit = () => document.querySelectorAll('.live').forEach(e => { e.firstChild.style.transform = `scale(${e.clientWidth / 1600})`; });
+  fit(); addEventListener('resize', fit);
 
   // the screens, at the size chosen
   let size = 'wide';
