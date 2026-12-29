@@ -4,6 +4,9 @@ The tokens, components and screens of [OpenDeadlock](https://github.com/galius-i
 modern interface, in one place where they can be looked at, discussed and changed without
 building the game, and brought back into it.
 
+**[See it live](https://galius-iv.github.io/design-system/)**, or [click through the game's interface](https://galius-iv.github.io/design-system/play/main-menu.html).
+Every commit to `main` publishes the site anew.
+
 Open `index.html` (from the disk, or `npm start`): every token, component and screen. Open
 `play/main-menu.html` to click through the interface over in-game screenshots.
 
@@ -50,7 +53,7 @@ repository gets covers its code and design, not `art/`.
 Only what a page here shows goes in, never a whole archive, and no sound, film or program. `art/icons.json`
 says which picture of the game each icon is. `screens/` stays without pictures: it is the reference for the interface alone.
 
-## Before it goes public
+## Still open
 
 - Pick a licence for the code and the design: there is none yet. Leave `art/` out of it.
 - Some screens show sentences the original's writers wrote (mission briefings, what a building
