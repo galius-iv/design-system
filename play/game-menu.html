@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Game menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  .gm { width: min(calc(440 * var(--u)), calc(100vw - 2 * var(--gap))); }
+  .gm .game { display: flex; gap: var(--pad); align-items: center; padding: var(--pad); border-bottom: 1px solid var(--edge);
+    background: linear-gradient(90deg, rgba(110,240,142,.07), transparent); }
+  .gm .game img.fig { width: calc(54 * var(--u)); height: calc(72 * var(--u)); object-fit: cover; object-position: 50% 30%; border-radius: calc(4 * var(--u)); border: 1px solid var(--edge); image-rendering: pixelated; }
+  .gm .game .t { font-size: var(--fs-l); font-weight: 600; }
+  .gm .game .m { font-size: var(--fs-s); color: var(--text-dim); }
+  /* the two disk buttons of the original, as big tiles */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: var(--pad) var(--pad) 0; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--u)); padding: calc(14 * var(--u)) var(--gap) calc(10 * var(--u));
+    background: linear-gradient(var(--steel-2), var(--steel-1)); border: 1px solid var(--edge); border-top-color: var(--edge-hi); border-radius: var(--r); cursor: pointer; }
+  .tile:hover { border-color: var(--green-dim); }
+  .tile .gi { width: calc(52 * var(--u)); height: calc(40 * var(--u)); }
+  .tile b { font-size: var(--fs-l); }
+  .tile .k { display: flex; gap: calc(6 * var(--u)); align-items: center; font-size: var(--fs-xs); color: var(--text-faint); }
+  .menu { display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding: var(--pad); }
+  .menu .row { padding: calc(10 * var(--u)) calc(12 * var(--u)); font-size: var(--fs-m); }
+  .menu .row .gi, .menu .row img.ci, .menu .row .no-pic { width: calc(26 * var(--u)); height: calc(26 * var(--u)); flex: none; }
+  .menu .row.exit .name { color: #ffb1ab; }
+  .menu .row .kbd { margin-left: auto; }
+</style></head>
+<body data-hud="world" data-backdrop="world" data-dim="1" data-nosel="1">
+<main class="stage">
+  <div class="panel sheet gm riveted">
+    <div class="panel-head" data-close="Cancel"><i data-gi="options" class="s"></i>Game Options<span class="grow"></span></div>
+    <div class="game">
+      <img class="fig" src="../art/pictures/PT01_29_0_0.png" alt="Human">
+      <div class="grow">
+        <div class="t">Human Landing</div>
+        <div class="m">Human colony · Random scenario · Conquest</div>
+        <div class="m">Turn <b class="green">12</b> · 3 opponents · Fair Fight</div>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile" title="Load"><i data-gi="d025_load"></i><b>Load</b><span class="k"><span class="kbd">Ctrl L</span>quick <span class="kbd">Shift F9</span></span></div>
+      <div class="tile" title="Save"><i data-gi="d025_save"></i><b>Save</b><span class="k"><span class="kbd">Ctrl S</span>quick <span class="kbd">Shift F5</span></span></div>
+    </div>
+    <div class="menu">
+      <div class="row" title="Play Settings"><i data-gi="options"></i><span class="name">Play Settings</span><span class="dim" style="font-size:var(--fs-s)">detail, borders, sound, event log</span></div>
+      <div class="row" title="Settings"><span class="no-pic"></span><span class="name">Settings</span><span class="dim" style="font-size:var(--fs-s)">display, interface, keys, network (new)</span></div>
+      <div class="row exit" title="Exit Scenario"><i data-gi="d007_quit"></i><span class="name">Exit Scenario</span><span class="dim" style="font-size:var(--fs-s)">asks to save first</span><span class="kbd">Ctrl N</span></div>
+    </div>
+  </div>
+</main>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+</body></html>

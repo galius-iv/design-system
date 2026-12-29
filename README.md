@@ -4,12 +4,15 @@ The tokens, components and screens of [OpenDeadlock](https://github.com/galius-i
 modern interface, in one place where they can be looked at, discussed and changed without
 building the game, and brought back into it.
 
-Open `index.html` (from the disk, or `npm start`): every token, component and screen.
+Open `index.html` (from the disk, or `npm start`): every token, component and screen. Open
+`play/main-menu.html` to click through the interface over in-game screenshots.
 
 | Path | What |
 | --- | --- |
 | `tokens/tokens.json` | The source of every colour, face, size and duration (W3C Design Tokens format). |
 | `components/` | The components, a file each: what it is for, its markup, its classes, and the C function of the game that draws it. |
+| `play/` | The components put together: a page a screen, plain HTML over an in-game screenshot, joined into one game to click through. |
+| `art/` | What the pages show of the original: `icons/` by name, `pictures/` by the game's own resource name, `backdrops/` the in-game screenshots. |
 | `screens/` | The game's screens as the game draws them, at three window sizes, with a box in place of each of its pictures. |
 | `css/` | `components.css` for any surface, `game.css` the game's own parts, `web.css` a website's, `themes/` the looks: Tactical (the default) and Steel (`core.css`) are the game's, Foundry and Console are drafts. |
 | `js/motion.js` | How controls answer: the flash, a refusal with its reason, toasts, counting figures. |
@@ -38,15 +41,18 @@ reaches it in two ways ([CONTRIBUTING.md](CONTRIBUTING.md)):
 
 `npm run native:check` says where the two differ, `npm run native:pull` takes the colours the game changed.
 
-## What must never be here
+## The original's art
 
-The game's pictures, sounds and films, or anything made from them: they are their rights
-holder's. `.gi.missing` holds a picture's place in a component, and `tools/export` draws a box in
-place of every picture in a screen.
+`art/` holds a selection of Deadlock 2's own icons, pictures and in-game screenshots, so that the
+interface can be tried out as it looks in the game. They are their rights holder's; whatever licence this
+repository gets covers its code and design, not `art/`.
+
+Only what a page here shows goes in, never a whole archive, and no sound, film or program. `art/icons.json`
+says which picture of the game each icon is. `screens/` stays without pictures: it is the reference for the interface alone.
 
 ## Before it goes public
 
-- Pick a licence: there is none yet.
+- Pick a licence for the code and the design: there is none yet. Leave `art/` out of it.
 - Some screens show sentences the original's writers wrote (mission briefings, what a building
   is for). Decide whether they stay; what is committed once stays in the history.
 

@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  .tech { display: grid; grid-template-columns: calc(270 * var(--u)) 1fr; gap: var(--gap); }
+  .tech > * { min-height: 0; min-width: 0; }
+  .foot-img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); image-rendering: pixelated; object-fit: contain; }
+
+  /* ---- the side panel: D914 (research bar, Accept / Cancel changes, Clear, Help) */
+  .side { display: flex; flex-direction: column; }
+  .side .panel-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--pad); }
+  .side .panel-body > * { flex: none; }
+  .now { display: flex; gap: var(--gap); align-items: center; }
+  .now img { width: calc(74 * var(--u)); height: calc(74 * var(--u)); image-rendering: pixelated; border-radius: calc(4 * var(--u)); border: 1px solid var(--violet); flex: none; }
+  .now .t { font-size: var(--fs-l); font-weight: 600; line-height: 1.15; }
+  .now .eta { font-size: calc(28 * var(--u)); font-weight: 700; color: var(--violet); line-height: 1; font-variant-numeric: tabular-nums; }
+  .now .eta small { font-size: var(--fs-s); font-weight: 400; color: var(--text-dim); }
+  /* the research bar, without figures */
+  .rbar { height: calc(10 * var(--u)); border-radius: 5px; background: #222c39; overflow: hidden; display: flex; }
+  .rbar i { display: block; height: 100%; background: var(--violet); }
+  .qn { width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: radial-gradient(circle at 35% 35%, #ffe08a, #c98a12); color: #1b1300; font-weight: 700; font-size: var(--fs-xs); }
+  .side .panel-foot { flex-wrap: wrap; }
+
+  /* ---- the tree (D002): a column per level, lamps as the original's */
+  .tree { display: flex; flex-direction: column; }
+  .tree .panel-head .tabs-lv { display: flex; gap: calc(4 * var(--u)); font-size: var(--fs-s); font-weight: 400; }
+  .field { position: relative; flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+  .cols { position: relative; display: flex; gap: calc(22 * var(--u)); padding: calc(10 * var(--u)) var(--pad) var(--pad); min-height: 100%; width: max-content; }
+  .col { display: flex; flex-direction: column; width: calc(140 * var(--u)); }
+  .col .stack { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: calc(5 * var(--u)); }
+  .card { position: relative; z-index: 1; display: flex; align-items: center; gap: calc(6 * var(--u)); height: calc(46 * var(--u));
+    padding: calc(4 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)); border-radius: calc(5 * var(--u));
+    background: var(--steel-1); border: 1px solid var(--edge); cursor: pointer; }
+  .card img { width: calc(36 * var(--u)); height: calc(36 * var(--u)); image-rendering: pixelated; border-radius: 3px; flex: none; }
+  .card .n { flex: 1; min-width: 0; font-size: var(--fs-s); line-height: 1.12; color: var(--green); }
+  .card .lamp { width: calc(12 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; flex: none; }
+  .card.locked { opacity: .55; }
+  .card.locked img { filter: grayscale(.8) brightness(.7); }
+  .card.locked .n { color: var(--text-dim); }
+  .card.locked .lamp { background: radial-gradient(circle at 35% 35%, #ff9a90, #b3261e); }
+  .card.avail .lamp { background: radial-gradient(circle at 35% 35%, #ffe08a, #e08a12); box-shadow: 0 0 calc(6 * var(--u)) rgba(255,180,40,.6); }
+  .card.avail:hover, .card.sel { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 calc(12 * var(--u)) rgba(79,182,255,.35); }
+  .card.known { background: linear-gradient(90deg, rgba(87,214,133,.20), rgba(87,214,133,.05)); border-color: var(--green-dim); }
+  .card.known .lamp { background: var(--ok); -webkit-mask: none; display: grid; place-items: center; }
+  .card.known .lamp::after { content: "✓"; color: #062010; font-size: calc(9 * var(--u)); font-weight: 700; line-height: 1; }
+  .card.queued { border-color: #c98a12; background: linear-gradient(90deg, rgba(243,196,84,.16), rgba(243,196,84,.03)); }
+  .card.queued .lamp { display: none; }
+  .card.now { border-color: var(--violet); background: linear-gradient(90deg, rgba(185,140,255,.24), rgba(185,140,255,.04)); }
+  .card .prog { position: absolute; left: calc(4 * var(--u)); right: calc(4 * var(--u)); bottom: calc(2 * var(--u)); height: calc(3 * var(--u)); border-radius: 2px; background: #222c39; overflow: hidden; }
+  .card .prog i { display: block; height: 100%; background: var(--violet); }
+  .wires { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+  .wires path { fill: none; stroke-width: 1.5; }
+  .wires .k { stroke: var(--green-dim); } .wires .q { stroke: #c98a12; } .wires .x { stroke: #6b2a2a; } .wires .hl { stroke: var(--blue); stroke-width: 2.5; }
+
+  .seltech { display: flex; gap: var(--gap); }
+  .seltech img { width: calc(64 * var(--u)); height: calc(64 * var(--u)); image-rendering: pixelated; border-radius: 3px; flex: none; border: 1px solid var(--blue); }
+  .seltech .k { font-size: var(--fs-xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: .08em; margin-top: calc(4 * var(--u)); }
+  .seltech .v { font-size: var(--fs-s); }
+  body[data-layout="compact"] .seltech img { display: none; }
+  body[data-layout="portrait"] .side .selbox { display: none; }
+  /* the tip over the selected card (the original's right click opens D906) */
+  .tip-card { position: absolute; z-index: 5; width: calc(250 * var(--u)); pointer-events: none; }
+  .tip-card .panel-body { display: flex; gap: var(--gap); padding: calc(9 * var(--u)); }
+  .tip-card img { width: calc(64 * var(--u)); height: calc(64 * var(--u)); image-rendering: pixelated; border-radius: 3px; flex: none; }
+  .tip-card .k { font-size: var(--fs-xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: .08em; margin-top: calc(4 * var(--u)); }
+  .tip-card .v { font-size: var(--fs-s); }
+
+  body[data-layout="compact"] .tech { grid-template-columns: calc(230 * var(--u)) 1fr; }
+  body[data-layout="compact"] .side .now img { display: none; }
+  body[data-layout="portrait"] .tech { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  body[data-layout="portrait"] .side .panel-body { flex-direction: row; overflow: hidden; }
+  body[data-layout="portrait"] .side .panel-body > .nowbox { flex: 1.1; }
+  body[data-layout="portrait"] .side .panel-body > div:last-child { flex: .6; min-width: 0; }
+  body[data-layout="portrait"] .full.tech { bottom: var(--gap); }
+  /* the window's corner (? x) is the top right one: the tree's head side by side, the
+     side panel's in portrait, where the side panel is on top */
+  body:not([data-layout="portrait"]) .side .panel-head .win-help, body:not([data-layout="portrait"]) .side .panel-head .win-close { display: none; }
+  body[data-layout="portrait"] .tree .panel-head .win-help, body[data-layout="portrait"] .tree .panel-head .win-close { display: none; }
+</style></head>
+<body data-hud="top" data-backdrop="black">
+<main class="stage">
+  <div class="full tech">
+    <aside class="panel side">
+      <div class="panel-head" data-help="Help" data-close="Cancel changes"><i data-gi="research"></i>Research<span class="grow"></span></div>
+      <div class="panel-body">
+        <div class="nowbox vstack">
+          <div class="section-title">Researching now</div>
+          <div class="now">
+            <img src="../art/pictures/BT01_1000_0_0.png" alt="">
+            <div class="grow">
+              <div class="t">Advanced Medicine</div>
+              <div class="eta">3 <small>turns left</small></div>
+            </div>
+          </div>
+          <div class="rbar" title="Research Bar"><i style="width:62%"></i></div>
+        </div>
+        <div class="selbox">
+          <div class="section-title">Selected</div>
+          <div class="seltech">
+            <img src="../art/pictures/BT01_1010_0_0.png" alt="">
+            <div class="grow"><div style="font-weight:600">Synthetic Fertilizer</div><div class="dim" style="font-size:var(--fs-xs)">Queued 2nd</div>
+              <div class="k">Requires</div><div class="v">Advanced Medicine and Metallurgy</div>
+              <div class="k">Gives you</div><div class="v green">Hydroponic Farm</div></div>
+          </div>
+          <button class="btn ghost" style="margin-top:calc(4*var(--u));font-size:var(--fs-s)" title="Technology Details (right-click)">Technology details…</button>
+        </div>
+        <div class="faint" style="font-size:var(--fs-xs)"><span class="mouse-only">Click to queue or remove · right-click for details</span><span class="touch-only">Tap to queue or remove · hold for details</span></div>
+      </div>
+      <div class="panel-foot">
+        <button class="btn" title="Clear"><i data-gi="clear"></i>Clear</button>
+        <span class="grow"></span>
+        <button class="btn icon" title="Cancel changes"><i data-gi="cancel"></i></button>
+        <button class="btn primary" title="Accept changes"><i data-gi="ok"></i>Accept</button>
+      </div>
+    </aside>
+
+    <section class="panel tree">
+      <div class="panel-head" data-help="Help" data-close="Cancel changes">Technology tree <span class="sub">· 2/47 Researched</span><span class="grow"></span>
+        <span class="sub wide-only">Wires show what each technology requires</span></div>
+      <div class="field" id="field">
+        <div class="cols" id="cols"><svg class="wires" id="wires"></svg></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  /* the 47 technologies: [number, name, level, requires]. Numbers are the game's
+     (g_techInfo order: TT01 picture 7999 + n, BT01 999 + n); levels and requirements
+     from the game's help texts (string table, "Level Two / Requires / Gives You"),
+     column order the D002 menu's. */
+  const TECH = [
+    [1, 'Advanced Medicine', 1, []], [2, 'Metallurgy', 1, []], [3, 'Nuclear Fusion', 1, []], [4, 'Electronics', 1, []],
+    [5, 'Shockwave Projector', 2, [1]], [9, 'Cloning', 2, [1]], [11, 'Synthetic Fertilizer', 2, [1, 2]], [8, 'Automation', 2, [2]],
+    [13, 'Hoverway', 2, [2]], [16, 'Molecular Bonding', 2, [2]], [7, 'Fusion Cannon', 2, [3, 2]], [12, 'Neutronic Fuel', 2, [3]],
+    [6, 'Flak', 2, [3]], [14, 'Chaos Computers', 2, [4, 3]], [15, 'Rocketry', 2, [4]], [10, 'SAM Missiles', 2, [4]],
+    [18, 'Underwater Tracking', 3, [11, 8]], [17, 'Zero Friction Hulls', 3, [5, 9]], [19, 'Advanced Structures', 3, [13, 16]],
+    [20, 'Endurium Mining', 3, [7, 12]], [21, 'Starflare Bombs', 3, [12, 6]], [22, 'Anti-matter Containment', 3, [6, 14]],
+    [23, 'Targeting Computers', 3, [14, 15]], [24, 'Proximity Detectors', 3, [15, 10]], [25, 'Energy Deflectors', 3, [10]],
+    [26, 'Ion Weapons', 4, [17]], [27, 'Power Cells', 4, [18, 19]], [28, 'Anti-Matter Rifles', 4, [19]], [29, 'Triidium Processing', 4, [20]],
+    [30, 'Cortex Scanners', 4, [23, 22]], [31, 'Orbital Surveillance', 4, [23, 24]], [32, 'Psi Helmet', 4, [21, 22]],
+    [33, 'Native Languages', 5, [26]], [34, 'Vortex Emitters', 5, [26, 27]], [35, 'Food Replication', 5, [27, 28]],
+    [36, 'Disruptor Beams', 5, [29]], [37, 'Anti-Matter Deflectors', 5, [31, 30]], [38, 'Metal Replication', 5, [32, 29]],
+    [41, 'Sub-Space Scanner', 5, [25]], [39, 'Cloaking', 5, [32, 30]], [40, 'Assault Armor', 5, [28]],
+    [42, 'Mesotronic Generators', 6, [33, 34]], [43, 'Advanced Cloaking', 6, [35, 40]], [44, 'Anti-Matter Beams', 6, [36, 41]], [45, 'Uncloaking', 6, [41]],
+    [46, 'Transporters', 7, [44, 43, 45]], [47, 'Time Dilation', 8, []],
+  ];
+  const KNOWN = new Set([2, 4]);              // Metallurgy, Electronics
+  const QUEUE = [1, 11, 3];                   // Advanced Medicine (now), Synthetic Fertilizer, Nuclear Fusion
+  const SEL = 11;
+  const LEVELS = ['Level One', 'Level Two', 'Level Three', 'Level Four', 'Level Five', 'Level Six', 'Level Seven', 'Victory'];
+  const tt = n => `../art/pictures/TT01_${7999 + n}_0_0.png`;
+  const name = Object.fromEntries(TECH.map(t => [t[0], t[1]]));
+  const reqs = Object.fromEntries(TECH.map(t => [t[0], t[3]]));
+  const can = n => !KNOWN.has(n) && !QUEUE.includes(n) && n !== 47 && reqs[n].every(r => KNOWN.has(r) || QUEUE.includes(r));
+  const state = n => KNOWN.has(n) ? 'known' : QUEUE.includes(n) ? 'queued' : can(n) ? 'avail' : 'locked';
+
+  const cols = document.getElementById('cols');
+  LEVELS.forEach((lv, i) => {
+    const items = TECH.filter(t => t[2] === i + 1);
+    cols.insertAdjacentHTML('beforeend', `<div class="col"><div class="stack">${items.map(([n, nm]) => {
+      const s = state(n), q = QUEUE.indexOf(n);
+      return `<div class="card ${s}${q === 0 ? ' now' : ''}${n === SEL ? ' sel' : ''}" data-n="${n}" title="${nm}">
+        <img src="${tt(n)}" alt=""><span class="n">${nm}</span>${q >= 0 ? `<span class="qn">${q + 1}</span>` : ''}<span class="lamp"></span>
+        ${q === 0 ? '<span class="prog"><i style="width:62%"></i></span>' : ''}</div>`;
+    }).join('')}</div></div>`);
+  });
+
+  /* wires: from each requirement's right edge to the card's left edge */
+  function wire() {
+    const svg = document.getElementById('wires'), base = cols.getBoundingClientRect();
+    svg.setAttribute('width', cols.scrollWidth); svg.setAttribute('height', cols.scrollHeight);
+    const box = n => cols.querySelector(`[data-n="${n}"]`).getBoundingClientRect();
+    let d = '';
+    TECH.forEach(([n, , , rq]) => rq.forEach(r => {
+      const a = box(r), b = box(n);
+      const x1 = a.right - base.left, y1 = a.top + a.height / 2 - base.top, x2 = b.left - base.left, y2 = b.top + b.height / 2 - base.top;
+      const mx = x2 - 11 * (b.width / 140);
+      const cls = n === SEL ? 'hl' : KNOWN.has(r) && (KNOWN.has(n) || QUEUE.includes(n)) ? 'k' : (KNOWN.has(r) || QUEUE.includes(r)) && QUEUE.includes(n) ? 'q' : KNOWN.has(r) ? 'k' : 'x';
+      d += `<path class="${cls}" d="M${x1},${y1} H${mx} V${y2} H${x2}"/>`;
+    }));
+    svg.innerHTML = d;
+  }
+  addEventListener('resize', wire);
+  window.onShell = () => requestAnimationFrame(wire);
+</script>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+</body></html>

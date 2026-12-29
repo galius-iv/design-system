@@ -1,0 +1,434 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  .st-body { flex: 1; min-height: 0; display: grid; grid-template-columns: calc(210 * var(--u)) minmax(0, 1fr); }
+  /* the sections, left; the chosen one's settings, right */
+  .st-nav { border-right: 1px solid var(--edge); padding: var(--pad) calc(8 * var(--u)); display: flex; flex-direction: column; gap: calc(3 * var(--u)); overflow: auto; }
+  .st-nav a { display: flex; align-items: center; gap: calc(9 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)); border-radius: calc(5 * var(--u)); color: var(--text-dim); text-decoration: none; font-size: var(--fs-m); cursor: pointer; }
+  .st-nav a .gi { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+  .st-nav a:hover { background: var(--steel-1); color: var(--text); }
+  .st-nav a.on { background: rgba(79,182,255,.14); color: var(--text); box-shadow: inset calc(3 * var(--u)) 0 0 var(--blue); }
+  /* one section at a time (the nav is a set of tabs), its settings in two columns:
+     nothing scrolls. Where the window is small the hints become tooltips. */
+  .st-main { overflow: hidden; padding: 0 calc(24 * var(--u)) var(--pad); }
+  .st-sec { display: none; padding-top: calc(18 * var(--u)); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(36 * var(--u)); align-content: start; }
+  .st-sec.on { display: grid; }
+  .st-sec > h2, .st-sec > p, .st-sec > .st-ui, .st-sec > .st-keys { grid-column: 1 / -1; }
+  .st-sec > h2 { display: flex; align-items: center; gap: calc(9 * var(--u)); margin: 0 0 calc(4 * var(--u)); font-size: var(--fs-l); font-weight: 600; }
+  .st-sec > h2 .gi { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+  .st-sec > p { margin: 0 0 calc(8 * var(--u)); color: var(--text-dim); font-size: var(--fs-s); }
+  /* a setting: its name and what it does, left; the control, right */
+  .st-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap) calc(20 * var(--u)); align-items: center; padding: calc(10 * var(--u)) 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .st-row .nm { font-size: var(--fs-m); display: flex; align-items: center; gap: calc(7 * var(--u)); flex-wrap: wrap; }
+  .st-row .hint { font-size: var(--fs-xs); color: var(--text-faint); margin-top: calc(2 * var(--u)); line-height: 1.4; }
+  .st-row .ctl { display: flex; align-items: center; gap: var(--gap); justify-content: flex-end; }
+  .st-row .ctl .seg > * { min-width: calc(64 * var(--u)); text-align: center; }
+  .st-row .ctl .slider { width: calc(150 * var(--u)); }
+  .st-row .ctl .v { width: calc(42 * var(--u)); text-align: right; font-variant-numeric: tabular-nums; color: var(--text-dim); font-size: var(--fs-s); }
+  .st-row .ctl .check { padding: 0; }
+  .st-row .ctl .input { width: calc(200 * var(--u)); }
+  .st-row .ctl .input.n { width: calc(64 * var(--u)); text-align: center; }
+  .st-row.off .nm, .st-row.off .ctl { opacity: .4; }
+  /* where a setting comes from: the original's Play Settings, the port's opendeadlock.ini, new */
+  .src { font: 600 var(--fs-xs) var(--mono, monospace); padding: 0 calc(6 * var(--u)); border-radius: 99px; line-height: 1.6; letter-spacing: .02em; white-space: nowrap; }
+  .src.orig { color: #e7c873; background: rgba(243,196,84,.12); }
+  .src.port { color: #8fc8ff; background: rgba(79,182,255,.12); }
+  .src.new { color: var(--green); background: rgba(110,240,142,.12); }
+  /* the two interfaces as pictures */
+  .st-ui { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); padding: calc(6 * var(--u)) 0 calc(10 * var(--u)); max-width: calc(860 * var(--u)); }
+  .st-ui .opt { border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; cursor: pointer; background: var(--steel-1); }
+  .st-ui .opt.on { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+  .st-ui .pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .st-ui .pic img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+  .st-ui .pic iframe { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .st-ui .t { display: flex; align-items: center; gap: calc(7 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)) 0; font-weight: 600; }
+  .st-ui .t .radio { padding: 0; }
+  .st-ui .d { padding: calc(2 * var(--u)) calc(10 * var(--u)) calc(9 * var(--u)); font-size: var(--fs-xs); color: var(--text-dim); }
+  .st-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(2 * var(--u)) calc(24 * var(--u)); font-size: var(--fs-s); margin-top: calc(10 * var(--u)); }
+  .st-keys > div { display: grid; grid-template-columns: calc(130 * var(--u)) 1fr; gap: var(--gap); align-items: center; padding: calc(2 * var(--u)) 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .st-keys > div span:last-child { color: var(--text-dim); }
+  .st-keys > div > :first-child { justify-self: start; }
+  .st-keys b.new { color: var(--green); }
+  .st-foot-note { font-size: var(--fs-xs); color: var(--text-faint); }
+
+  body[data-layout="compact"] .st-body { grid-template-columns: calc(170 * var(--u)) minmax(0, 1fr); }
+  body[data-layout="compact"] .st-sec, body[data-layout="portrait"] .st-sec { grid-template-columns: minmax(0, 1fr); }
+  body[data-layout="compact"] .st-row .hint, body[data-layout="portrait"] .st-row .hint { display: none; }
+  body[data-layout="compact"] .st-row, body[data-layout="portrait"] .st-row { padding: calc(6 * var(--u)) 0; }
+  body[data-layout="compact"] .st-ui, body[data-layout="portrait"] .st-ui { max-width: calc(560 * var(--u)); }
+  body[data-layout="compact"] .st-keys, body[data-layout="portrait"] .st-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: var(--fs-xs); }
+  /* on a tablet a setting's row is what a finger taps (a tap on it ticks its box), so the
+     row is 44 px rather than the box, and its padding goes to the controls' own height */
+  html[data-touch] .st-row { min-height: var(--hit); padding-top: calc(3 * var(--u)); padding-bottom: calc(3 * var(--u)); }
+  html[data-touch] .st-row .ctl .check { min-height: 0 !important; }
+  body[data-layout="compact"] .st-keys > div, body[data-layout="portrait"] .st-keys > div { grid-template-columns: calc(110 * var(--u)) 1fr; padding: calc(1 * var(--u)) 0; }
+  /* portrait: the sections become a row of tabs over the settings */
+  body[data-layout="portrait"] .st-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  body[data-layout="portrait"] .st-nav { flex-direction: row; border-right: 0; border-bottom: 1px solid var(--edge); padding: calc(6 * var(--u)) var(--pad); overflow-x: auto; }
+  body[data-layout="portrait"] .st-nav a { flex-direction: column; gap: calc(2 * var(--u)); font-size: var(--fs-xs); padding: calc(6 * var(--u)) calc(9 * var(--u)); }
+  body[data-layout="portrait"] .st-nav a.on { box-shadow: inset 0 calc(-3 * var(--u)) 0 var(--blue); }
+  body[data-layout="portrait"] .st-main { padding: 0 var(--pad) var(--pad); }
+  body[data-layout="portrait"] .st-ui { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+</style></head>
+<body data-hud="none" data-backdrop="pictures/PICT_I006_0.png" data-dim="1">
+<main class="stage">
+  <div class="panel solid fe fill riveted">
+    <div class="panel-head" data-close="Cancel"><i data-gi="options"></i>Settings<span class="sub">OpenDeadlock</span><span class="grow"></span></div>
+    <div class="st-body">
+      <nav class="st-nav" id="nav">
+        <a href="#interface" class="on">Interface</a>
+        <a href="#display">Display</a>
+        <a href="#sound">Sound</a>
+        <a href="#game">Game</a>
+        <a href="#saves">Saves</a>
+        <a href="#info">Information</a>
+        <a href="#network">Network</a>
+        <a href="#keys">Keys</a>
+      </nav>
+
+      <div class="st-main" id="main">
+        <section class="st-sec" id="interface">
+          <h2>Interface</h2>
+          <p>How the game's screens are drawn.</p>
+          <div class="st-ui">
+            <div class="opt" title="Classic">
+              <div class="pic"><img src="../art/backdrops/classic.webp" alt=""></div>
+              <div class="t"><span class="radio"></span>Classic</div>
+              <div class="d">The original's 640×480 screens, scaled up to the window. Exactly as in 1998.</div>
+            </div>
+            <div class="opt on" title="Modern">
+              <div class="pic"><iframe src="world.html?layout=wide" loading="lazy" tabindex="-1"></iframe></div>
+              <div class="t"><span class="radio on"></span>Modern</div>
+              <div class="d">Drawn at the window's size: the map stays on screen, panels dock beside it.</div>
+            </div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Interface scale</div><div class="hint">The size of panels and text in the modern interface, on top of the window's size.</div></div>
+            <div class="ctl"><div class="slider" title="Interface scale"><div class="track"><i style="width:40%"></i><b style="left:40%"></b></div></div><span class="v">100%</span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Layout</div><div class="hint">Auto follows the window's shape: wide, compact (smaller or squarer) or portrait (taller than wide).</div></div>
+            <div class="ctl"><span class="seg"><span class="on">Auto</span><span>Wide</span><span>Compact</span><span>Portrait</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Modern look</div><div class="hint">Steel, dark panels; Tactical, a command table's cyan hologram.</div></div>
+            <div class="ctl"><span class="seg" title="Modern look"><span>Steel</span><span class="on">Tactical</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Motion</div><div class="hint">Full: controls glow, press and flash, screens fade, drawers slide, numbers count. Reduced: the glow, the press and the flash only. Off: everything at once.</div></div>
+            <div class="ctl"><span class="seg" title="Motion"><span class="on">Full</span><span>Reduced</span><span>Off</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Main menu animation</div><div class="hint">How the main menu's backdrop moves: all of it, the planet's drift, glows, a flowing starfield, aurora or a light sweep.</div></div>
+            <div class="ctl"><button class="dd" title="Main menu animation"><span class="t">All</span></button></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Balloon Help</div><div class="hint">The name and help of what the pointer rests on.</div></div>
+            <div class="ctl"><span class="seg"><span class="on" title="On">On</span><span title="Off">Off</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Tooltip delay</div><div class="hint">How long the pointer rests on a button before its help shows, 0 to 10000 ms. The original waits 1000.</div></div>
+            <div class="ctl"><div class="slider" title="Tooltip delay"><div class="track"><i style="width:10%"></i><b style="left:10%"></b></div></div><span class="v" style="width:calc(64*var(--u))">1000 ms</span></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="display">
+          <h2>Display</h2>
+          <p>The window and how the picture fills it.</p>
+          <div class="st-row">
+            <div><div class="nm">Window size</div><div class="hint">In multiples of 640×480. Largest that fits is the default.</div></div>
+            <div class="ctl"><span class="seg"><span class="on">Fit</span><span>1×</span><span>2×</span><span>3×</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Fullscreen</div><div class="hint">Start on the whole display. <span class="kbd">Alt Enter</span> (<span class="kbd">⌘ F</span> on macOS) switches while playing.</div></div>
+            <div class="ctl"><span class="check" title="Fullscreen"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Whole-pixel scaling</div><div class="hint">Scale by whole multiples only: every pixel the same size, a wider border. The classic interface and the game's pictures.</div></div>
+            <div class="ctl"><span class="check" title="Whole-pixel scaling"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Picture</div><div class="hint">How the game's pictures are scaled: sharp pixels, smoothed, or pixel art (sharp, and every pixel the same width at any size).</div></div>
+            <div class="ctl"><span class="seg"><span class="on" title="nearest">Sharp</span><span title="linear">Smooth</span><span title="pixelart">Pixel art</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Keep the pointer in the window</div><div class="hint">Released while the window is in the background.</div></div>
+            <div class="ctl"><span class="check" title="Keep the pointer in the window"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">World map terrain</div><div class="hint">HD draws the 3D world map smooth and lit, at twice the resolution; Classic is the original's. <span class="kbd">Ctrl Shift T</span> (<span class="kbd">⌘ Shift T</span>) switches for this session.</div></div>
+            <div class="ctl"><span class="seg"><span class="on" title="hd">HD</span><span title="classic">Classic</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Sync to the display</div><div class="hint">Show each picture in step with the display's refresh: no tearing, but the game waits for it.</div></div>
+            <div class="ctl"><span class="check" title="Sync to the display"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Smooth pointer</div><div class="hint">Move the pointer every 8 ms instead of the original's 40.</div></div>
+            <div class="ctl"><span class="check" title="Smooth pointer"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Pause in the background</div><div class="hint">The game's clock and sound stop while its window is in the background. Not in network games.</div></div>
+            <div class="ctl"><span class="check" title="Pause in the background"></span></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="sound">
+          <h2>Sound</h2>
+          <p>Volumes apply as you move them; Cancel puts them back, as the original's Play Settings did.</p>
+          <div class="st-row">
+            <div><div class="nm">Sound FX On</div></div>
+            <div class="ctl"><span class="check on" title="Sound FX On"></span><div class="slider" title="Volume"><div class="track"><i style="width:80%"></i><b style="left:80%"></b></div></div><span class="v">80%</span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Background Music On</div></div>
+            <div class="ctl"><span class="check on" title="Background Music On"></span><div class="slider" title="Volume"><div class="track"><i style="width:55%"></i><b style="left:55%"></b></div></div><span class="v">55%</span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Speech volume</div><div class="hint">The advisors, chat and help heads. 100% is as recorded.</div></div>
+            <div class="ctl"><div class="slider" title="Speech volume"><div class="track"><i style="width:100%"></i><b style="left:100%"></b></div></div><span class="v">100%</span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Head Playback On</div><div class="hint">The talking heads' films.</div></div>
+            <div class="ctl"><span class="check on" title="Head Playback On"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Head Subtitles On</div><div class="hint">What the heads say, written under them.</div></div>
+            <div class="ctl"><span class="check on" title="Head Subtitles On"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">No sound</div><div class="hint">Leave out sound altogether. Takes effect at the next start.</div></div>
+            <div class="ctl"><span class="check" title="No sound"></span></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="game">
+          <h2>Game</h2>
+          <p>The map's look, the event log, battle replays and the game's messages.</p>
+          <div class="st-row">
+            <div><div class="nm">Settlement Detail</div></div>
+            <div class="ctl"><span class="seg"><span title="No Detail">None</span><span title="Low Detail">Low</span><span class="on" title="High Detail">High</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Borders</div></div>
+            <div class="ctl"><span class="seg"><span title="No Borders">None</span><span title="Gray Borders">Gray</span><span class="on" title="Dark Borders">Dark</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Planet View</div></div>
+            <div class="ctl"><span class="seg"><span title="Top Down">Top Down</span><span class="on" title="Perspective">Perspective</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Event Log Display</div></div>
+            <div class="ctl" style="flex-direction:column;align-items:flex-start;gap:0">
+              <span class="radio on" title="Show At Start Of Every Turn">Show At Start Of Every Turn</span>
+              <span class="radio" title="Only Show When Key Events Occur">Only Show When Key Events Occur</span>
+              <span class="radio" title="Never Show">Never Show</span>
+            </div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Battle replay speed</div><div class="hint">The battle ends the same; it only plays faster.</div></div>
+            <div class="ctl"><span class="seg"><span class="on">1×</span><span>2×</span><span>4×</span><span>8×</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Confirm End Turn</div><div class="hint">Ask before ending a turn with colonies needing attention. Not in network games.</div></div>
+            <div class="ctl"><span class="check" title="Confirm End Turn"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Refusals as toasts</div><div class="hint">Oolan's advice and the refusals (Insufficient Funds, Not enough Stuff!, a building that cannot go there) show for a few seconds above the view, and the game goes on: a building in hand stays in hand. Off: the original's box to click away.</div></div>
+            <div class="ctl"><span class="check on" title="Refusals as toasts"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Toast sound</div><div class="hint">A sound resource's number; 132 is the menus' click, 0 none.</div></div>
+            <div class="ctl"><input class="input" style="width:calc(80 * var(--u));text-align:right" value="132" title="Toast sound"></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="saves">
+          <h2>Saves</h2>
+          <p>Saving, loading and starting a game.</p>
+          <div class="st-row">
+            <div><div class="nm">Autosaves kept</div><div class="hint">How many single-player autosaves to keep, 2 to 99. Unset or 1 is the original's pair.</div></div>
+            <div class="ctl"><button class="btn icon" title="Less">−</button><span class="input n">1</span><button class="btn icon" title="More">+</button></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Load list order</div></div>
+            <div class="ctl"><span class="seg"><span class="on">By name</span><span>Newest first</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Save name</div><div class="hint">The save screen offers the name the game was last saved under or loaded from, instead of the race and turn.</div></div>
+            <div class="ctl"><span class="seg"><span class="on" title="unset">Race and turn</span><span title="last">Last name</span></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Skip the intro</div><div class="hint">Start at the main menu: no opening films, no trademark notice.</div></div>
+            <div class="ctl"><span class="check" title="Skip the intro"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Planet seed</div><div class="hint">Single player: a Seed button (<span class="kbd">F2</span>) on the world-size screen, and the planet's seed on Scenario Status. A number here is typed already.</div></div>
+            <div class="ctl"><span class="check" title="Planet seed"></span><input class="input n" placeholder="random" value="" style="width:calc(90*var(--u))"></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="info">
+          <h2>Information</h2>
+          <p>More of what the game knows, in tooltips, captions and the event log. All off by default: the screens stay the original's.</p>
+          <div class="st-row">
+            <div><div class="nm">Treasury forecast</div><div class="hint">A tooltip on the credits: what the next turn likely adds, from taxes, trade and army upkeep.</div></div>
+            <div class="ctl"><span class="check" title="Treasury forecast"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Morale breakdown</div><div class="hint">A tooltip on the morale arrow: the morale, what changes it each turn, the riot threshold.</div></div>
+            <div class="ctl"><span class="check" title="Morale breakdown"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Territory details on the satellite map</div><div class="hint">Over your own territory, a second line: population and its limit, morale, food in stock and eaten a turn.</div></div>
+            <div class="ctl"><span class="check" title="Territory details on the satellite map"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Score breakdown</div><div class="hint">On Scenario Status, a tooltip on your score lists what it is made of.</div></div>
+            <div class="ctl"><span class="check" title="Score breakdown"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Campaign goal progress</div><div class="hint">On Scenario Status, each campaign goal says how far you are.</div></div>
+            <div class="ctl"><span class="check" title="Campaign goal progress"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Army totals</div><div class="hint">The unit table's title adds each race's units, with their attack and defence added up.</div></div>
+            <div class="ctl"><span class="check" title="Army totals"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Unit badges</div><div class="hint">In the unit table, your units get a health bar and a mark while on a mission or on the way.</div></div>
+            <div class="ctl"><span class="check" title="Unit badges"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Show reach</div><div class="hint">While units are dragged, the satellite map lightens the territories they can all reach this turn.</div></div>
+            <div class="ctl"><span class="check" title="Show reach"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Building yield</div><div class="hint">A building in hand shows what it would produce at each site.</div></div>
+            <div class="ctl"><span class="check" title="Building yield"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Pact refusals explained</div><div class="hint">When a computer player refuses a pact for certain, a box says why.</div></div>
+            <div class="ctl"><span class="check" title="Pact refusals explained"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Battle caption</div><div class="hint">Over the battle replay: which battle of how many, who fights, each side's result.</div></div>
+            <div class="ctl"><span class="check" title="Battle caption"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Chat in the event log</div><div class="hint">Typed chat and the computer players' remarks are added to the event log.</div></div>
+            <div class="ctl"><span class="check" title="Chat in the event log"></span></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="network">
+          <h2>Network</h2>
+          <p>Where Join a Game looks for a game over TCP/IP. Blank: the address typed with <span class="kbd">F2</span> on the Join screen.</p>
+          <div class="st-row">
+            <div><div class="nm">Host address</div></div>
+            <div class="ctl"><input class="input" placeholder="e.g. 192.168.1.20" value=""></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Port</div></div>
+            <div class="ctl"><input class="input n" value="47624" style="width:calc(90*var(--u))"></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Open the port on the router</div><div class="hint">When hosting, ask the router to open the game's port (UPnP or NAT-PMP).</div></div>
+            <div class="ctl"><span class="check" title="Open the port on the router"></span></div>
+          </div>
+          <div class="st-row">
+            <div><div class="nm">Hotseat</div><div class="hint">Hotseat in the service list, in place of Modem: several players at this computer, taking turns.</div></div>
+            <div class="ctl"><span class="check on" title="Hotseat"></span></div>
+          </div>
+        </section>
+
+        <section class="st-sec" id="keys">
+          <h2>Keys</h2>
+          <p>The game's own keys; <b class="green">green</b> ones are the port's.</p>
+          <div class="st-row">
+            <div><div class="nm">Remapped keys</div><div class="hint">The key pressed, and the key the game gets instead. Letters, digits, F1 to F12, Esc, Enter, Space, Tab, Backspace, the arrows and the navigation keys. The port's own keys and typed text stay as they are.</div></div>
+            <div class="ctl" style="flex-direction:column;align-items:flex-end">
+              <span style="display:flex;align-items:center;gap:var(--gap)"><span class="kbd">F6</span><span class="v" style="width:auto">→</span><span class="kbd">E</span><span class="st-foot-note" style="font-family:var(--mono, monospace)">key.F6=E</span><button class="btn icon" title="Remove">×</button></span>
+              <button class="btn ghost" title="Add a key">+ Add a key</button>
+            </div>
+          </div>
+          <div class="st-keys">
+            <div><span class="kbd">Enter</span><span>End Turn</span></div>
+            <div><span class="kbd">F1</span> <span>Help</span></div>
+            <div><span class="kbd">F2</span><span>Options</span></div>
+            <div><span class="kbd">F3</span><span>Scenario Status</span></div>
+            <div><span class="kbd">F4</span><span>Build</span></div>
+            <div><span class="kbd">F5</span><span>Alliances</span></div>
+            <div><span class="kbd">F6</span><span>Event Log</span></div>
+            <div><span class="kbd">F7</span><span>Research</span></div>
+            <div><span class="kbd">F8</span><span>Chat</span></div>
+            <div><span class="kbd">F9</span><span>Taxes</span></div>
+            <div><span class="kbd">F10</span><span>Morale Change</span></div>
+            <div><span class="kbd">F11</span><span>Black Market</span></div>
+            <div><span class="kbd">F12</span><span>Colony Assistant</span></div>
+            <div><b class="new"><span class="kbd">Shift F3</span></b><span>the mission's briefing again</span></div>
+            <div><span class="kbd">S</span><span>View Armies</span></div>
+            <div><span class="kbd">Space</span><span>unit table</span></div>
+            <div><span class="kbd">Home / End</span><span>Settlement or Colony / Unit or Resources</span></div>
+            <div><span class="kbd">Insert</span><span>next resource view (Shift: previous)</span></div>
+            <div><span class="kbd">Tab</span><span>next territory (Shift: previous)</span></div>
+            <div><b class="new"><span class="kbd">Ctrl Tab</span></b><span>next colony needing attention</span></div>
+            <div><span class="kbd">Delete</span><span>Destroy</span></div>
+            <div><span class="kbd">arrows</span><span>scroll the map</span></div>
+            <div><span class="kbd">Ctrl S / L / N</span><span>save, load, quit</span></div>
+            <div><span class="kbd">numpad + / −</span><span>into a territory / back out</span></div>
+            <div><b class="new"><span class="kbd">Shift F5 / F9</span></b><span>quick save, quick load</span></div>
+            <div><b class="new"><span class="kbd">Shift F9</span></b><span>main menu: Continue</span></div>
+            <div><b class="new"><span class="kbd">Ctrl L</span></b><span>main menu: Load Game</span></div>
+            <div><b class="new"><span class="kbd">Ctrl 1 … 5</span></b><span>network game: a canned chat line</span></div>
+            <div><b class="new"><span class="kbd">Esc</span></b><span>Done / OK on panels and status screens</span></div>
+            <div><b class="new"><span class="kbd">PrintScreen</span></b><span>screenshot (<span class="kbd">⌘ Shift S</span> on a Mac)</span></div>
+            <div><b class="new"><span class="kbd">Shift PrintScreen</span></b><span>the planet as a PNG (<span class="kbd">⌘ Shift P</span>)</span></div>
+            <div><b class="new"><span class="kbd">Ctrl Shift T</span></b><span>HD or classic terrain (<span class="kbd">⌘ Shift T</span>)</span></div>
+            <div><b class="new"><span class="kbd">Alt Enter</span></b><span>window / full screen (<span class="kbd">⌘ F</span>)</span></div>
+            <div><b class="new"><span class="kbd">Ctrl V</span></b><span>paste into a text field (<span class="kbd">⌘ V</span>)</span></div>
+            <div><b class="new"><span class="kbd">PgUp PgDn Home End P</span></b><span>battle replay: previous, next, restart, fast-forward, pause</span></div>
+            <div><b class="new"><span class="kbd">Delete</span></b><span>load screen: delete the file</span></div>
+            <div><b class="new"><span class="kbd">Ctrl A</span></b><span>unit table: select all</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="fe-foot">
+      <button class="btn ghost" title="Reset to defaults">Reset to defaults</button>
+      <span class="st-foot-note grow">Saved to the game's options and opendeadlock.ini.</span>
+      <button class="btn" title="Cancel"><i data-gi="cancel" class="s"></i>Cancel</button>
+      <button class="btn primary" title="OK"><i data-gi="ok" class="s"></i>OK</button>
+    </div>
+  </div>
+</main>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+  const main = document.getElementById('main'), nav = document.getElementById('nav');
+  const links = [...nav.querySelectorAll('a')];
+  // the classic/modern pictures: the modern one is the world screen, scaled into its card
+  const fit = () => document.querySelectorAll('.st-ui .pic iframe').forEach(f => { f.style.transform = `scale(${f.parentElement.clientWidth / 1600})`; });
+  addEventListener('resize', fit);
+  // the nav's sections are tabs: one shows at a time (the game menu opens it at #game)
+  const show = id => {
+    if (!document.getElementById(id)) id = links[0].hash.slice(1);
+    links.forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+    main.querySelectorAll('.st-sec').forEach(sec => sec.classList.toggle('on', sec.id === id));
+    fit();
+  };
+  addEventListener('click', e => {
+    const a = e.target.closest('.st-nav a'); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation(); show(a.hash.slice(1));
+  }, true);
+  // a setting's hint is also its tooltip, for where the hints are hidden (compact, portrait)
+  main.querySelectorAll('.st-row').forEach(r => { const h = r.querySelector('.hint'), n = r.querySelector('.nm');
+    if (h && n && !n.title) n.title = n.firstChild.textContent.trim() + '\n' + h.textContent.trim(); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body></html>

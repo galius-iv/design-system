@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8"><title>View armies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/game-window.css">
+<style>
+  /* the drawer: unit table at the left, unit properties at the right */
+  .armies { display: flex; flex-direction: column; }
+  /* below the resource bar: upkeep and credits stay in sight */
+  .drawer.armies { top: calc(var(--bar-h) + var(--gap) * 2); }
+  .armies .panel-head .seg { font-size: var(--fs-s); font-weight: 400; }
+  .armies .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .armies .col { min-height: 0; display: flex; flex-direction: column; }
+  .armies .col + .col { border-left: 1px solid var(--edge); }
+  .armies .col > .scroll { flex: 1; padding: var(--pad); }
+
+  /* territory switcher in the head */
+  .terr { display: flex; align-items: center; gap: calc(6 * var(--u)); }
+  .terr .name { font-size: var(--fs-l); font-weight: 600; }
+  .terr .btn.icon { width: calc(26 * var(--u)); height: calc(26 * var(--u)); font-size: var(--fs-m); }
+
+  /* a race's units in the territory: one block per race, groups of tiles */
+  .race-block { border: 1px solid var(--edge); border-radius: var(--r); margin-bottom: var(--gap); overflow: hidden; }
+  .race-block > header { display: flex; align-items: center; gap: var(--gap); padding: calc(6 * var(--u)) calc(9 * var(--u));
+    background: linear-gradient(90deg, rgba(110,240,142,.12), transparent); font-weight: 600; }
+  .race-block.enemy > header { background: linear-gradient(90deg, rgba(255,95,86,.16), transparent); }
+  .race-block > header .gi { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .race-block > header small { font-weight: 400; color: var(--text-dim); font-size: var(--fs-s); }
+  .grp { padding: calc(6 * var(--u)) calc(9 * var(--u)) calc(9 * var(--u)); }
+  .grp + .grp { border-top: 1px dashed rgba(58,72,89,.6); }
+  .grp .lbl { font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: calc(5 * var(--u)); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(56 * var(--u)), 1fr)); gap: calc(5 * var(--u)); }
+  .tile { position: relative; height: calc(62 * var(--u)); border-radius: calc(5 * var(--u)); background: radial-gradient(circle at 50% 40%, #1d2a38, var(--steel-1) 70%);
+    border: 1px solid var(--edge); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: calc(3 * var(--u)); cursor: pointer; }
+  .tile:hover { border-color: var(--edge-hi); }
+  .tile.sel { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 calc(10 * var(--u)) rgba(79,182,255,.35); background: radial-gradient(circle at 50% 40%, #1f4467, #12253a 70%); }
+  .tile img.u { flex: 1; min-height: 0; width: 100%; object-fit: contain; image-rendering: pixelated; }
+  .tile .hp { width: 100%; height: calc(4 * var(--u)); background: #222c39; border-radius: 2px; overflow: hidden; margin-top: calc(3 * var(--u)); }
+  .tile .hp > i { display: block; height: 100%; background: var(--ok); }
+  .tile .hp.mid > i { background: var(--gold); } .tile .hp.low > i { background: var(--red); }
+  .tile .nm { font-size: var(--fs-xs); color: var(--green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tile .rank { position: absolute; top: calc(3 * var(--u)); left: calc(3 * var(--u)); font-size: calc(9 * var(--u)); color: var(--gold); letter-spacing: -.05em; }
+  .tile .moved { position: absolute; top: calc(3 * var(--u)); right: calc(4 * var(--u)); font-size: calc(9 * var(--u)); color: var(--text-faint); }
+  .tile.cargo { border-style: dashed; border-color: var(--blue); }
+  .tile.enemy { background: radial-gradient(circle at 50% 40%, #3a1c1e, var(--steel-1) 70%); cursor: default; }
+  /* unitbadges: on our own units, an amber mark at the cell's right while the unit has
+     a mission, a cyan one below it while it has a destination not reached */
+  .tile .mk { position: absolute; right: calc(3 * var(--u)); width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 1px; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+  .tile .mk.mission { top: calc(4 * var(--u)); background: #f0a030; }
+  .tile .mk.dest { top: calc(13 * var(--u)); background: #3fe0f0; }
+  /* the orders title's destination */
+  .props-head .dest { color: #3fe0f0; font-size: var(--fs-s); white-space: nowrap; }
+
+  /* armies elsewhere: territories with units of ours (ChangeUnitTableTerritory) */
+  .elsewhere .row { padding: calc(5 * var(--u)) calc(8 * var(--u)); }
+  .elsewhere .mini { display: flex; gap: calc(2 * var(--u)); }
+  .elsewhere .mini img { height: calc(22 * var(--u)); image-rendering: pixelated; }
+
+  /* unit properties (D904) */
+  .props-head { display: flex; gap: var(--pad); align-items: center; }
+  .props-head .pic { width: calc(84 * var(--u)); height: calc(84 * var(--u)); border-radius: var(--r); border: 1px solid var(--edge);
+    background: radial-gradient(circle at 50% 45%, #22405e, #0b1520 75%); display: grid; place-items: center; flex: none; }
+  .props-head .pic img { width: 78%; height: 78%; object-fit: contain; image-rendering: pixelated; }
+  .props-head .input { width: 100%; font-size: var(--fs-l); font-weight: 600; }
+  .ring { --p: 80; width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: conic-gradient(var(--ok) calc(var(--p) * 1%), #222c39 0); }
+  .ring > div { width: 78%; height: 78%; border-radius: 50%; background: var(--panel-solid); display: grid; place-items: center; text-align: center; line-height: 1; }
+  .ring b { font-size: var(--fs-l); font-variant-numeric: tabular-nums; }
+  .ring small { font-size: calc(8 * var(--u)); color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; }
+
+  .bigstats { display: grid; grid-template-columns: 1fr 1fr; gap: calc(5 * var(--u)); margin-top: var(--pad); }
+  .bigstats > div { background: var(--steel-1); border-radius: calc(5 * var(--u)); padding: calc(6 * var(--u)) calc(9 * var(--u)); display: flex; align-items: baseline; gap: calc(6 * var(--u)); }
+  .bigstats b { font-size: var(--fs-xl); font-variant-numeric: tabular-nums; color: var(--green); }
+  .bigstats span { color: var(--text-dim); font-size: var(--fs-s); }
+  .stats.wide2 { grid-template-columns: auto 1fr auto 1fr; margin-top: var(--gap); }
+  .stats.wide2 dd { color: var(--green); }
+
+  .pick { display: grid; grid-template-columns: auto 1fr; gap: calc(6 * var(--u)) var(--gap); align-items: center; margin-top: var(--pad); }
+  .pick label { color: var(--text-dim); font-size: var(--fs-s); }
+  .select { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); background: #06090d; border: 1px solid var(--edge);
+    border-radius: calc(4 * var(--u)); padding: calc(6 * var(--u)) calc(9 * var(--u)); color: var(--green); cursor: pointer; }
+  .select::after { content: "▾"; color: var(--text-dim); }
+  .select small { color: var(--text-faint); }
+  .seg.retreat { justify-self: start; font-size: var(--fs-s); }
+  .keyline { display: flex; gap: var(--pad); margin-top: var(--gap); font-size: var(--fs-s); color: var(--text-dim); }
+  .keyline b { color: var(--text); font-weight: 600; margin-left: calc(3 * var(--u)); }
+  .more { margin-top: var(--gap); font-size: var(--fs-s); }
+  .more summary { cursor: pointer; color: var(--text-faint); }
+  .more .stats { margin-top: calc(6 * var(--u)); }
+
+  .foot-img { width: calc(22 * var(--u)); height: calc(22 * var(--u)); image-rendering: pixelated; object-fit: contain; }
+
+  body[data-layout="compact"] .armies .cols { grid-template-columns: 1fr 1fr; }
+  body[data-layout="compact"] .stats.wide2 { grid-template-columns: auto 1fr; }
+  body[data-layout="portrait"] .armies .cols { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
+  body[data-layout="portrait"] .armies .col + .col { border-left: 0; border-top: 1px solid var(--edge); }
+  body[data-layout="portrait"] .drawer.armies { top: calc(var(--bar-h) + var(--gap) * 2 + 60 * var(--u)); }
+  body[data-layout="portrait"] .props-head .pic { width: calc(64 * var(--u)); height: calc(64 * var(--u)); }
+</style></head>
+<body data-hud="world" data-backdrop="world" data-active="view_armies" data-nosel="1">
+<main class="stage">
+  <div class="panel drawer wide fit armies">
+    <div class="panel-head" data-help="Help" data-close="Done">
+      <i data-gi="view_armies"></i>
+      <div class="terr">
+        <button class="btn icon ghost" title="Previous territory">‹</button>
+        <div><div class="name">Human Landing</div><div class="sub" title="Each race's units, attack and defence added up">Human 9: A14 D31, Uva Mosk 3: A5 D9</div></div>
+        <button class="btn icon ghost" title="Next territory">›</button>
+      </div>
+      <span class="grow"></span>
+      <div class="seg" title="Settlement or World"><span class="on">World</span><span>Settlement</span></div>
+    </div>
+
+    <div class="cols">
+      <!-- the unit table -->
+      <section class="col">
+        <div class="scroll">
+          <div class="race-block">
+            <header><i data-gi="race_human_mini"></i>Humans<span class="grow"></span>
+              <button class="btn ghost" style="min-height:calc(24*var(--u));font-size:var(--fs-s)" title="Select all">Select all</button></header>
+            <div class="grp"><div class="lbl">Infantry</div><div class="tiles" id="g-inf"></div></div>
+            <div class="grp"><div class="lbl">Command and support</div><div class="tiles" id="g-cmd"></div></div>
+            <div class="grp"><div class="lbl">Vehicles</div><div class="tiles" id="g-veh"></div></div>
+          </div>
+          <div class="race-block enemy">
+            <header><i data-gi="race_uva_mosk_mini"></i>Uva Mosk <small>· allied</small></header>
+            <div class="grp"><div class="tiles" id="g-uva"></div></div>
+          </div>
+
+          <div class="section-title" style="margin-top:var(--pad)">Our armies elsewhere</div>
+          <div class="list elsewhere" id="elsewhere"></div>
+        </div>
+      </section>
+
+      <!-- unit properties (D904) -->
+      <section class="col">
+        <div class="scroll">
+          <div class="props-head">
+            <div class="pic"><img src="../art/pictures/UL01_9016_15_0.png" alt=""></div>
+            <div class="grow vstack" style="gap:calc(4*var(--u))">
+              <input class="input" value="1st Laser Squad" title="Name">
+              <div class="dest">(to Jumble Highlands)</div>
+              <div class="dim" style="font-size:var(--fs-s)">Type <span class="green">Laser Squad</span> · Rank <span class="gold">Veteran</span></div>
+            </div>
+            <div class="ring" style="--p:80" title="Health"><div><b>80</b><small>health</small></div></div>
+          </div>
+
+          <div class="bigstats">
+            <div title="Attack"><b>6</b><span>Attack</span></div>
+            <div title="Defense"><b>8</b><span>Defense</span></div>
+          </div>
+          <div class="keyline"><span title="Moves left">Moves <b>2 / 2</b></span><span title="Range">Range <b>1.3</b></span><span title="Upkeep">Upkeep <b>1 cr.</b></span></div>
+          <details class="more">
+            <summary>All stats</summary>
+            <dl class="stats wide2">
+              <dt>Experience</dt><dd>14</dd><dt>Accuracy</dt><dd>62</dd>
+              <dt>Speed</dt><dd>Slow</dd><dt>Firing Rate</dt><dd>2 rounds/sec.</dd>
+              <dt>Move Pts.</dt><dd>2 points</dd>
+            </dl>
+          </details>
+
+          <div class="pick">
+            <label>Battle Orders</label>
+            <div class="select" title="Battle Orders">Attack Units Only</div>
+            <label>Mission</label>
+            <div class="select" title="Mission">Patrol</div>
+            <label>Retreat at</label>
+            <div class="seg retreat" title="Retreat at Damage Percentage">
+              <span>Never</span><span>25%</span><span class="on">50%</span><span>75%</span><span>100%</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <button class="btn danger" title="Disband Unit"><i data-gi="destroy"></i>Disband</button>
+          <span class="grow"></span>
+          <button class="btn" title="Cancel"><i data-gi="cancel"></i>Cancel</button>
+          <button class="btn primary" title="Accept"><i data-gi="ok"></i>Accept</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+  /* sample units: the human player's (race 2) and the Uva Mosk's (race 6) pictures
+     from UL01 (SetUnitListPicture: set 9016 by race * 7, 9001 by race, 9007 by race * 8) */
+  const P = f => `../art/pictures/UL01_${f}_0.png`;
+  // own units: the health bar by thirds and the marks: m mission, d destination
+  const T = (pic, nm, hp, rank, cls, mk) => `<div class="tile ${cls || ''}" title="${nm}${cls && cls.includes('cargo') ? ' · in transport' : ''}">
+      ${rank ? `<span class="rank">${rank}</span>` : ''}<img class="u" src="${P(pic)}" alt="">
+      ${mk && mk.includes('m') ? '<i class="mk mission"></i>' : ''}${mk && mk.includes('d') ? '<i class="mk dest"></i>' : ''}
+      ${cls && cls.includes('enemy') ? '' : `<div class="hp ${hp < 100 / 3 ? 'low' : hp < 200 / 3 ? 'mid' : ''}"><i style="width:${hp}%"></i></div>`}</div>`;
+  document.getElementById('g-inf').innerHTML =
+    T('9016_15', '1st Laser Squad', 80, '★', 'sel', 'md') + T('9016_15', '2nd Laser Squad', 100, '', '', 'd') +
+    T('9016_16', 'Trooper', 100) + T('9016_16', 'Trooper', 55) + T('9016_17', 'Militia', 30, '', '', 'm');
+  document.getElementById('g-cmd').innerHTML =
+    T('9016_14', 'Command Corps', 100, '★★') + T('9001_2', 'Medic', 100) + T('9016_20', 'Scout', 90, '', '', 'm');
+  document.getElementById('g-veh').innerHTML = T('9007_16', 'Colonizer', 100, '', 'cargo');
+  document.getElementById('g-uva').innerHTML =
+    T('9016_43', 'Trooper', 100, '', 'enemy') + T('9016_43', 'Trooper', 70, '', 'enemy') + T('9016_48', 'Scout', 100, '', 'enemy');
+  const E = [['Jumble Highlands', 'moving · 1 move left', ['9016_16', '9016_16', '9016_15', '9016_15']],
+             ['Many Hills', 'patrol', ['9016_17', '9016_20']],
+             ['Fisk Plains', 'Build Settlement', ['9007_16']]];
+  document.getElementById('elsewhere').innerHTML = E.map(([t, m, u]) =>
+    `<div class="row"><div class="grow"><div class="name">${t}</div><div class="meta">${u.length} unit${u.length > 1 ? 's' : ''} · ${m}</div></div>
+     <div class="mini">${u.map(p => `<img src="${P(p)}" alt="">`).join('')}</div></div>`).join('');
+</script>
+<script src="../art/icons.js"></script>
+<script src="shell.js"></script>
+</body></html>

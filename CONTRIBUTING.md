@@ -29,6 +29,19 @@ One file, `components/NAME.html`: a JSON head, then the markup.
 when only the game does (`css/game.css`). `native` is the function that draws it, `screens` where it is
 seen. The rules for words and labels are on the page, under Writing.
 
+## A playable screen
+
+`play/NAME.html` is one screen: its own panel in `<main class="stage">` and its own style. `play/shell.js` adds the
+in-game screenshot, the bar, the rail and the icons (`<i data-gi="food"></i>` is `art/icons/food.png`);
+`play/demo.js` says which button goes where. Add the page to `play/screens.js` and it is in the list.
+
+`?theme=steel`, `?dock=bottom`, `?motion=off` and `?touch=1` show the game's other settings; resize the window for the other
+layouts. The page is a sketch: where it and `screens/` differ, `screens/` is what the game draws today.
+
+A picture that is not in `art/` yet: add the one file, from your own copy of the game (galius-iv/modern-ui's
+`apps/opendeadlock/tools/ui_assets.py` extracts them), and for an icon its line in `art/icons.json`. Then `npm run build`.
+`npm run backdrops` takes the in-game screenshots anew.
+
 ## Bringing it into the game
 
 With a checkout of galius-iv/opendeadlock beside this one (or named as the argument):
@@ -49,4 +62,4 @@ what is left to do by hand, then `npm run screens`.
 `npm run screens` plays the game's own UI scripts and needs Linux, the game's Linux build and your own copy of Deadlock 2
 (`tools/export/export.py` says how). Without them, leave `screens/` as it is and say so in the pull
 request. A screen is added in `tools/export/list.json`. Look at new pictures before committing them:
-none may show the game's art.
+none may show the game's art (that is what `play/` is for).

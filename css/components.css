@@ -35,7 +35,7 @@
 }
 .panel-head .sub { font-size: var(--fs-s); color: var(--text-dim); font-weight: 400; }
 .panel-head .grow { flex: 1; }
-/* a window's corner: Help (?) then close (x), always last in the head. modern-ui's shell.js
+/* a window's corner: Help (?) then close (x), always last in the head. play/shell.js
    draws them from <div class="panel-head" data-help="Help" data-close="Done">; elsewhere
    write two .btn.ghost with these classes. */
 .panel-head .win-help, .panel-head .win-close { flex: none; width: calc(34 * var(--u)); height: calc(34 * var(--u)); min-height: 0; padding: 0; justify-content: center;
@@ -83,7 +83,7 @@
 }
 
 /* ------------------------------------------------------------------ pixel picture
-   .gi: a pixel-art picture (an <img>, or an <i data-gi> modern-ui's shell.js fills), drawn
+   .gi: a pixel-art picture (an <img>, or an <i data-gi> play/shell.js fills), drawn
    nearest-neighbour so it stays sharp. .s .l .xl sizes; .missing a hatched placeholder. */
 .gi { width: var(--icon); height: var(--icon); object-fit: contain; flex: none; display: inline-block; vertical-align: middle; }
 .gi.s { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
@@ -200,7 +200,7 @@
 /* ------------------------------------------------------------------ tooltip
    dark, its edge lit, as the game's modern UI draws it (the classic UI keeps the original's
    yellow Balloon Help). .tip placed by its page; .tip.live follows the
-   pointer (modern-ui's shell.js shows every title in it at once), its lines kept, a .kbd
+   pointer (play/shell.js shows every title in it at once), its lines kept, a .kbd
    for the key; .tip.shown one drawn as if pointed at. */
 .tip {
   position: absolute; z-index: 50; pointer-events: none;
@@ -422,7 +422,7 @@ html[data-motion="reduced"] .mo-deny { animation-name: mo-fade; }
 @keyframes busy-turn { to { rotate: 1turn; } }
 
 /* ------------------------------------------------------------------ touch
-   html[data-touch] (set by a page's script for a coarse pointer; modern-ui's shell.js
+   html[data-touch] (set by a page's script for a coarse pointer; play/shell.js
    also takes ?touch=1): the same components for a finger. Everything one taps is at
    least 44 px whatever the page sized it for a mouse (hence !important); a finger held
    still is the tooltip and the right click, so nothing needs hovering. */
