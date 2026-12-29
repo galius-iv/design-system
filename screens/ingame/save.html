@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save a Game - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="ingame/save">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-save-bc2a54.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_save" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:300px;top:130px;width:1000px;height:640px;background:#02080c;"></i>
+   <div class="m_glass" style="left:300px;top:130px;width:1000px;height:640px">
+    <i class="glass" style="left:0px;top:0px;width:1000px;height:640px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:318px;top:142px;width:135px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SAVE A GAME</b>
+   </div>
+   <div class="head_button" style="left:1265px;top:149px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <i style="left:300px;top:184px;width:1000px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="section" style="left:330px;top:203px;width:76px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">SAVED GAME</b>
+  </div>
+  <b style="left:330px;top:236px;font-size:15px;color:var(--text-faint);">No saved games yet.</b>
+  <b style="left:942px;top:203px;font-size:14px;color:var(--text-dim);">Save current game as:</b>
+  <i style="left:942px;top:227px;width:340px;height:38px;background:var(--tactical-field);"></i>
+  <i style="left:942px;top:227px;width:340px;height:38px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:952px;top:234px;font-size:17px;color:var(--green);">Tarth001</b>
+  <div class="m_button" style="left:942px;top:279px;width:61px;height:36px">
+   <i style="left:0px;top:0px;width:60.36px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">SAVE</b>
+  </div>
+  <div class="m_button" style="left:1010px;top:279px;width:74px;height:36px">
+   <i style="left:0.36px;top:0px;width:73.23px;height:36px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.36px;top:0px;width:3px;height:36px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.36px;top:9px;font-size:13px;color:#ffd1cd66;letter-spacing:1.3px;">DELETE</b>
+  </div>
+ </div>
+<a class="hit" href="../ingame/gamemenu.html" title="Close" style="left:1256px;top:140px;width:34px;height:34px"></a>
+<a class="hit" href="../ingame/gamemenu.html" title="Close" style="left:1256px;top:140px;width:34px;height:34px"></a>
+<a class="hit" title="Field" style="left:942px;top:227px;width:340px;height:38px"></a>
+<a class="hit" href="../hud/hud.html" title="Save" style="left:942px;top:279px;width:60.36px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-save-d2c81d.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_save" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:85.33px;top:110.93px;width:853.33px;height:546.13px;background:#02080c;"></i>
+   <div class="m_glass" style="left:85px;top:110px;width:854px;height:548px">
+    <i class="glass" style="left:0.33px;top:0.93px;width:853.33px;height:546.13px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:100px;top:122px;width:115px;height:22px">
+    <b class="f1" style="left:0.69px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),-1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000);">SAVE A GAME</b>
+   </div>
+   <div class="head_button" style="left:908px;top:127px;width:15px;height:14px">
+    <svg style="left:0.97px;top:0.31px;" width="13.32" height="13.32"><path d="M0.86 0.86L12.46 12.47M0.86 12.47L12.46 0.86" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <i style="left:85.33px;top:157.01px;width:853.33px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="section" style="left:110px;top:174px;width:65px;height:13px">
+   <b class="f1" style="left:0.93px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">SAVED GAME</b>
+  </div>
+  <b style="left:110.93px;top:202px;font-size:13px;color:var(--text-faint);">No saved games yet.</b>
+  <b style="left:633.17px;top:174px;font-size:12px;color:var(--text-dim);">Save current game as:</b>
+  <i style="left:633.17px;top:193.85px;width:290.13px;height:32.43px;background:var(--tactical-field);"></i>
+  <i style="left:633.17px;top:193.85px;width:290.13px;height:32.43px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:641.71px;top:200px;font-size:15px;color:var(--green);">Tarth001</b>
+  <div class="m_button" style="left:633px;top:238px;width:52px;height:31px">
+   <i style="left:0.17px;top:0.23px;width:51.5px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:31px">
+    <i style="left:0.17px;top:0.23px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.12px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">SAVE</b>
+  </div>
+  <div class="m_button" style="left:691px;top:238px;width:63px;height:31px">
+   <i style="left:0.5px;top:0.23px;width:62.49px;height:30.72px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:31px">
+    <i style="left:0.5px;top:0.23px;width:2.56px;height:30.72px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.45px;top:8px;font-size:11px;color:#ffd1cd66;letter-spacing:1.11px;">DELETE</b>
+  </div>
+ </div>
+<a class="hit" href="../ingame/gamemenu.html" title="Close" style="left:901.12px;top:119.47px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../ingame/gamemenu.html" title="Close" style="left:901.12px;top:119.47px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Field" style="left:633.17px;top:193.85px;width:290.13px;height:32.43px"></a>
+<a class="hit" href="../hud/hud.html" title="Save" style="left:633.17px;top:238.23px;width:51.5px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-save-cf0b7d.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_save" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:14.4px;top:156px;width:781.2px;height:768px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:156px;width:782px;height:768px">
+    <i class="glass" style="left:0.4px;top:0px;width:781.2px;height:768px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:36px;top:169px;width:162px;height:34px">
+    <b class="f1" style="left:0px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">SAVE A GAME</b>
+    <b class="f1" style="left:0px;top:3px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SAVE A GAME</b>
+   </div>
+   <div class="head_button" style="left:753px;top:179px;width:20px;height:19px">
+    <svg style="left:0.84px;top:0.04px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <i style="left:14.4px;top:220.8px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="section" style="left:50px;top:243px;width:90px;height:18px">
+   <b class="f1" style="left:0.4px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">SAVED GAME</b>
+  </div>
+  <b style="left:50.4px;top:283px;font-size:18px;color:var(--text-faint);">No saved games yet.</b>
+  <b style="left:36px;top:638px;font-size:17px;color:var(--text-dim);">Save current game as:</b>
+  <i style="left:36px;top:667.2px;width:738px;height:45.6px;background:var(--tactical-field);"></i>
+  <i style="left:36px;top:667.2px;width:738px;height:45.6px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:48px;top:675px;font-size:20px;color:var(--green);">Tarth001</b>
+  <div class="m_button" style="left:36px;top:729px;width:73px;height:44px">
+   <i style="left:0px;top:0.6px;width:72.43px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0px;top:0.6px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:16.8px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">SAVE</b>
+  </div>
+  <div class="m_button" style="left:118px;top:729px;width:88px;height:44px">
+   <i style="left:0.03px;top:0.6px;width:87.87px;height:43.2px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0.03px;top:0.6px;width:3.6px;height:43.2px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:16.83px;top:11px;font-size:16px;color:#ffd1cd66;letter-spacing:1.56px;">DELETE</b>
+  </div>
+ </div>
+<a class="hit" href="../ingame/gamemenu.html" title="Close" style="left:742.8px;top:168px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../ingame/gamemenu.html" title="Close" style="left:742.8px;top:168px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Field" style="left:36px;top:667.2px;width:738px;height:45.6px"></a>
+<a class="hit" href="../hud/hud.html" title="Save" style="left:36px;top:729.6px;width:72.43px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

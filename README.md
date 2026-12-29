@@ -1,65 +1,57 @@
 # OpenDeadlock design system
 
-The tokens, components and screens of [OpenDeadlock](https://github.com/galius-iv/opendeadlock)'s
-modern interface, in one place where they can be looked at, discussed and changed without
-building the game, and brought back into it.
+The interface of [OpenDeadlock](https://github.com/galius-iv/opendeadlock) as the game draws it: its screens,
+its components, its colours. Look at it, click through it, propose a change to it, without building the game.
 
-**[See it live](https://galius-iv.github.io/design-system/)**, or [click through the game's interface](https://galius-iv.github.io/design-system/play/main-menu.html).
-Every commit to `main` publishes the site anew.
+**[See it live](https://galius-iv.github.io/design-system/)**, or [go straight to the main menu](https://galius-iv.github.io/design-system/screens/modern/menu.html).
+Every commit to `main` publishes the site anew. It also opens from the disk: `index.html`.
 
-Open `index.html` (from the disk, or `npm start`): every token, component and screen. Open
-`play/main-menu.html` to click through the interface over in-game screenshots.
+## Where it comes from
 
-| Path | What |
-| --- | --- |
-| `tokens/tokens.json` | The source of every colour, face, size and duration (W3C Design Tokens format). |
-| `components/` | The components, a file each: what it is for, its markup, its classes, and the C function of the game that draws it. |
-| `play/` | The components put together: a page a screen, plain HTML over an in-game screenshot, joined into one game to click through. |
-| `art/` | What the pages show of the original: `icons/` by name, `pictures/` by the game's own resource name, `backdrops/` the in-game screenshots. |
-| `screens/` | The game's screens as the game draws them, at three window sizes, with a box in place of each of its pictures. |
-| `css/` | `components.css` for any surface, `game.css` the game's own parts, `web.css` a website's, `themes/` the looks: Tactical (the default) and Steel (`core.css`) are the game's, Foundry and Console are drafts. |
-| `js/motion.js` | How controls answer: the flash, a refusal with its reason, toasts, counting figures. |
-| `fonts/` | Rajdhani, the files the game builds in (SIL OFL). |
-| `tools/` | `native.mjs` keeps this and the game in step, `export/` makes `screens/`, `build-*.mjs` the generated files. |
+Nothing here is a mockup. The game draws its interface in C (`platform/modern*.c`). `tools/extract` puts a recorder
+into a copy of it, plays the game's own test scripts, and writes down every rectangle, line, text and picture with
+the C function that drew it. That becomes HTML: a button on a page is the element `m_button` drew, at the same place,
+in the same colour. Each page is then compared with the game's own screenshot of the same screen.
 
-## Use it
+| Path | What | |
+| --- | --- | --- |
+| `screens/` | 64 screens, each at the game's three window shapes, linked to one another. | recorded |
+| `components/` | Samples of 42 components, cut from those screens, with the C function that draws each. | recorded |
+| `art/ui/` | The game's pictures on those pages, and no others. | recorded |
+| `css/components.css`, `markup/` | The commonest components as ordinary HTML and CSS, with the game's numbers, to build new screens with. | by hand |
+| `tokens/tokens.json` | Every colour, face, size and duration (W3C Design Tokens format). | by hand, tied to the game's code |
+| `tools/extract/` | The recorder and what makes the pages of it. | |
+
+What is recorded is never edited: the next recording replaces it.
+
+## Build with it
 
 ```html
-<link rel="stylesheet" href="css/index.css">   <!-- the system, in the Tactical look -->
-<link rel="stylesheet" href="css/game.css">    <!-- the game's own parts -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/components.css">
+
+<div class="ds"><button class="btn primary">Select</button></div>
 ```
 
-There is no build step. Sizes are in `--u`, 1px unless the page sets it: `calc(12 * var(--u))`,
-never bare px.
+No build step. Sizes are in `--u`, the game's own unit, 1px unless the page sets it.
 
 ## With the game
 
-The game draws its interface in C (`platform/modern*.c`), not in HTML. So what is changed here
-reaches it in two ways ([CONTRIBUTING.md](CONTRIBUTING.md)):
-
-| What | How |
+| What | How it gets into the game |
 | --- | --- |
 | Colours, fonts | `npm run native:push` writes them into a checkout of the game. |
-| A component's shape, sizes, motion | By hand, in the function its file names (`native`). |
+| A component's shape and sizes | By hand, in the C function its page names. |
 
-`npm run native:check` says where the two differ, `npm run native:pull` takes the colours the game changed.
+Then the screens are recorded anew, and show the change as the game draws it. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
 
 ## The original's art
 
-`art/` holds a selection of Deadlock 2's own icons, pictures and in-game screenshots, so that the
-interface can be tried out as it looks in the game. They are their rights holder's; whatever licence this
-repository gets covers its code and design, not `art/`.
-
-Only what a page here shows goes in, never a whole archive, and no sound, film or program. `art/icons.json`
-says which picture of the game each icon is. `screens/` stays without pictures: it is the reference for the interface alone.
+`art/ui/` holds icons, pictures and in-game screenshots of Deadlock II: Shrine Wars (Cyberlore Studios, Accolade, 1998). They are
+their owner's; whatever licence this repository gets covers its code and design, not them. Only what a page shows is in
+there (`npm run check` fails on more), never an archive, a film or a sound.
 
 ## Still open
 
-- Pick a licence for the code and the design: there is none yet. Leave `art/` out of it.
-- Some screens show sentences the original's writers wrote (mission briefings, what a building
-  is for). Decide whether they stay; what is committed once stays in the history.
-
-## modern-ui
-
-`css/`, `js/`, `fonts/` and `tokens/` began as a copy of galius-iv/modern-ui at `c958b84`. Both
-repositories stay, each with its own copy: a change to a shared part that both should have is made in both.
+- A licence for the code and the design: there is none yet.
+- The game's other look, Steel (`uitheme=steel`), is not recorded: these are Tactical, its default.

@@ -1,16 +1,57 @@
 <script type="application/json">
-{
-  "title": "Button",
-  "layer": "system",
-  "css": [".btn", ".primary", ".danger", ".ghost", ".on", ".off"],
-  "native": ["platform/modern_draw.c:m_button", "platform/modern_draw.c:m_button_w"],
-  "about": "Says what it does in one plain word. .primary is the one main action, .danger only what destroys, .on a toggle that is on.",
-  "screens": ["modern/options", "ingame/exitbox"]
-}
+{"title": "Button", "group": "Controls", "about": "A key: capitals spaced out on a cyan wash, a bar at its left. Red destroys, green commits; dimmed is off.", "native": ["platform/modern_draw.c:m_button"], "screens": ["alliances/alliances-offer", "armies/armies-orders", "blackmarket/mk-tech", "blackmarket/mk-units", "combat/combat-battles", "editor/options", "editor/rename", "editor/resources", "editor/terrain", "editor/tile", "elog/elog-drawer", "handover/handover", "hud/hud-build", "hud/hud-taxes", "ingame/exitbox", "ingame/playsettings", "ingame/save", "lobby/climate-menu", "lobby/hotseat", "lobby/race-screen", "lobby/seat-menu", "market/market-page", "modern/campaign", "modern/editor", "modern/hiscore", "modern/hotseat", "modern/landing", "modern/load", "modern/menu", "modern/multiplayer", "modern/options", "modern/race", "modern/settings", "modern/single", "mphost/lobby", "pactoffer/pactoffer", "pages/keys", "pages/tutorial", "planettraits/planet-open", "port/port-sheet", "research/frame-assistant", "research/frame-research2", "research/frame-techdet", "score/score-eco", "score/score-mil", "score/score-score", "settlers/settlers-two", "small/small-chat", "trade/trade-offer"]}
 </script>
-<button class="btn primary">Continue</button>
-<button class="btn">Cancel</button>
-<button class="btn danger">Delete</button>
-<button class="btn ghost">Clear</button>
-<button class="btn on">Global</button>
-<button class="btn" disabled>Load</button>
+<figure data-screen="modern/menu" data-size="wide"><div class="sample" style="width:56.7px;height:36px;--u:1px">
+<div class="m_button" style="left:-0.3px;top:0px;width:57px;height:36px">
+ <i style="left:0.3px;top:0px;width:56.7px;height:36px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+ <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+  <i style="left:0.3px;top:0px;width:3px;height:36px;background:var(--red);"></i>
+ </div>
+ <b class="f1" style="left:14.3px;top:9px;font-size:13px;color:#ffd1cd;letter-spacing:1.3px;">QUIT</b>
+</div>
+</div></figure>
+<figure data-screen="modern/single" data-size="wide"><div class="sample" style="width:73.92px;height:36px;--u:1px">
+<div class="m_button" style="left:-0.08px;top:0px;width:74px;height:36px">
+ <i style="left:0.08px;top:0px;width:73.92px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+ <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+  <i style="left:0.08px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+ </div>
+ <b class="f1" style="left:14.08px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">SELECT</b>
+</div>
+</div></figure>
+<figure data-screen="modern/single" data-size="wide"><div class="sample" style="width:61.64px;height:36px;--u:1px">
+<div class="m_button" style="left:-0.44px;top:0px;width:63px;height:36px">
+ <i style="left:0.44px;top:0px;width:61.64px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+ <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+  <i style="left:0.44px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+ </div>
+ <b class="f1" style="left:14.44px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">BACK</b>
+</div>
+</div></figure>
+<figure data-screen="modern/campaign" data-size="wide"><div class="sample" style="width:148.12px;height:36px;--u:1px">
+<div class="m_button" style="left:0px;top:0px;width:149px;height:36px">
+ <i style="left:0px;top:0px;width:148.12px;height:36px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+ <div class="m_lbar" style="left:0px;top:0px;width:2px;height:36px">
+  <i style="left:0px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+ </div>
+ <b class="f1" style="left:14px;top:9px;font-size:13px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.3px;">REPLAY CINEMATIC</b>
+</div>
+</div></figure>
+<figure data-screen="modern/load" data-size="wide"><div class="sample" style="width:60.56px;height:36px;--u:1px">
+<div class="m_button" style="left:0px;top:0px;width:61px;height:36px">
+ <i style="left:0px;top:0px;width:60.56px;height:36px;background:color-mix(in srgb,var(--green) 7.2%,#0000);"></i>
+ <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+  <i style="left:0px;top:0px;width:3px;height:36px;background:color-mix(in srgb,var(--green) 40%,#0000);"></i>
+ </div>
+ <b class="f1" style="left:14px;top:9px;font-size:13px;color:#c9ffd666;letter-spacing:1.3px;">LOAD</b>
+</div>
+</div></figure>
+<figure data-screen="modern/load" data-size="wide"><div class="sample" style="width:73.23px;height:36px;--u:1px">
+<div class="m_button" style="left:-0.56px;top:0px;width:74px;height:36px">
+ <i style="left:0.56px;top:0px;width:73.23px;height:36px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+ <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+  <i style="left:0.56px;top:0px;width:3px;height:36px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+ </div>
+ <b class="f1" style="left:14.56px;top:9px;font-size:13px;color:#ffd1cd66;letter-spacing:1.3px;">DELETE</b>
+</div>
+</div></figure>

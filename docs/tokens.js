@@ -6,7 +6,7 @@ window.DS_TOKENS = [
   "type": "dimension",
   "value": "1px",
   "css": "1px",
-  "description": "The unit every size is a multiple of. 1px on a web page; the game sets it from the window's height times the player's UI scale (css/game-window.css).",
+  "description": "The unit every size is a multiple of. 1px on a web page; the game sets it from the window's height times the player's UI scale.",
   "native": ""
  },
  {

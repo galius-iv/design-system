@@ -1,0 +1,443 @@
+[
+ {
+  "id": "glass",
+  "title": "Glass",
+  "group": "Surfaces",
+  "about": "The panel everything stands on: a dark teal pane, a scan line every 3u, a thin cyan edge and a brighter line along the top.",
+  "draws": [
+   "m_glass"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "sheet",
+  "title": "Sheet",
+  "group": "Surfaces",
+  "about": "A window over the game: title, Help and Close.",
+  "draws": [
+   "m_sheet"
+  ],
+  "samples": 4,
+  "drop": [
+   "m_dim"
+  ]
+ },
+ {
+  "id": "full-window",
+  "title": "Full window",
+  "group": "Surfaces",
+  "about": "A screen as large as the window: the Black Market, Research, Alliances.",
+  "draws": [
+   "mp_full_window"
+  ],
+  "samples": 2,
+  "drop": [
+   "m_dim"
+  ]
+ },
+ {
+  "id": "drawer",
+  "title": "Side panel",
+  "group": "Surfaces",
+  "about": "A panel at the right edge, the map still to be seen.",
+  "draws": [
+   "mp_drawer_box"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "hud-panel",
+  "title": "Map panel",
+  "group": "Surfaces",
+  "about": "The small panels over the map.",
+  "draws": [
+   "mh_panel"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "button",
+  "title": "Button",
+  "group": "Controls",
+  "about": "A key: capitals spaced out on a cyan wash, a bar at its left. Red destroys, green commits; dimmed is off.",
+  "draws": [
+   "m_button"
+  ],
+  "samples": 8
+ },
+ {
+  "id": "head-button",
+  "title": "Head button",
+  "group": "Controls",
+  "about": "Help and Close in a window's head.",
+  "draws": [
+   "head_button"
+  ],
+  "samples": 4
+ },
+ {
+  "id": "menu-item",
+  "title": "Menu item",
+  "group": "Controls",
+  "about": "A line of the main menu; the open one lit.",
+  "draws": [
+   "m_item"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "check",
+  "title": "Check box",
+  "group": "Controls",
+  "about": "A setting that is on or off, its text beside it.",
+  "draws": [
+   "check_row",
+   "check_box",
+   "check"
+  ],
+  "samples": 6
+ },
+ {
+  "id": "field",
+  "title": "Text field",
+  "group": "Controls",
+  "about": "A value typed in.",
+  "draws": [
+   "game_field",
+   "ml_field"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "dropdown",
+  "title": "Dropdown",
+  "group": "Controls",
+  "about": "One of a list, opened by a click.",
+  "draws": [
+   "ml_dd"
+  ],
+  "samples": 6
+ },
+ {
+  "id": "segment",
+  "title": "Segment",
+  "group": "Controls",
+  "about": "One of a few, side by side.",
+  "draws": [
+   "seg",
+   "ca_seg"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "stepper",
+  "title": "Stepper",
+  "group": "Controls",
+  "about": "A number, one down or up.",
+  "draws": [
+   "stepper",
+   "bp_step",
+   "ca_step"
+  ],
+  "samples": 6
+ },
+ {
+  "id": "slider",
+  "title": "Slider",
+  "group": "Controls",
+  "about": "A value along a track.",
+  "draws": [
+   "slider"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "tabs",
+  "title": "Tabs",
+  "group": "Controls",
+  "about": "A window's pages.",
+  "draws": [
+   "tabs",
+   "market_tabs"
+  ],
+  "samples": 4
+ },
+ {
+  "id": "card",
+  "title": "Card",
+  "group": "Controls",
+  "about": "A part of a page set apart, its title and content placed on it.",
+  "draws": [
+   "mp_card",
+   "ml_card"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "picture-card",
+  "title": "Picture card",
+  "group": "Controls",
+  "about": "A choice shown by its picture, the chosen one marked at its foot.",
+  "draws": [
+   "m_card_pic"
+  ],
+  "samples": 4
+ },
+ {
+  "id": "section",
+  "title": "Section title",
+  "group": "Text",
+  "about": "The heading over a part of a panel.",
+  "draws": [
+   "mp_section",
+   "ml_section",
+   "heading",
+   "section"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "glow-text",
+  "title": "Glowing text",
+  "group": "Text",
+  "about": "A title with the cyan glow under it.",
+  "draws": [
+   "m_glow"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "logo",
+  "title": "Logo",
+  "group": "Text",
+  "about": "The game's logo.",
+  "draws": [
+   "m_draw_logo"
+  ],
+  "samples": 1
+ },
+ {
+  "id": "resource-bar",
+  "title": "Resource bar",
+  "group": "Main view",
+  "about": "Along the top: what the empire has and makes each turn, the credits, the turn.",
+  "draws": [
+   "draw_top"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "resource",
+  "title": "Resources",
+  "group": "Main view",
+  "about": "Each resource: its picture, what is stored and the change a turn, for the empire and for the colony.",
+  "draws": [
+   "mh_res_rows"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "population",
+  "title": "Population",
+  "group": "Main view",
+  "about": "The colonists and the room for them, how many are happy and sad, and their morale.",
+  "draws": [
+   "pop_block"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "rail-button",
+  "title": "Rail button",
+  "group": "Main view",
+  "about": "A command at the edge of the map: its picture on a key.",
+  "draws": [
+   "mh_button"
+  ],
+  "samples": 8
+ },
+ {
+  "id": "research-button",
+  "title": "Research under way",
+  "group": "Main view",
+  "about": "What is researched and how far it is.",
+  "draws": [
+   "mh_research_button"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "unit-tile",
+  "title": "Unit tiles",
+  "group": "Main view",
+  "about": "The units of a territory.",
+  "draws": [
+   "draw_unit_tiles"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "toast",
+  "title": "Toast",
+  "group": "Main view",
+  "about": "A message that goes by itself.",
+  "draws": [
+   "mt_draw"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "voice",
+  "title": "Voice bar",
+  "group": "Main view",
+  "about": "An advisor speaking.",
+  "draws": [
+   "voice_bar"
+  ],
+  "samples": 1
+ },
+ {
+  "id": "seat",
+  "title": "Player row",
+  "group": "New game",
+  "about": "A seat: its colour, race, player, team and level.",
+  "draws": [
+   "seat_row"
+  ],
+  "samples": 6
+ },
+ {
+  "id": "team",
+  "title": "Team",
+  "group": "New game",
+  "about": "A team's chip.",
+  "draws": [
+   "team_chip"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "face",
+  "title": "Portrait",
+  "group": "New game",
+  "about": "A race's face.",
+  "draws": [
+   "face",
+   "ally_face",
+   "m_portrait"
+  ],
+  "samples": 8
+ },
+ {
+  "id": "planet",
+  "title": "Planet",
+  "group": "New game",
+  "about": "The world to be made and what its climate means.",
+  "draws": [
+   "ml_draw_map"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "victory",
+  "title": "Victory",
+  "group": "New game",
+  "about": "How the game is won.",
+  "draws": [
+   "victory_card"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "trader",
+  "title": "Market trader",
+  "group": "Screens",
+  "about": "The black market's trader.",
+  "draws": [
+   "mk_trader"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "market-row",
+  "title": "Market row",
+  "group": "Screens",
+  "about": "A resource with its price, bought and sold.",
+  "draws": [
+   "mk_line"
+  ],
+  "samples": 4
+ },
+ {
+  "id": "pact",
+  "title": "Pact",
+  "group": "Screens",
+  "about": "A treaty offered or held.",
+  "draws": [
+   "ally_pact"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "assistant-row",
+  "title": "Assistant row",
+  "group": "Screens",
+  "about": "A colony and its workers.",
+  "draws": [
+   "ca_row"
+  ],
+  "samples": 3
+ },
+ {
+  "id": "figure",
+  "title": "Key figure",
+  "group": "Screens",
+  "about": "A number that matters, large.",
+  "draws": [
+   "ca_kpi"
+  ],
+  "samples": 4
+ },
+ {
+  "id": "building-row",
+  "title": "Building row",
+  "group": "Screens",
+  "about": "A building that can be built: its picture, cost and time.",
+  "draws": [
+   "draw_build_rows"
+  ],
+  "samples": 1
+ },
+ {
+  "id": "cost",
+  "title": "Cost",
+  "group": "Screens",
+  "about": "What a thing costs, resource by resource.",
+  "draws": [
+   "unit_cost",
+   "nc_cost",
+   "mp_cost_icon"
+  ],
+  "samples": 5
+ },
+ {
+  "id": "chart",
+  "title": "Chart",
+  "group": "Screens",
+  "about": "The score screen's history.",
+  "draws": [
+   "chart"
+  ],
+  "samples": 2
+ },
+ {
+  "id": "mission",
+  "title": "Missions",
+  "group": "Screens",
+  "about": "A campaign's missions, done and open.",
+  "draws": [
+   "cp_missions"
+  ],
+  "samples": 1
+ }
+]

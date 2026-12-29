@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Scores - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="modern/hiscore">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-9fe8ac.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_hs" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:350px;top:178px;width:900px;height:544px;background:#02080c;"></i>
+   <div class="m_glass" style="left:350px;top:178px;width:900px;height:544px">
+    <i class="glass" style="left:0px;top:0px;width:900px;height:544px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-f374aa.webp" style="left:364px;top:190px;width:30px;height:30px;">
+   <div class="m_glow" style="left:406px;top:190px;width:108px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">HI SCORES</b>
+   </div>
+   <div class="head_button" style="left:1215px;top:197px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <i style="left:350px;top:232px;width:900px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:464px;top:251px;font-size:12px;color:var(--text-faint);letter-spacing:1.15px;">PLAYER</b>
+  <b style="left:920px;top:251px;font-size:12px;color:var(--text-faint);letter-spacing:1.15px;">PLAYED</b>
+  <b style="left:1050px;top:251px;font-size:12px;color:var(--text-faint);letter-spacing:1.15px;">VICTORY?</b>
+  <b style="left:1163.52px;top:251px;font-size:12px;color:var(--text-faint);letter-spacing:1.15px;">SCORE</b>
+  <i style="left:370px;top:273px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:396.24px;top:279px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">1</b>
+  <b style="left:464px;top:279px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:310px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.83px;top:316px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">2</b>
+  <b style="left:464px;top:316px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:347px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.56px;top:353px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">3</b>
+  <b style="left:464px;top:353px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:384px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.2px;top:390px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">4</b>
+  <b style="left:464px;top:390px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:421px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.77px;top:427px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">5</b>
+  <b style="left:464px;top:427px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:458px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.55px;top:464px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">6</b>
+  <b style="left:464px;top:464px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:495px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:395.3px;top:501px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">7</b>
+  <b style="left:464px;top:501px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:532px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.21px;top:538px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">8</b>
+  <b style="left:464px;top:538px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:569px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:393.55px;top:575px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">9</b>
+  <b style="left:464px;top:575px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:370px;top:606px;width:860px;height:34px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:388.54px;top:612px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">10</b>
+  <b style="left:464px;top:612px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:350px;top:658px;width:900px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:370px;top:672px;width:68px;height:36px">
+   <i style="left:0px;top:0px;width:67.78px;height:36px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0px;top:0px;width:3px;height:36px;background:var(--red);"></i>
+   </div>
+   <b class="f1" style="left:14px;top:9px;font-size:13px;color:#ffd1cd;letter-spacing:1.3px;">CLEAR</b>
+  </div>
+  <div class="m_button" style="left:447px;top:672px;width:75px;height:36px">
+   <i style="left:0.78px;top:0px;width:73.23px;height:36px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.78px;top:0px;width:3px;height:36px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.78px;top:9px;font-size:13px;color:#ffd1cd66;letter-spacing:1.3px;">DELETE</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:1206px;top:188px;width:34px;height:34px"></a>
+<a class="hit" title="Clear" style="left:370px;top:672px;width:67.78px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-6295d2.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_hs" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:128px;top:151.89px;width:768px;height:464.21px;background:#02080c;"></i>
+   <div class="m_glass" style="left:128px;top:151px;width:768px;height:466px">
+    <i class="glass" style="left:0px;top:0.89px;width:768px;height:464.21px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-f374aa.webp" style="left:139.95px;top:162.13px;width:25.6px;height:25.6px;">
+   <div class="m_glow" style="left:175px;top:163px;width:92px;height:22px">
+    <b class="f1" style="left:0.79px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000);">HI SCORES</b>
+   </div>
+   <div class="head_button" style="left:866px;top:168px;width:14px;height:14px">
+    <svg style="left:0.3px;top:0.28px;" width="13.31" height="13.32"><path d="M0.86 0.85L12.46 12.47M0.86 12.47L12.46 0.85" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <i style="left:128px;top:197.97px;width:768px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:225.28px;top:214px;font-size:10px;color:var(--text-faint);letter-spacing:0.98px;">PLAYER</b>
+  <b style="left:614.4px;top:214px;font-size:10px;color:var(--text-faint);letter-spacing:0.98px;">PLAYED</b>
+  <b style="left:725.33px;top:214px;font-size:10px;color:var(--text-faint);letter-spacing:0.98px;">VICTORY?</b>
+  <b style="left:822.21px;top:214px;font-size:10px;color:var(--text-faint);letter-spacing:0.98px;">SCORE</b>
+  <i style="left:145.07px;top:233.11px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:167.46px;top:239px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">1</b>
+  <b style="left:225.28px;top:239px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:264.68px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:165.4px;top:270px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">2</b>
+  <b style="left:225.28px;top:270px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:296.25px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:165.17px;top:302px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">3</b>
+  <b style="left:225.28px;top:302px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:327.83px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:164.86px;top:333px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">4</b>
+  <b style="left:225.28px;top:333px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:359.4px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:165.35px;top:365px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">5</b>
+  <b style="left:225.28px;top:365px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:390.97px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:165.16px;top:396px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">6</b>
+  <b style="left:225.28px;top:396px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:422.55px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:166.66px;top:428px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">7</b>
+  <b style="left:225.28px;top:428px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:454.12px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:164.88px;top:460px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">8</b>
+  <b style="left:225.28px;top:460px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:485.69px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:165.16px;top:491px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">9</b>
+  <b style="left:225.28px;top:491px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:145.07px;top:517.27px;width:733.87px;height:29.01px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:160.88px;top:523px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">10</b>
+  <b style="left:225.28px;top:523px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:128px;top:561.49px;width:768px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:145px;top:573px;width:58px;height:32px">
+   <i style="left:0.07px;top:0.44px;width:57.84px;height:30.72px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.07px;top:0.44px;width:2.56px;height:30.72px;background:var(--red);"></i>
+   </div>
+   <b class="f1" style="left:12.01px;top:8px;font-size:11px;color:#ffd1cd;letter-spacing:1.11px;">CLEAR</b>
+  </div>
+  <div class="m_button" style="left:211px;top:573px;width:63px;height:32px">
+   <i style="left:0.44px;top:0.44px;width:62.49px;height:30.72px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.44px;top:0.44px;width:2.56px;height:30.72px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.39px;top:8px;font-size:11px;color:#ffd1cd66;letter-spacing:1.11px;">DELETE</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:858.45px;top:160.43px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Clear" style="left:145.07px;top:573.44px;width:57.84px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-ee4e4b.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_hs" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:14.4px;top:213.6px;width:781.2px;height:652.8px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:213px;width:782px;height:654px">
+    <i class="glass" style="left:0.4px;top:0.6px;width:781.2px;height:652.8px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-f374aa.webp" style="left:31.2px;top:228px;width:36px;height:36px;">
+   <div class="m_glow" style="left:81px;top:227px;width:130px;height:33px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 3px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">HI SCORES</b>
+    <b class="f1" style="left:0.6px;top:2px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">HI SCORES</b>
+   </div>
+   <div class="head_button" style="left:753px;top:236px;width:20px;height:20px">
+    <svg style="left:0.84px;top:0.64px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <i style="left:14.4px;top:278.4px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:151.2px;top:301px;font-size:14px;color:var(--text-faint);letter-spacing:1.38px;">PLAYER</b>
+  <b style="left:399.6px;top:301px;font-size:14px;color:var(--text-faint);letter-spacing:1.38px;">PLAYED</b>
+  <b style="left:555.6px;top:301px;font-size:14px;color:var(--text-faint);letter-spacing:1.38px;">VICTORY?</b>
+  <b style="left:691.83px;top:301px;font-size:14px;color:var(--text-faint);letter-spacing:1.38px;">SCORE</b>
+  <i style="left:38.4px;top:327.4px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:69.89px;top:335px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">1</b>
+  <b style="left:151.2px;top:335px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:371.8px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:67px;top:379px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">2</b>
+  <b style="left:151.2px;top:379px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:416.2px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:66.67px;top:423px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">3</b>
+  <b style="left:151.2px;top:423px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:460.6px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:66.24px;top:468px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">4</b>
+  <b style="left:151.2px;top:468px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:505px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:66.92px;top:512px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">5</b>
+  <b style="left:151.2px;top:512px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:549.4px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:66.65px;top:557px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">6</b>
+  <b style="left:151.2px;top:557px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:593.8px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:68.76px;top:601px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">7</b>
+  <b style="left:151.2px;top:601px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:638.2px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:66.26px;top:645px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">8</b>
+  <b style="left:151.2px;top:645px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:682.6px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:66.65px;top:690px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">9</b>
+  <b style="left:151.2px;top:690px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:38.4px;top:727px;width:733.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 1.75%,#0000);"></i>
+  <b style="left:60.64px;top:734px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">10</b>
+  <b style="left:151.2px;top:734px;font-size:18px;color:color-mix(in srgb,var(--text-faint) 35%,#0000);">-</b>
+  <i style="left:14.4px;top:789.6px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:38px;top:806px;width:82px;height:44px">
+   <i style="left:0.4px;top:0.4px;width:81.34px;height:43.2px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0.4px;top:0.4px;width:3.6px;height:43.2px;background:var(--red);"></i>
+   </div>
+   <b class="f1" style="left:17.2px;top:11px;font-size:16px;color:#ffd1cd;letter-spacing:1.56px;">CLEAR</b>
+  </div>
+  <div class="m_button" style="left:131px;top:806px;width:89px;height:44px">
+   <i style="left:0.74px;top:0.4px;width:87.87px;height:43.2px;background:color-mix(in srgb,var(--red) 7.2%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.74px;top:0.4px;width:3.6px;height:43.2px;background:color-mix(in srgb,var(--red) 40%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.54px;top:11px;font-size:16px;color:#ffd1cd66;letter-spacing:1.56px;">DELETE</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:742.8px;top:225.6px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Clear" style="left:38.4px;top:806.4px;width:81.34px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

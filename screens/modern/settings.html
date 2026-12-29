@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="modern/settings">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <div class="m_draw_main" style="left:0px;top:0px;width:1600px;height:900px">
+  <img class="back" loading="lazy" alt="" src="../../art/ui/behind-settings-fadbe2.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+  <div class="m_draw_logo" style="left:655px;top:197px;width:720px;height:458px">
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-draw-logo-2ac4bd.webp" style="left:0px;top:0.27px;width:720px;height:457.46px;">
+  </div>
+  <div class="draw_name" style="left:40px;top:32px;width:78px;height:23px">
+   <b style="left:0px;top:0px;font-size:18px;color:var(--cyan);">Modern</b>
+   <svg style="left:64.94px;top:7.8px;" width="12.4" height="12.4"><path d="M1.2 11.2L11.2 1.2" style="stroke:var(--tactical-text-faint);stroke-width:2.4"/></svg>
+   <svg style="left:64.04px;top:17.4px;" width="3.7" height="3.7"><path d="M0.6 3.1L3.1 0.6" style="stroke:var(--tactical-text-faint);stroke-width:1.2"/></svg>
+  </div>
+  <div class="draw_continue" style="left:40px;top:239px;width:400px;height:65px">
+   <i style="left:0px;top:0.15px;width:400px;height:64px;background:linear-gradient(90deg,color-mix(in srgb,var(--tactical-text-faint) 25%,#0000),color-mix(in srgb,var(--tactical-text-faint) 4%,#0000));"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:65px">
+    <i style="left:0px;top:0.15px;width:3px;height:64px;background:color-mix(in srgb,var(--tactical-text-faint) 50%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14px;top:10px;font-size:18px;color:color-mix(in srgb,var(--text) 45%,#0000);letter-spacing:2.16px;">CONTINUE</b>
+   <b style="left:14px;top:33px;font-size:13px;color:color-mix(in srgb,var(--tactical-text-dim) 45%,#0000);">No saved game to continue</b>
+  </div>
+  <div class="m_item" style="left:54px;top:323px;width:118px;height:26px">
+   <div class="m_lbar" style="left:0px;top:1px;width:2px;height:25px">
+    <i style="left:0px;top:0.15px;width:2px;height:24.24px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:18px;top:0px;font-size:18px;color:var(--tactical-text-dim);letter-spacing:2.88px;">CAMPAIGN</b>
+  </div>
+  <div class="m_item" style="left:54px;top:373px;width:167px;height:26px">
+   <div class="m_lbar" style="left:0px;top:1px;width:2px;height:25px">
+    <i style="left:0px;top:0.39px;width:2px;height:24.24px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:18px;top:0px;font-size:18px;color:var(--tactical-text-dim);letter-spacing:2.88px;">SINGLE PLAYER</b>
+  </div>
+  <div class="m_item" style="left:54px;top:424px;width:149px;height:25px">
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:25px">
+    <i style="left:0px;top:0.63px;width:2px;height:24.24px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:18px;top:0px;font-size:18px;color:var(--tactical-text-dim);letter-spacing:2.88px;">MULTIPLAYER</b>
+  </div>
+  <div class="m_item" style="left:54px;top:474px;width:128px;height:26px">
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:26px">
+    <i style="left:0px;top:0.88px;width:2px;height:24.24px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:18px;top:0px;font-size:18px;color:var(--tactical-text-dim);letter-spacing:2.88px;">LOAD GAME</b>
+  </div>
+  <div class="m_item" style="left:54px;top:524px;width:109px;height:26px">
+   <div class="m_lbar" style="left:0px;top:1px;width:2px;height:25px">
+    <i style="left:0px;top:0.12px;width:2px;height:24.24px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:18px;top:0px;font-size:18px;color:var(--tactical-text-dim);letter-spacing:2.88px;">TUTORIAL</b>
+  </div>
+  <div class="m_item" style="left:54px;top:574px;width:86px;height:26px">
+   <div class="m_lbar" style="left:0px;top:1px;width:2px;height:25px">
+    <i style="left:0px;top:0.37px;width:2px;height:24.24px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:18px;top:0px;font-size:18px;color:var(--tactical-text-dim);letter-spacing:2.88px;">EDITOR</b>
+  </div>
+  <div class="m_item" style="left:40px;top:614px;width:400px;height:47px">
+   <i style="left:0px;top:0.61px;width:400px;height:46.24px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 20%,#0000),color-mix(in srgb,var(--cyan) 2%,#0000));"></i>
+   <div class="m_lbar" style="left:10px;top:11px;width:10px;height:25px">
+    <i style="left:0px;top:0.61px;width:4px;height:24.24px;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--cyan) 35%,#0000));"></i>
+    <i style="left:6px;top:0.61px;width:4px;height:24.24px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 35%,#0000),#0000);"></i>
+    <i style="left:4px;top:0.61px;width:2px;height:24.24px;background:var(--cyan);"></i>
+   </div>
+   <div class="m_glow" style="left:32px;top:11px;width:92px;height:23px">
+    <b class="f1" style="left:0px;top:0px;font-size:18px;color:#ffffff;letter-spacing:2.88px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:50px;top:844px;width:91px;height:18px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:91px;height:18px">
+    <b style="left:0px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:1.35px;">HIGH SCORES</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:161px;top:844px;width:57px;height:18px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:57px;height:18px">
+    <b style="left:0.88px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:1.35px;">CREDITS</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:240px;top:844px;width:35px;height:18px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:35px;height:18px">
+    <b style="left:0.24px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:1.35px;">KEYS</b>
+   </div>
+  </div>
+  <div class="draw_link_mark" style="left:298px;top:844px;width:84px;height:18px">
+   <i style="left:0px;top:3px;width:19px;height:14px;background:var(--tactical-text-dim);-webkit-mask:url(../../art/ui/discord-ab77ba.webp) 0 0/100% 100%;mask:url(../../art/ui/discord-ab77ba.webp) 0 0/100% 100%;"></i>
+   <b style="left:25px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:1.35px;">DISCORD</b>
+  </div>
+  <b style="left:1426.41px;top:846px;font-size:12px;color:var(--text-faint);">OpenDeadlock</b>
+  <div class="m_button" style="left:1503px;top:836px;width:57px;height:36px">
+   <i style="left:0.3px;top:0px;width:56.7px;height:36px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.3px;top:0px;width:3px;height:36px;background:var(--red);"></i>
+   </div>
+   <b class="f1" style="left:14.3px;top:9px;font-size:13px;color:#ffd1cd;letter-spacing:1.3px;">QUIT</b>
+  </div>
+  <div class="ms_draw" style="left:0px;top:0px;width:1600px;height:900px">
+   <i style="left:0px;top:0px;width:1600px;height:900px;background:#040609b2;"></i>
+   <i style="left:40px;top:28px;width:1520px;height:844px;background:#02080c;"></i>
+   <div class="m_glass" style="left:40px;top:28px;width:1520px;height:844px">
+    <i class="glass" style="left:0px;top:0px;width:1520px;height:844px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:58px;top:40px;width:96px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+   </div>
+   <div class="m_button" style="left:1486px;top:37px;width:62px;height:36px">
+    <i style="left:0.36px;top:0px;width:61.64px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+     <i style="left:0.36px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:14.36px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">BACK</b>
+   </div>
+   <i style="left:40px;top:82px;width:1520px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b class="f1" style="left:62px;top:104px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">INTERFACE</b>
+   <i style="left:48px;top:135px;width:194px;height:36px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 22%,#0000),#0000);"></i>
+   <div class="m_lbar" style="left:44px;top:135px;width:10px;height:36px">
+    <i style="left:0px;top:0px;width:4px;height:36px;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--cyan) 35%,#0000));"></i>
+    <i style="left:6px;top:0px;width:4px;height:36px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 35%,#0000),#0000);"></i>
+    <i style="left:4px;top:0px;width:2px;height:36px;background:var(--cyan);"></i>
+   </div>
+   <b class="f1" style="left:62px;top:144px;font-size:13px;color:#ffffff;letter-spacing:1.82px;">DISPLAY</b>
+   <b class="f1" style="left:62px;top:184px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">SOUND</b>
+   <b class="f1" style="left:62px;top:224px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">GAME</b>
+   <b class="f1" style="left:62px;top:264px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">SAVES</b>
+   <b class="f1" style="left:62px;top:304px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">INFORMATION</b>
+   <b class="f1" style="left:62px;top:344px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">NETWORK</b>
+   <b class="f1" style="left:62px;top:384px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">KEYS</b>
+   <b class="f1" style="left:62px;top:424px;font-size:13px;color:var(--tactical-text-dim);letter-spacing:1.82px;">DEBUG</b>
+   <i style="left:250px;top:83px;width:1px;height:789px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <div class="m_glow" style="left:274px;top:101px;width:79px;height:23px">
+    <b class="f1" style="left:0px;top:0px;font-size:18px;color:#ffffff;letter-spacing:2.52px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">DISPLAY</b>
+   </div>
+   <div class="m_button" style="left:1382px;top:97px;width:154px;height:36px">
+    <i style="left:0.26px;top:0px;width:153.74px;height:36px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+     <i style="left:0.26px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:14.26px;top:9px;font-size:13px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.3px;">RESET TO DEFAULTS</b>
+   </div>
+   <b style="left:274px;top:129px;font-size:14px;color:var(--tactical-text-dim);">The window and how the picture fills it.</b>
+   <i style="left:274px;top:220px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:749px;top:175px;width:138px;height:30px">
+    <i style="left:0.25px;top:0px;width:137.75px;height:30px;background:color-mix(in srgb,var(--tactical-field) 36%,#0000);"></i>
+    <i style="left:68.66px;top:0px;width:34.56px;height:30px;background:color-mix(in srgb,var(--cyan) 11.2%,#0000);"></i>
+    <i style="left:68.66px;top:28px;width:34.56px;height:2px;background:color-mix(in srgb,var(--cyan) 40%,#0000);"></i>
+    <b class="f1" style="left:11.25px;top:5px;font-size:14px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">Fit</b>
+    <b class="f1" style="left:47.27px;top:5px;font-size:14px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">1x</b>
+    <i style="left:36.27px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:79.66px;top:5px;font-size:14px;color:#ffffff66;">2x</b>
+    <i style="left:68.66px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:114.22px;top:5px;font-size:14px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">3x</b>
+    <i style="left:103.22px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.25px;top:0px;width:137.75px;height:30px;border:1px solid color-mix(in srgb,var(--cyan) 11.2%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:274px;top:168px;font-size:15px;color:var(--text-faint);">Window size</b>
+   <b style="left:274px;top:192px;font-size:13px;color:color-mix(in srgb,var(--gold) 90%,#0000);">Set by DL2_SCALE.</b>
+   <b style="left:376.71px;top:192px;font-size:13px;color:var(--tactical-text-faint);">In multiples of 640x480; Fit, the largest that fits.</b>
+   <i style="left:923px;top:220px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:179px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:923px;top:168px;font-size:15px;color:var(--tactical-text);">Full screen</b>
+   <b style="left:923px;top:192px;font-size:13px;color:var(--tactical-text-faint);">Start on the whole display. Alt+Enter (Cmd+F) switches.</b>
+   <i style="left:274px;top:282px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:865px;top:241px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:274px;top:230px;font-size:15px;color:var(--tactical-text);">Whole-pixel scaling</b>
+   <b style="left:274px;top:254px;font-size:13px;color:var(--tactical-text-faint);">Every pixel the same size, a wider border.</b>
+   <i style="left:923px;top:282px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1348px;top:237px;width:188px;height:30px">
+    <i style="left:0.41px;top:0px;width:187.59px;height:30px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.41px;top:0px;width:54.81px;height:30px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.41px;top:28px;width:54.81px;height:2px;background:var(--cyan);"></i>
+    <b class="f1" style="left:11.41px;top:5px;font-size:14px;color:#ffffff;">Sharp</b>
+    <b class="f1" style="left:66.21px;top:5px;font-size:14px;color:var(--tactical-text-dim);">Smooth</b>
+    <i style="left:55.21px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:131.56px;top:5px;font-size:14px;color:var(--tactical-text-dim);">Pixel art</b>
+    <i style="left:120.56px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.41px;top:0px;width:187.59px;height:30px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:923px;top:230px;font-size:15px;color:var(--tactical-text);">Picture</b>
+   <b style="left:923px;top:254px;font-size:13px;color:var(--tactical-text-faint);">How the classic picture is scaled.</b>
+   <i style="left:274px;top:344px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:790px;top:299px;width:97px;height:30px">
+    <i style="left:0.05px;top:0px;width:96.95px;height:30px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.05px;top:0px;width:37.24px;height:30px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.05px;top:28px;width:37.24px;height:2px;background:var(--cyan);"></i>
+    <b class="f1" style="left:11.05px;top:5px;font-size:14px;color:#ffffff;">HD</b>
+    <b class="f1" style="left:48.29px;top:5px;font-size:14px;color:var(--tactical-text-dim);">Classic</b>
+    <i style="left:37.29px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.05px;top:0px;width:96.95px;height:30px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:274px;top:292px;font-size:15px;color:var(--tactical-text);">World map terrain</b>
+   <b style="left:274px;top:316px;font-size:13px;color:var(--tactical-text-faint);">HD, smooth and lit at twice the resolution; Classic, the original's.</b>
+   <i style="left:923px;top:344px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:303px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:923px;top:292px;font-size:15px;color:var(--tactical-text);">Fog</b>
+   <b style="left:923px;top:316px;font-size:13px;color:var(--tactical-text-faint);">Territories you cannot see into dimmed on the world map.</b>
+   <i style="left:274px;top:406px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:722px;top:361px;width:165px;height:30px">
+    <i style="left:0.32px;top:0px;width:164.68px;height:30px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.32px;top:0px;width:48.61px;height:30px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.32px;top:28px;width:48.61px;height:2px;background:var(--cyan);"></i>
+    <b class="f1" style="left:11.32px;top:5px;font-size:14px;color:#ffffff;">Glow</b>
+    <b class="f1" style="left:59.92px;top:5px;font-size:14px;color:var(--tactical-text-dim);">Tinted</b>
+    <i style="left:48.92px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:116.29px;top:5px;font-size:14px;color:var(--tactical-text-dim);">Classic</b>
+    <i style="left:105.29px;top:5px;width:1px;height:20px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.32px;top:0px;width:164.68px;height:30px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:274px;top:354px;font-size:15px;color:var(--tactical-text);">Realm borders</b>
+   <b style="left:274px;top:378px;font-size:13px;color:var(--tactical-text-faint);">With the HD terrain, each realm's edge in its race's colour: a glow, or the whole real...</b>
+   <i style="left:923px;top:406px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:365px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:923px;top:354px;font-size:15px;color:var(--tactical-text);">Animated borders</b>
+   <b style="left:923px;top:378px;font-size:13px;color:var(--tactical-text-faint);">A territory colonized, won or lost: its new border sweeps across it on the world map.</b>
+   <i style="left:274px;top:468px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:865px;top:427px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:274px;top:416px;font-size:15px;color:var(--tactical-text);">Growing order arrows</b>
+   <b style="left:274px;top:440px;font-size:13px;color:var(--tactical-text-faint);">As a turn begins, the arrows of orders carried on grow from your units to their target on the world map.</b>
+   <i style="left:923px;top:468px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:427px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:923px;top:416px;font-size:15px;color:var(--tactical-text);">Moving water</b>
+   <b style="left:923px;top:440px;font-size:13px;color:var(--tactical-text-faint);">With the HD terrain, waves run in to the shores and the rivers flow on the world map.</b>
+   <i style="left:274px;top:530px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:581px;top:485px;width:306px;height:30px">
+    <i style="left:1px;top:13px;width:150px;height:4px;background:#0b2a33;"></i>
+    <i style="left:1px;top:13px;width:75px;height:4px;background:var(--cyan);"></i>
+    <i style="left:0.5px;top:22px;width:1px;height:5px;background:var(--cyan);"></i>
+    <i style="left:15.5px;top:22px;width:1px;height:5px;background:var(--cyan);"></i>
+    <i style="left:30.5px;top:22px;width:1px;height:5px;background:var(--cyan);"></i>
+    <i style="left:45.5px;top:22px;width:1px;height:5px;background:var(--cyan);"></i>
+    <i style="left:60.5px;top:22px;width:1px;height:5px;background:var(--cyan);"></i>
+    <i style="left:75.5px;top:22px;width:1px;height:5px;background:var(--cyan);"></i>
+    <i style="left:90.5px;top:22px;width:1px;height:5px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:105.5px;top:22px;width:1px;height:5px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:120.5px;top:22px;width:1px;height:5px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:135.5px;top:22px;width:1px;height:5px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:150.5px;top:22px;width:1px;height:5px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:66.98px;top:5.98px;width:18.04px;height:18.04px;background:#02161c;"></i>
+    <i style="left:66.98px;top:5.98px;width:18.04px;height:18.04px;border:2px solid var(--cyan);"></i>
+    <b style="left:228.26px;top:5px;font-size:14px;color:var(--cyan);">25%</b>
+    <i style="left:174px;top:0px;width:30px;height:30px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <svg style="left:182.6px;top:14px;" width="12.8" height="2"><path d="M1 1L11.8 1" style="stroke:var(--text);stroke-width:2"/></svg>
+    <i style="left:276px;top:0px;width:30px;height:30px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <svg style="left:284.6px;top:8.6px;" width="12.8" height="12.8"><path d="M1 6.4L11.8 6.4M6.4 1L6.4 11.8" style="stroke:var(--text);stroke-width:2"/></svg>
+   </div>
+   <b class="f1" style="left:274px;top:478px;font-size:15px;color:var(--tactical-text);">Scroll past the edge</b>
+   <b style="left:274px;top:502px;font-size:13px;color:var(--tactical-text-faint);">How far the world map, 3D or 2D, scrolls past the worl...</b>
+   <i style="left:923px;top:530px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:489px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:923px;top:478px;font-size:15px;color:var(--tactical-text);">Ground under the world</b>
+   <b style="left:923px;top:502px;font-size:13px;color:var(--tactical-text-faint);">The zoomed world map is a slab of land: under its edges, soil and rock fading into the dark instead of black.</b>
+   <i style="left:274px;top:592px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:865px;top:551px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:274px;top:540px;font-size:15px;color:var(--tactical-text);">Colonists behind buildings</b>
+   <b style="left:274px;top:564px;font-size:13px;color:var(--tactical-text-faint);">In a colony, workers hidden behind a taller building in front show through it.</b>
+   <i style="left:923px;top:592px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:551px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:923px;top:540px;font-size:15px;color:var(--tactical-text);">Keep the pointer in the window</b>
+   <b style="left:923px;top:564px;font-size:13px;color:var(--tactical-text-faint);">Let go while the window is in the background.</b>
+   <i style="left:274px;top:654px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:865px;top:613px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:274px;top:602px;font-size:15px;color:var(--tactical-text);">Sync to the display</b>
+   <b style="left:274px;top:626px;font-size:13px;color:var(--tactical-text-faint);">No tearing, but the game waits for the display.</b>
+   <i style="left:923px;top:654px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:1514px;top:613px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.18px;top:5.5px;" width="14.08" height="11.44"><path d="M1.1 6.16L5.28 10.34M5.28 10.34L12.98 1.1" style="stroke:var(--cyan);stroke-width:2.2"/></svg>
+   </div>
+   <b class="f1" style="left:923px;top:602px;font-size:15px;color:var(--tactical-text);">Smooth pointer</b>
+   <b style="left:923px;top:626px;font-size:13px;color:var(--tactical-text-faint);">The pointer moved every 8 ms, not the original's 40.</b>
+   <i style="left:274px;top:716px;width:613px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:865px;top:675px;width:22px;height:22px">
+    <i style="left:0px;top:0px;width:22px;height:22px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0px;width:22px;height:22px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:274px;top:664px;font-size:15px;color:var(--tactical-text);">Pause in the background</b>
+   <b style="left:274px;top:688px;font-size:13px;color:var(--tactical-text-faint);">The clock and the sound stop. Not in network games.</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Back" style="left:1486.36px;top:37px;width:61.64px;height:36px"></a>
+<a class="hit" title="Interface" style="left:48px;top:95px;width:194px;height:36px"></a>
+<a class="hit" title="Display" style="left:48px;top:135px;width:194px;height:36px"></a>
+<a class="hit" title="Sound" style="left:48px;top:175px;width:194px;height:36px"></a>
+<a class="hit" title="Game" style="left:48px;top:215px;width:194px;height:36px"></a>
+<a class="hit" title="Saves" style="left:48px;top:255px;width:194px;height:36px"></a>
+<a class="hit" title="Information" style="left:48px;top:295px;width:194px;height:36px"></a>
+<a class="hit" title="Network" style="left:48px;top:335px;width:194px;height:36px"></a>
+<a class="hit" title="Keys" style="left:48px;top:375px;width:194px;height:36px"></a>
+<a class="hit" title="Debug" style="left:48px;top:415px;width:194px;height:36px"></a>
+<a class="hit" title="Full screen" style="left:915px;top:159px;width:629px;height:62px"></a>
+<a class="hit" title="Whole-pixel scaling" style="left:266px;top:221px;width:629px;height:62px"></a>
+<a class="hit" title="Sharp" style="left:1348.41px;top:237px;width:54.81px;height:30px"></a>
+<a class="hit" title="Smooth" style="left:1403.21px;top:237px;width:65.35px;height:30px"></a>
+<a class="hit" title="Pixel art" style="left:1468.56px;top:237px;width:67.44px;height:30px"></a>
+<a class="hit" title="HD" style="left:790.05px;top:299px;width:37.24px;height:30px"></a>
+<a class="hit" title="Classic" style="left:827.29px;top:299px;width:59.71px;height:30px"></a>
+<a class="hit" title="Fog" style="left:915px;top:283px;width:629px;height:62px"></a>
+<a class="hit" title="Glow" style="left:722.32px;top:361px;width:48.61px;height:30px"></a>
+<a class="hit" title="Tinted" style="left:770.92px;top:361px;width:56.37px;height:30px"></a>
+<a class="hit" title="Classic" style="left:827.29px;top:361px;width:59.71px;height:30px"></a>
+<a class="hit" title="Animated borders" style="left:915px;top:345px;width:629px;height:62px"></a>
+<a class="hit" title="Growing order arrows" style="left:266px;top:407px;width:629px;height:62px"></a>
+<a class="hit" title="Moving water" style="left:915px;top:407px;width:629px;height:62px"></a>
+<a class="hit" title="-" style="left:755px;top:485px;width:30px;height:30px"></a>
+<a class="hit" title="+" style="left:857px;top:485px;width:30px;height:30px"></a>
+<a class="hit" title="Scroll past the edge" style="left:571px;top:469px;width:172px;height:62px"></a>
+<a class="hit" title="Ground under the world" style="left:915px;top:469px;width:629px;height:62px"></a>
+<a class="hit" title="Colonists behind buildings" style="left:266px;top:531px;width:629px;height:62px"></a>
+<a class="hit" title="Keep the pointer in the window" style="left:915px;top:531px;width:629px;height:62px"></a>
+<a class="hit" title="Sync to the display" style="left:266px;top:593px;width:629px;height:62px"></a>
+<a class="hit" title="Smooth pointer" style="left:915px;top:593px;width:629px;height:62px"></a>
+<a class="hit" title="Pause in the background" style="left:266px;top:655px;width:629px;height:62px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <div class="m_draw_main" style="left:0px;top:0px;width:1024px;height:768px">
+  <img class="back" loading="lazy" alt="" src="../../art/ui/behind-settings-e9f454.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+  <div class="m_draw_logo" style="left:379px;top:168px;width:616px;height:391px">
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-draw-logo-2ac4bd.webp" style="left:0.73px;top:0.34px;width:614.4px;height:390.36px;">
+  </div>
+  <div class="draw_name" style="left:20px;top:21px;width:67px;height:20px">
+   <b style="left:0.48px;top:0px;font-size:15px;color:var(--cyan);">Modern</b>
+   <svg style="left:55.89px;top:6.14px;" width="10.59" height="10.58"><path d="M1.03 9.55L9.56 1.02" style="stroke:var(--tactical-text-faint);stroke-width:2.05"/></svg>
+   <svg style="left:55.13px;top:14.33px;" width="3.16" height="3.15"><path d="M0.51 2.64L2.65 0.51" style="stroke:var(--tactical-text-faint);stroke-width:1.02"/></svg>
+  </div>
+  <div class="draw_continue" style="left:20px;top:225px;width:325px;height:56px">
+   <i style="left:0.48px;top:0.8px;width:324.27px;height:54.61px;background:linear-gradient(90deg,color-mix(in srgb,var(--tactical-text-faint) 25%,#0000),color-mix(in srgb,var(--tactical-text-faint) 4%,#0000));"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:56px">
+    <i style="left:0.48px;top:0.8px;width:2.56px;height:54.61px;background:color-mix(in srgb,var(--tactical-text-faint) 50%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.43px;top:9px;font-size:15px;color:color-mix(in srgb,var(--text) 45%,#0000);letter-spacing:1.84px;">CONTINUE</b>
+   <b style="left:12.43px;top:29px;font-size:11px;color:color-mix(in srgb,var(--tactical-text-dim) 45%,#0000);">No saved game to continue</b>
+  </div>
+  <div class="m_item" style="left:32px;top:295px;width:94px;height:21px">
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:21px">
+    <i style="left:0.43px;top:0.78px;width:1.71px;height:19.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:15.79px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:2.31px;">CAMPAIGN</b>
+  </div>
+  <div class="m_item" style="left:32px;top:332px;width:132px;height:21px">
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:21px">
+    <i style="left:0.43px;top:0.44px;width:1.71px;height:19.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:15.79px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:2.31px;">SINGLE PLAYER</b>
+  </div>
+  <div class="m_item" style="left:32px;top:369px;width:118px;height:20px">
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:20px">
+    <i style="left:0.43px;top:0.11px;width:1.71px;height:19.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:15.79px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:2.31px;">MULTIPLAYER</b>
+  </div>
+  <div class="m_item" style="left:32px;top:405px;width:102px;height:21px">
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:21px">
+    <i style="left:0.43px;top:0.77px;width:1.71px;height:19.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:15.79px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:2.31px;">LOAD GAME</b>
+  </div>
+  <div class="m_item" style="left:32px;top:442px;width:88px;height:21px">
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:21px">
+    <i style="left:0.43px;top:0.44px;width:1.71px;height:19.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:15.79px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:2.31px;">TUTORIAL</b>
+  </div>
+  <div class="m_item" style="left:32px;top:479px;width:70px;height:20px">
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:20px">
+    <i style="left:0.43px;top:0.11px;width:1.71px;height:19.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:15.79px;top:0px;font-size:14px;color:var(--tactical-text-dim);letter-spacing:2.31px;">EDITOR</b>
+  </div>
+  <div class="m_item" style="left:20px;top:508px;width:325px;height:35px">
+   <i style="left:0.48px;top:0.95px;width:324.27px;height:33.25px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 20%,#0000),color-mix(in srgb,var(--cyan) 2%,#0000));"></i>
+   <div class="m_lbar" style="left:9px;top:7px;width:9px;height:21px">
+    <i style="left:0.01px;top:0.77px;width:3.41px;height:19.6px;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--cyan) 35%,#0000));"></i>
+    <i style="left:5.13px;top:0.77px;width:3.41px;height:19.6px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 35%,#0000),#0000);"></i>
+    <i style="left:3.43px;top:0.77px;width:1.71px;height:19.6px;background:var(--cyan);"></i>
+   </div>
+   <div class="m_glow" style="left:27px;top:7px;width:73px;height:18px">
+    <b class="f1" style="left:0.79px;top:0px;font-size:14px;color:#ffffff;letter-spacing:2.31px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:29px;top:728px;width:78px;height:16px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:78px;height:16px">
+    <b style="left:0.01px;top:0px;font-size:12px;color:var(--tactical-text-dim);letter-spacing:1.15px;">HIGH SCORES</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:124px;top:728px;width:49px;height:16px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:49px;height:16px">
+    <b style="left:0.49px;top:0px;font-size:12px;color:var(--tactical-text-dim);letter-spacing:1.15px;">CREDITS</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:191px;top:728px;width:30px;height:16px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:30px;height:16px">
+    <b style="left:0.35px;top:0px;font-size:12px;color:var(--tactical-text-dim);letter-spacing:1.15px;">KEYS</b>
+   </div>
+  </div>
+  <div class="draw_link_mark" style="left:240px;top:728px;width:73px;height:16px">
+   <i style="left:0px;top:2px;width:16px;height:12px;background:var(--tactical-text-dim);-webkit-mask:url(../../art/ui/discord-0f6c80.webp) 0 0/100% 100%;mask:url(../../art/ui/discord-0f6c80.webp) 0 0/100% 100%;"></i>
+   <b style="left:21.97px;top:0px;font-size:12px;color:var(--tactical-text-dim);letter-spacing:1.15px;">DISCORD</b>
+  </div>
+  <b style="left:889.53px;top:729px;font-size:10px;color:var(--text-faint);">OpenDeadlock</b>
+  <div class="m_button" style="left:955px;top:720px;width:49px;height:31px">
+   <i style="left:0.13px;top:0.21px;width:48.39px;height:30.72px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:31px">
+    <i style="left:0.13px;top:0.21px;width:2.56px;height:30.72px;background:var(--red);"></i>
+   </div>
+   <b class="f1" style="left:12.08px;top:8px;font-size:11px;color:#ffd1cd;letter-spacing:1.11px;">QUIT</b>
+  </div>
+  <div class="ms_draw" style="left:0px;top:0px;width:1024px;height:768px">
+   <i style="left:0px;top:0px;width:1024px;height:768px;background:#040609b2;"></i>
+   <i style="left:13.65px;top:10.24px;width:996.69px;height:747.52px;background:#02080c;"></i>
+   <div class="m_glass" style="left:13px;top:10px;width:998px;height:748px">
+    <i class="glass" style="left:0.65px;top:0.24px;width:996.69px;height:747.52px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:29px;top:21px;width:82px;height:22px">
+    <b class="f1" style="left:0.01px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+   </div>
+   <div class="m_button" style="left:947px;top:17px;width:54px;height:32px">
+    <i style="left:0.5px;top:0.92px;width:52.6px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+     <i style="left:0.5px;top:0.92px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:12.45px;top:9px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">BACK</b>
+   </div>
+   <i style="left:13.65px;top:56.32px;width:996.69px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b class="f1" style="left:32.43px;top:75px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">INTERFACE</b>
+   <i style="left:20.48px;top:101.69px;width:131.41px;height:30.72px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 22%,#0000),#0000);"></i>
+   <div class="m_lbar" style="left:17px;top:101px;width:9px;height:32px">
+    <i style="left:0.07px;top:0.69px;width:3.41px;height:30.72px;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--cyan) 35%,#0000));"></i>
+    <i style="left:5.19px;top:0.69px;width:3.41px;height:30.72px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 35%,#0000),#0000);"></i>
+    <i style="left:3.48px;top:0.69px;width:1.71px;height:30.72px;background:var(--cyan);"></i>
+   </div>
+   <b class="f1" style="left:32.43px;top:109px;font-size:11px;color:#ffffff;letter-spacing:1.55px;">DISPLAY</b>
+   <b class="f1" style="left:32.43px;top:143px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">SOUND</b>
+   <b class="f1" style="left:32.43px;top:178px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">GAME</b>
+   <b class="f1" style="left:32.43px;top:212px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">SAVES</b>
+   <b class="f1" style="left:32.43px;top:246px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">INFORMATION</b>
+   <b class="f1" style="left:32.43px;top:280px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">NETWORK</b>
+   <b class="f1" style="left:32.43px;top:314px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">KEYS</b>
+   <b class="f1" style="left:32.43px;top:348px;font-size:11px;color:var(--tactical-text-dim);letter-spacing:1.55px;">DEBUG</b>
+   <i style="left:158.72px;top:57.32px;width:1px;height:700.44px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <div class="m_glow" style="left:179px;top:73px;width:67px;height:20px">
+    <b class="f1" style="left:0.2px;top:0px;font-size:15px;color:#ffffff;letter-spacing:2.15px;text-shadow:-0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000);">DISPLAY</b>
+   </div>
+   <div class="m_button" style="left:858px;top:69px;width:132px;height:31px">
+    <i style="left:0.68px;top:0.27px;width:131.19px;height:30.72px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:31px">
+     <i style="left:0.68px;top:0.27px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:12.63px;top:8px;font-size:11px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.11px;">RESET TO DEFAULTS</b>
+   </div>
+   <b style="left:179.2px;top:97px;font-size:12px;color:var(--tactical-text-dim);">The window and how the picture fills it.</b>
+   <i style="left:179.2px;top:174.08px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:872px;top:135px;width:118px;height:27px">
+    <i style="left:0.32px;top:0.83px;width:117.54px;height:25.6px;background:color-mix(in srgb,var(--tactical-field) 36%,#0000);"></i>
+    <i style="left:58.7px;top:0.83px;width:29.49px;height:25.6px;background:color-mix(in srgb,var(--cyan) 11.2%,#0000);"></i>
+    <i style="left:58.7px;top:24.72px;width:29.49px;height:1.71px;background:color-mix(in srgb,var(--cyan) 40%,#0000);"></i>
+    <b class="f1" style="left:9.71px;top:6px;font-size:12px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">Fit</b>
+    <b class="f1" style="left:40.44px;top:6px;font-size:12px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">1x</b>
+    <i style="left:31.05px;top:5.09px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:68.08px;top:6px;font-size:12px;color:#ffffff66;">2x</b>
+    <i style="left:58.7px;top:5.09px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:97.57px;top:6px;font-size:12px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">3x</b>
+    <i style="left:88.18px;top:5.09px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.32px;top:0.83px;width:117.54px;height:25.6px;border:1px solid color-mix(in srgb,var(--cyan) 11.2%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:179.2px;top:130px;font-size:13px;color:var(--text-faint);">Window size</b>
+   <b style="left:179.2px;top:151px;font-size:11px;color:color-mix(in srgb,var(--gold) 90%,#0000);">Set by DL2_SCALE.</b>
+   <b style="left:266.14px;top:151px;font-size:11px;color:var(--tactical-text-faint);">In multiples of 640x480; Fit, the largest that fits.</b>
+   <i style="left:179.2px;top:226.99px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:971px;top:192px;width:19px;height:19px">
+    <i style="left:0.09px;top:0.15px;width:18.77px;height:18.77px;background:var(--tactical-field);"></i>
+    <i style="left:0.09px;top:0.15px;width:18.77px;height:18.77px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:179.2px;top:183px;font-size:13px;color:var(--tactical-text);">Full screen</b>
+   <b style="left:179.2px;top:203px;font-size:11px;color:var(--tactical-text-faint);">Start on the whole display. Alt+Enter (Cmd+F) switches.</b>
+   <i style="left:179.2px;top:279.89px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:971px;top:245px;width:19px;height:19px">
+    <i style="left:0.09px;top:0.05px;width:18.77px;height:18.77px;background:var(--tactical-field);"></i>
+    <i style="left:0.09px;top:0.05px;width:18.77px;height:18.77px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:179.2px;top:236px;font-size:13px;color:var(--tactical-text);">Whole-pixel scaling</b>
+   <b style="left:179.2px;top:256px;font-size:11px;color:var(--tactical-text-faint);">Every pixel the same size, a wider border.</b>
+   <i style="left:179.2px;top:332.8px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:829px;top:294px;width:161px;height:27px">
+    <i style="left:0.79px;top:0.55px;width:160.08px;height:25.6px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.79px;top:0.55px;width:46.77px;height:25.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.79px;top:24.44px;width:46.77px;height:1.71px;background:var(--cyan);"></i>
+    <b class="f1" style="left:10.17px;top:5px;font-size:12px;color:#ffffff;">Sharp</b>
+    <b class="f1" style="left:56.94px;top:5px;font-size:12px;color:var(--tactical-text-dim);">Smooth</b>
+    <i style="left:47.55px;top:4.81px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:112.7px;top:5px;font-size:12px;color:var(--tactical-text-dim);">Pixel art</b>
+    <i style="left:103.32px;top:4.81px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.79px;top:0.55px;width:160.08px;height:25.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:179.2px;top:289px;font-size:13px;color:var(--tactical-text);">Picture</b>
+   <b style="left:179.2px;top:309px;font-size:11px;color:var(--tactical-text-faint);">How the classic picture is scaled.</b>
+   <i style="left:179.2px;top:385.71px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:907px;top:347px;width:83px;height:27px">
+    <i style="left:0.14px;top:0.45px;width:82.73px;height:25.6px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.14px;top:0.45px;width:31.78px;height:25.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.14px;top:24.35px;width:31.78px;height:1.71px;background:var(--cyan);"></i>
+    <b class="f1" style="left:9.53px;top:5px;font-size:12px;color:#ffffff;">HD</b>
+    <b class="f1" style="left:41.3px;top:5px;font-size:12px;color:var(--tactical-text-dim);">Classic</b>
+    <i style="left:31.92px;top:4.72px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.14px;top:0.45px;width:82.73px;height:25.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:179.2px;top:342px;font-size:13px;color:var(--tactical-text);">World map terrain</b>
+   <b style="left:179.2px;top:362px;font-size:11px;color:var(--tactical-text-faint);">HD, smooth and lit at twice the resolution; Classic, the original's.</b>
+   <i style="left:179.2px;top:438.61px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:971px;top:403px;width:19px;height:20px">
+    <i style="left:0.09px;top:0.77px;width:18.77px;height:18.77px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.09px;top:0.77px;width:18.77px;height:18.77px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.66px;top:5.47px;" width="12.02" height="9.76"><path d="M0.94 5.25L4.51 8.82M4.51 8.82L11.08 0.94" style="stroke:var(--cyan);stroke-width:1.88"/></svg>
+   </div>
+   <b class="f1" style="left:179.2px;top:395px;font-size:13px;color:var(--tactical-text);">Fog</b>
+   <b style="left:179.2px;top:415px;font-size:11px;color:var(--tactical-text-faint);">Territories you cannot see into dimmed on the world map.</b>
+   <i style="left:179.2px;top:491.52px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:849px;top:453px;width:141px;height:26px">
+    <i style="left:0.34px;top:0.27px;width:140.53px;height:25.6px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.34px;top:0.27px;width:41.48px;height:25.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.34px;top:24.16px;width:41.48px;height:1.71px;background:var(--cyan);"></i>
+    <b class="f1" style="left:9.72px;top:5px;font-size:12px;color:#ffffff;">Glow</b>
+    <b class="f1" style="left:51.2px;top:5px;font-size:12px;color:var(--tactical-text-dim);">Tinted</b>
+    <i style="left:41.81px;top:4.53px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:99.3px;top:5px;font-size:12px;color:var(--tactical-text-dim);">Classic</b>
+    <i style="left:89.92px;top:4.53px;width:1px;height:17.07px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.34px;top:0.27px;width:140.53px;height:25.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:179.2px;top:448px;font-size:13px;color:var(--tactical-text);">Realm borders</b>
+   <b style="left:179.2px;top:468px;font-size:11px;color:var(--tactical-text-faint);">With the HD terrain, each realm's edge in its race's colour: a glow, or the whole realm tinted.</b>
+   <i style="left:179.2px;top:544.43px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:971px;top:509px;width:19px;height:20px">
+    <i style="left:0.09px;top:0.59px;width:18.77px;height:18.77px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.09px;top:0.59px;width:18.77px;height:18.77px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.66px;top:5.28px;" width="12.02" height="9.76"><path d="M0.94 5.26L4.51 8.82M4.51 8.82L11.08 0.94" style="stroke:var(--cyan);stroke-width:1.88"/></svg>
+   </div>
+   <b class="f1" style="left:179.2px;top:501px;font-size:13px;color:var(--tactical-text);">Animated borders</b>
+   <b style="left:179.2px;top:521px;font-size:11px;color:var(--tactical-text-faint);">A territory colonized, won or lost: its new border sweeps across it on the world map.</b>
+   <i style="left:179.2px;top:597.33px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:971px;top:562px;width:19px;height:20px">
+    <i style="left:0.09px;top:0.49px;width:18.77px;height:18.77px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.09px;top:0.49px;width:18.77px;height:18.77px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.66px;top:5.19px;" width="12.02" height="9.76"><path d="M0.94 5.25L4.51 8.82M4.51 8.82L11.08 0.94" style="stroke:var(--cyan);stroke-width:1.88"/></svg>
+   </div>
+   <b class="f1" style="left:179.2px;top:553px;font-size:13px;color:var(--tactical-text);">Growing order arrows</b>
+   <b style="left:179.2px;top:574px;font-size:11px;color:var(--tactical-text-faint);">As a turn begins, the arrows of orders carried on grow from your units to their target on the world map.</b>
+   <i style="left:179.2px;top:650.24px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:971px;top:615px;width:19px;height:20px">
+    <i style="left:0.09px;top:0.4px;width:18.77px;height:18.77px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.09px;top:0.4px;width:18.77px;height:18.77px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.66px;top:5.09px;" width="12.02" height="9.77"><path d="M0.94 5.26L4.51 8.83M4.51 8.83L11.08 0.94" style="stroke:var(--cyan);stroke-width:1.88"/></svg>
+   </div>
+   <b class="f1" style="left:179.2px;top:606px;font-size:13px;color:var(--tactical-text);">Moving water</b>
+   <b style="left:179.2px;top:627px;font-size:11px;color:var(--tactical-text-faint);">With the HD terrain, waves run in to the shores and the rivers flow on the world map.</b>
+   <i style="left:179.2px;top:703.15px;width:810.67px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:754px;top:664px;width:236px;height:27px">
+    <i style="left:1.2px;top:11.99px;width:102.4px;height:3.41px;background:#0b2a33;"></i>
+    <i style="left:1.2px;top:11.99px;width:51.2px;height:3.41px;background:var(--cyan);"></i>
+    <i style="left:0.7px;top:19.67px;width:1px;height:4.27px;background:var(--cyan);"></i>
+    <i style="left:10.94px;top:19.67px;width:1px;height:4.27px;background:var(--cyan);"></i>
+    <i style="left:21.18px;top:19.67px;width:1px;height:4.27px;background:var(--cyan);"></i>
+    <i style="left:31.42px;top:19.67px;width:1px;height:4.27px;background:var(--cyan);"></i>
+    <i style="left:41.66px;top:19.67px;width:1px;height:4.27px;background:var(--cyan);"></i>
+    <i style="left:51.9px;top:19.67px;width:1px;height:4.27px;background:var(--cyan);"></i>
+    <i style="left:62.14px;top:19.67px;width:1px;height:4.27px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:72.38px;top:19.67px;width:1px;height:4.27px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:82.62px;top:19.67px;width:1px;height:4.27px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:92.86px;top:19.67px;width:1px;height:4.27px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:103.1px;top:19.67px;width:1px;height:4.27px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:44.7px;top:6px;width:15.39px;height:15.39px;background:#02161c;"></i>
+    <i style="left:44.7px;top:6px;width:15.39px;height:15.39px;border:2px solid var(--cyan);"></i>
+    <b style="left:169.53px;top:5px;font-size:12px;color:var(--cyan);">25%</b>
+    <i style="left:123.23px;top:0.89px;width:25.6px;height:25.6px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <svg style="left:130.56px;top:12.84px;" width="10.92" height="1.71"><path d="M0.86 0.86L10.07 0.86" style="stroke:var(--text);stroke-width:1.71"/></svg>
+    <i style="left:210.27px;top:0.89px;width:25.6px;height:25.6px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <svg style="left:217.61px;top:8.24px;" width="10.92" height="10.92"><path d="M0.86 5.46L10.06 5.46M5.47 0.86L5.47 10.06" style="stroke:var(--text);stroke-width:1.71"/></svg>
+   </div>
+   <b class="f1" style="left:179.2px;top:659px;font-size:13px;color:var(--tactical-text);">Scroll past the edge</b>
+   <b style="left:179.2px;top:680px;font-size:11px;color:var(--tactical-text-faint);">How far the world map, 3D or 2D, scrolls past the world's edge, so the land there comes out from under the bars; 0 stops at th...</b>
+   <div class="draw_control" style="left:971px;top:721px;width:19px;height:19px">
+    <i style="left:0.09px;top:0.21px;width:18.77px;height:18.77px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.09px;top:0.21px;width:18.77px;height:18.77px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.66px;top:4.91px;" width="12.02" height="9.76"><path d="M0.94 5.25L4.51 8.82M4.51 8.82L11.08 0.94" style="stroke:var(--cyan);stroke-width:1.88"/></svg>
+   </div>
+   <b class="f1" style="left:179.2px;top:712px;font-size:13px;color:var(--tactical-text);">Ground under the world</b>
+   <b style="left:179.2px;top:733px;font-size:11px;color:var(--tactical-text-faint);">The zoomed world map is a slab of land: under its edges, soil and rock fading into the dark instead of black.</b>
+   <i style="left:998.4px;top:122.17px;width:3.41px;height:434.79px;background:color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Back" style="left:947.5px;top:17.92px;width:52.6px;height:30.72px"></a>
+<a class="hit" title="Interface" style="left:20.48px;top:67.56px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Display" style="left:20.48px;top:101.69px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Sound" style="left:20.48px;top:135.83px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Game" style="left:20.48px;top:169.96px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Saves" style="left:20.48px;top:204.09px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Information" style="left:20.48px;top:238.23px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Network" style="left:20.48px;top:272.36px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Keys" style="left:20.48px;top:306.49px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Debug" style="left:20.48px;top:340.63px;width:131.41px;height:30.72px"></a>
+<a class="hit" title="Full screen" style="left:172.37px;top:175.08px;width:824.32px;height:52.91px"></a>
+<a class="hit" title="Whole-pixel scaling" style="left:172.37px;top:227.99px;width:824.32px;height:52.91px"></a>
+<a class="hit" title="Sharp" style="left:829.79px;top:294.55px;width:46.77px;height:25.6px"></a>
+<a class="hit" title="Smooth" style="left:876.55px;top:294.55px;width:55.76px;height:25.6px"></a>
+<a class="hit" title="Pixel art" style="left:932.32px;top:294.55px;width:57.55px;height:25.6px"></a>
+<a class="hit" title="HD" style="left:907.14px;top:347.45px;width:31.78px;height:25.6px"></a>
+<a class="hit" title="Classic" style="left:938.92px;top:347.45px;width:50.95px;height:25.6px"></a>
+<a class="hit" title="Fog" style="left:172.37px;top:386.71px;width:824.32px;height:52.91px"></a>
+<a class="hit" title="Glow" style="left:849.34px;top:453.27px;width:41.48px;height:25.6px"></a>
+<a class="hit" title="Tinted" style="left:890.81px;top:453.27px;width:48.1px;height:25.6px"></a>
+<a class="hit" title="Classic" style="left:938.92px;top:453.27px;width:50.95px;height:25.6px"></a>
+<a class="hit" title="Animated borders" style="left:172.37px;top:492.52px;width:824.32px;height:52.91px"></a>
+<a class="hit" title="Growing order arrows" style="left:172.37px;top:545.43px;width:824.32px;height:52.91px"></a>
+<a class="hit" title="Moving water" style="left:172.37px;top:598.33px;width:824.32px;height:52.91px"></a>
+<a class="hit" title="-" style="left:877.23px;top:664.89px;width:25.6px;height:25.6px"></a>
+<a class="hit" title="+" style="left:964.27px;top:664.89px;width:25.6px;height:25.6px"></a>
+<a class="hit" title="Scroll past the edge" style="left:745.81px;top:651.24px;width:121.17px;height:52.91px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <div class="m_draw_main" style="left:0px;top:0px;width:810px;height:1080px">
+  <img class="back" loading="lazy" alt="" src="../../art/ui/behind-settings-ac1d7f.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+  <div class="m_draw_logo" style="left:153px;top:72px;width:504px;height:321px">
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-draw-logo-2ac4bd.webp" style="left:0.14px;top:0px;width:503.72px;height:320.04px;">
+  </div>
+  <div class="draw_name" style="left:321px;top:29px;width:93px;height:29px">
+   <b style="left:0px;top:0px;font-size:22px;color:var(--cyan);">Modern</b>
+   <svg style="left:77.93px;top:9.16px;" width="14.88" height="14.88"><path d="M1.44 13.44L13.44 1.44" style="stroke:var(--tactical-text-faint);stroke-width:2.88"/></svg>
+   <svg style="left:76.85px;top:20.68px;" width="4.44" height="4.44"><path d="M0.72 3.72L3.72 0.72" style="stroke:var(--tactical-text-faint);stroke-width:1.44"/></svg>
+  </div>
+  <div class="draw_continue" style="left:24px;top:406px;width:762px;height:78px">
+   <i style="left:0px;top:0.44px;width:762px;height:76.8px;background:linear-gradient(90deg,color-mix(in srgb,var(--tactical-text-faint) 25%,#0000),color-mix(in srgb,var(--tactical-text-faint) 4%,#0000));"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:78px">
+    <i style="left:0px;top:0.44px;width:3.6px;height:76.8px;background:color-mix(in srgb,var(--tactical-text-faint) 50%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:16.8px;top:13px;font-size:22px;color:color-mix(in srgb,var(--text) 45%,#0000);letter-spacing:2.59px;">CONTINUE</b>
+   <b style="left:16.8px;top:40px;font-size:16px;color:color-mix(in srgb,var(--tactical-text-dim) 45%,#0000);">No saved game to continue</b>
+  </div>
+  <div class="m_item" style="left:40px;top:504px;width:134px;height:29px">
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:29px">
+    <i style="left:0.8px;top:0.84px;width:2.4px;height:27.56px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:22.4px;top:0px;font-size:20px;color:var(--tactical-text-dim);letter-spacing:3.25px;">CAMPAIGN</b>
+  </div>
+  <div class="m_item" style="left:40px;top:553px;width:188px;height:29px">
+   <div class="m_lbar" style="left:0px;top:1px;width:4px;height:28px">
+    <i style="left:0.8px;top:0px;width:2.4px;height:27.56px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:22.4px;top:0px;font-size:20px;color:var(--tactical-text-dim);letter-spacing:3.25px;">SINGLE PLAYER</b>
+  </div>
+  <div class="m_item" style="left:40px;top:602px;width:168px;height:29px">
+   <div class="m_lbar" style="left:0px;top:1px;width:4px;height:28px">
+    <i style="left:0.8px;top:0.16px;width:2.4px;height:27.56px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:22.4px;top:0px;font-size:20px;color:var(--tactical-text-dim);letter-spacing:3.25px;">MULTIPLAYER</b>
+  </div>
+  <div class="m_item" style="left:40px;top:651px;width:145px;height:29px">
+   <div class="m_lbar" style="left:0px;top:1px;width:4px;height:28px">
+    <i style="left:0.8px;top:0.32px;width:2.4px;height:27.56px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:22.4px;top:0px;font-size:20px;color:var(--tactical-text-dim);letter-spacing:3.25px;">LOAD GAME</b>
+  </div>
+  <div class="m_item" style="left:40px;top:700px;width:124px;height:30px">
+   <div class="m_lbar" style="left:0px;top:1px;width:4px;height:29px">
+    <i style="left:0.8px;top:0.49px;width:2.4px;height:27.56px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:22.4px;top:0px;font-size:20px;color:var(--tactical-text-dim);letter-spacing:3.25px;">TUTORIAL</b>
+  </div>
+  <div class="m_item" style="left:40px;top:750px;width:99px;height:29px">
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:29px">
+    <i style="left:0.8px;top:0.65px;width:2.4px;height:27.56px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:22.4px;top:0px;font-size:20px;color:var(--tactical-text-dim);letter-spacing:3.25px;">EDITOR</b>
+  </div>
+  <div class="m_item" style="left:24px;top:790px;width:762px;height:47px">
+   <i style="left:0px;top:0.21px;width:762px;height:46.76px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 20%,#0000),color-mix(in srgb,var(--cyan) 2%,#0000));"></i>
+   <div class="m_lbar" style="left:12px;top:9px;width:12px;height:29px">
+    <i style="left:0px;top:0.81px;width:4.8px;height:27.56px;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--cyan) 35%,#0000));"></i>
+    <i style="left:7.2px;top:0.81px;width:4.8px;height:27.56px;background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 35%,#0000),#0000);"></i>
+    <i style="left:4.8px;top:0.81px;width:2.4px;height:27.56px;background:var(--cyan);"></i>
+   </div>
+   <div class="m_glow" style="left:38px;top:6px;width:103px;height:29px">
+    <b class="f1" style="left:0.4px;top:0px;font-size:20px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:3.25px;text-shadow:-1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+    <b class="f1" style="left:0.4px;top:3px;font-size:20px;color:#ffffff;letter-spacing:3.25px;text-shadow:0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:36px;top:1023px;width:105px;height:21px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:105px;height:21px">
+    <b style="left:0px;top:0px;font-size:16px;color:var(--tactical-text-dim);letter-spacing:1.62px;">HIGH SCORES</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:170px;top:1023px;width:65px;height:21px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:65px;height:21px">
+    <b style="left:0.26px;top:0px;font-size:16px;color:var(--tactical-text-dim);letter-spacing:1.62px;">CREDITS</b>
+   </div>
+  </div>
+  <div class="draw_link" style="left:264px;top:1023px;width:40px;height:21px">
+   <div class="draw_link_mark" style="left:0px;top:0px;width:40px;height:21px">
+    <b style="left:0.28px;top:0px;font-size:16px;color:var(--tactical-text-dim);letter-spacing:1.62px;">KEYS</b>
+   </div>
+  </div>
+  <div class="draw_link_mark" style="left:333px;top:1023px;width:99px;height:21px">
+   <i style="left:0px;top:3px;width:23px;height:17px;background:var(--tactical-text-dim);-webkit-mask:url(../../art/ui/discord-2b0269.webp) 0 0/100% 100%;mask:url(../../art/ui/discord-2b0269.webp) 0 0/100% 100%;"></i>
+   <b style="left:30.6px;top:0px;font-size:16px;color:var(--tactical-text-dim);letter-spacing:1.62px;">DISCORD</b>
+  </div>
+  <div class="m_button" style="left:717px;top:1012px;width:69px;height:44px">
+   <i style="left:0.96px;top:0.8px;width:68.04px;height:43.2px;background:color-mix(in srgb,var(--red) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.96px;top:0.8px;width:3.6px;height:43.2px;background:var(--red);"></i>
+   </div>
+   <b class="f1" style="left:17.76px;top:11px;font-size:16px;color:#ffd1cd;letter-spacing:1.56px;">QUIT</b>
+  </div>
+  <div class="ms_draw" style="left:0px;top:0px;width:810px;height:1080px">
+   <i style="left:0px;top:0px;width:810px;height:1080px;background:#040609b2;"></i>
+   <i style="left:19.2px;top:14.4px;width:771.6px;height:1051.2px;background:#02080c;"></i>
+   <div class="m_glass" style="left:19px;top:14px;width:772px;height:1052px">
+    <i class="glass" style="left:0.2px;top:0.4px;width:771.6px;height:1051.2px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:40px;top:30px;width:116px;height:31px">
+    <b class="f1" style="left:0.8px;top:0px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:-1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SETTINGS</b>
+   </div>
+   <div class="m_button" style="left:702px;top:25px;width:75px;height:44px">
+    <i style="left:0.43px;top:0.2px;width:73.97px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+     <i style="left:0.43px;top:0.2px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:17.23px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">BACK</b>
+   </div>
+   <i style="left:19.2px;top:79.2px;width:771.6px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b class="f1" style="left:43.2px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Interface</b>
+   <i style="left:119.84px;top:89.8px;width:71.84px;height:38.4px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+   <b class="f1" style="left:131.84px;top:97px;font-size:16px;color:#ffffff;">Display</b>
+   <b class="f1" style="left:208.48px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Sound</b>
+   <b class="f1" style="left:279.47px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Game</b>
+   <b class="f1" style="left:346.09px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Saves</b>
+   <b class="f1" style="left:414.36px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Information</b>
+   <b class="f1" style="left:521.69px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Network</b>
+   <b class="f1" style="left:605.78px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Keys</b>
+   <b class="f1" style="left:666.06px;top:97px;font-size:16px;color:var(--tactical-text-dim);">Debug</b>
+   <div class="m_glow" style="left:38px;top:160px;width:97px;height:29px">
+    <b class="f1" style="left:0.4px;top:0px;font-size:22px;color:#ffffff;letter-spacing:3.02px;text-shadow:-1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">DISPLAY</b>
+   </div>
+   <div class="m_button" style="left:577px;top:154px;width:185px;height:44px">
+    <i style="left:0.52px;top:0.6px;width:184.48px;height:43.2px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+     <i style="left:0.52px;top:0.6px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:17.32px;top:11px;font-size:16px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.56px;">RESET TO DEFAULTS</b>
+   </div>
+   <b style="left:38.4px;top:193px;font-size:16px;color:var(--tactical-text-dim);">The window and how the picture fills it.</b>
+   <i style="left:38.4px;top:302.4px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:596px;top:248px;width:166px;height:37px">
+    <i style="left:0.7px;top:0.2px;width:165.3px;height:36px;background:color-mix(in srgb,var(--tactical-field) 36%,#0000);"></i>
+    <i style="left:82.79px;top:0.2px;width:41.47px;height:36px;background:color-mix(in srgb,var(--cyan) 11.2%,#0000);"></i>
+    <i style="left:82.79px;top:33.8px;width:41.47px;height:2.4px;background:color-mix(in srgb,var(--cyan) 40%,#0000);"></i>
+    <b class="f1" style="left:13.9px;top:7px;font-size:16px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">Fit</b>
+    <b class="f1" style="left:57.12px;top:7px;font-size:16px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">1x</b>
+    <i style="left:43.92px;top:6.2px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:95.99px;top:7px;font-size:16px;color:#ffffff66;">2x</b>
+    <i style="left:82.79px;top:6.2px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:137.46px;top:7px;font-size:16px;color:color-mix(in srgb,var(--tactical-text-dim) 40%,#0000);">3x</b>
+    <i style="left:124.26px;top:6.2px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.7px;top:0.2px;width:165.3px;height:36px;border:1px solid color-mix(in srgb,var(--cyan) 11.2%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:38.4px;top:240px;font-size:18px;color:var(--text-faint);">Window size</b>
+   <b style="left:38.4px;top:269px;font-size:15px;color:color-mix(in srgb,var(--gold) 90%,#0000);">Set by DL2_SCALE.</b>
+   <b style="left:157.14px;top:269px;font-size:15px;color:var(--tactical-text-faint);">In multiples of 640x480; Fit, the largest that fits.</b>
+   <i style="left:38.4px;top:376.8px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:735px;top:327px;width:27px;height:27px">
+    <i style="left:0.6px;top:0.4px;width:26.4px;height:26.4px;background:var(--tactical-field);"></i>
+    <i style="left:0.6px;top:0.4px;width:26.4px;height:26.4px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:38.4px;top:314px;font-size:18px;color:var(--tactical-text);">Full screen</b>
+   <b style="left:38.4px;top:343px;font-size:15px;color:var(--tactical-text-faint);">Start on the whole display. Alt+Enter (Cmd+F) switches.</b>
+   <i style="left:38.4px;top:451.2px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:735px;top:401px;width:27px;height:28px">
+    <i style="left:0.6px;top:0.8px;width:26.4px;height:26.4px;background:var(--tactical-field);"></i>
+    <i style="left:0.6px;top:0.8px;width:26.4px;height:26.4px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:38.4px;top:389px;font-size:18px;color:var(--tactical-text);">Whole-pixel scaling</b>
+   <b style="left:38.4px;top:417px;font-size:15px;color:var(--tactical-text-faint);">Every pixel the same size, a wider border.</b>
+   <i style="left:38.4px;top:525.6px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:536px;top:471px;width:226px;height:37px">
+    <i style="left:0.89px;top:0.4px;width:225.11px;height:36px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.89px;top:0.4px;width:65.77px;height:36px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.89px;top:34px;width:65.77px;height:2.4px;background:var(--cyan);"></i>
+    <b class="f1" style="left:14.09px;top:7px;font-size:16px;color:#ffffff;">Sharp</b>
+    <b class="f1" style="left:79.85px;top:7px;font-size:16px;color:var(--tactical-text-dim);">Smooth</b>
+    <i style="left:66.65px;top:6.4px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:158.27px;top:7px;font-size:16px;color:var(--tactical-text-dim);">Pixel art</b>
+    <i style="left:145.07px;top:6.4px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.89px;top:0.4px;width:225.11px;height:36px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:38.4px;top:463px;font-size:18px;color:var(--tactical-text);">Picture</b>
+   <b style="left:38.4px;top:492px;font-size:15px;color:var(--tactical-text-faint);">How the classic picture is scaled.</b>
+   <i style="left:38.4px;top:600px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:645px;top:545px;width:117px;height:37px">
+    <i style="left:0.66px;top:0.8px;width:116.34px;height:36px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.66px;top:0.8px;width:44.69px;height:36px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.66px;top:34.4px;width:44.69px;height:2.4px;background:var(--cyan);"></i>
+    <b class="f1" style="left:13.86px;top:7px;font-size:16px;color:#ffffff;">HD</b>
+    <b class="f1" style="left:58.55px;top:7px;font-size:16px;color:var(--tactical-text-dim);">Classic</b>
+    <i style="left:45.35px;top:6.8px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.66px;top:0.8px;width:116.34px;height:36px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:38.4px;top:537px;font-size:18px;color:var(--tactical-text);">World map terrain</b>
+   <b style="left:38.4px;top:566px;font-size:15px;color:var(--tactical-text-faint);">HD, smooth and lit at twice the resolution; Classic, the original's.</b>
+   <i style="left:38.4px;top:674.4px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:735px;top:625px;width:27px;height:27px">
+    <i style="left:0.6px;top:0px;width:26.4px;height:26.4px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.6px;top:0px;width:26.4px;height:26.4px;border:1px solid var(--cyan);"></i>
+    <svg style="left:5.62px;top:6.6px;" width="16.89" height="13.73"><path d="M1.32 7.39L6.33 12.41M6.33 12.41L15.57 1.32" style="stroke:var(--cyan);stroke-width:2.64"/></svg>
+   </div>
+   <b class="f1" style="left:38.4px;top:612px;font-size:18px;color:var(--tactical-text);">Fog</b>
+   <b style="left:38.4px;top:641px;font-size:15px;color:var(--tactical-text-faint);">Territories you cannot see into dimmed on the world map.</b>
+   <i style="left:38.4px;top:748.8px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:564px;top:694px;width:198px;height:37px">
+    <i style="left:0.38px;top:0.6px;width:197.62px;height:36px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+    <i style="left:0.38px;top:0.6px;width:58.33px;height:36px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.38px;top:34.2px;width:58.33px;height:2.4px;background:var(--cyan);"></i>
+    <b class="f1" style="left:13.58px;top:7px;font-size:16px;color:#ffffff;">Glow</b>
+    <b class="f1" style="left:71.91px;top:7px;font-size:16px;color:var(--tactical-text-dim);">Tinted</b>
+    <i style="left:58.71px;top:6.6px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:139.55px;top:7px;font-size:16px;color:var(--tactical-text-dim);">Classic</b>
+    <i style="left:126.35px;top:6.6px;width:1px;height:24px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <i style="left:0.38px;top:0.6px;width:197.62px;height:36px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:38.4px;top:686px;font-size:18px;color:var(--tactical-text);">Realm borders</b>
+   <b style="left:38.4px;top:715px;font-size:15px;color:var(--tactical-text-faint);">With the HD terrain, each realm's edge in its race's colour: a glow, or the whole re...</b>
+   <i style="left:38.4px;top:823.2px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:735px;top:773px;width:27px;height:28px">
+    <i style="left:0.6px;top:0.8px;width:26.4px;height:26.4px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.6px;top:0.8px;width:26.4px;height:26.4px;border:1px solid var(--cyan);"></i>
+    <svg style="left:5.62px;top:7.4px;" width="16.89" height="13.73"><path d="M1.32 7.39L6.33 12.41M6.33 12.41L15.57 1.32" style="stroke:var(--cyan);stroke-width:2.64"/></svg>
+   </div>
+   <b class="f1" style="left:38.4px;top:761px;font-size:18px;color:var(--tactical-text);">Animated borders</b>
+   <b style="left:38.4px;top:789px;font-size:15px;color:var(--tactical-text-faint);">A territory colonized, won or lost: its new border sweeps across it on the world map.</b>
+   <i style="left:38.4px;top:897.6px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:735px;top:848px;width:27px;height:27px">
+    <i style="left:0.6px;top:0.2px;width:26.4px;height:26.4px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.6px;top:0.2px;width:26.4px;height:26.4px;border:1px solid var(--cyan);"></i>
+    <svg style="left:5.62px;top:6.8px;" width="16.89" height="13.73"><path d="M1.32 7.39L6.33 12.41M6.33 12.41L15.57 1.32" style="stroke:var(--cyan);stroke-width:2.64"/></svg>
+   </div>
+   <b class="f1" style="left:38.4px;top:835px;font-size:18px;color:var(--tactical-text);">Growing order arrows</b>
+   <b style="left:38.4px;top:864px;font-size:15px;color:var(--tactical-text-faint);">As a turn begins, the arrows of orders carried on grow from your units to their target on the world map.</b>
+   <i style="left:38.4px;top:972px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:735px;top:922px;width:27px;height:27px">
+    <i style="left:0.6px;top:0.6px;width:26.4px;height:26.4px;background:color-mix(in srgb,var(--cyan) 15%,#0000);"></i>
+    <i style="left:0.6px;top:0.6px;width:26.4px;height:26.4px;border:1px solid var(--cyan);"></i>
+    <svg style="left:5.62px;top:7.2px;" width="16.89" height="13.73"><path d="M1.32 7.39L6.33 12.41M6.33 12.41L15.57 1.32" style="stroke:var(--cyan);stroke-width:2.64"/></svg>
+   </div>
+   <b class="f1" style="left:38.4px;top:909px;font-size:18px;color:var(--tactical-text);">Moving water</b>
+   <b style="left:38.4px;top:938px;font-size:15px;color:var(--tactical-text-faint);">With the HD terrain, waves run in to the shores and the rivers flow on the world map.</b>
+   <i style="left:38.4px;top:1046.4px;width:723.6px;height:1px;background:color-mix(in srgb,var(--cyan) 10%,#0000);"></i>
+   <div class="draw_control" style="left:431px;top:992px;width:331px;height:37px">
+    <i style="left:1px;top:15.8px;width:144px;height:4.8px;background:#0b2a33;"></i>
+    <i style="left:1px;top:15.8px;width:72px;height:4.8px;background:var(--cyan);"></i>
+    <i style="left:0.5px;top:26.6px;width:1px;height:6px;background:var(--cyan);"></i>
+    <i style="left:14.9px;top:26.6px;width:1px;height:6px;background:var(--cyan);"></i>
+    <i style="left:29.3px;top:26.6px;width:1px;height:6px;background:var(--cyan);"></i>
+    <i style="left:43.7px;top:26.6px;width:1px;height:6px;background:var(--cyan);"></i>
+    <i style="left:58.1px;top:26.6px;width:1px;height:6px;background:var(--cyan);"></i>
+    <i style="left:72.5px;top:26.6px;width:1px;height:6px;background:var(--cyan);"></i>
+    <i style="left:86.9px;top:26.6px;width:1px;height:6px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:101.3px;top:26.6px;width:1px;height:6px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:115.7px;top:26.6px;width:1px;height:6px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:130.1px;top:26.6px;width:1px;height:6px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:144.5px;top:26.6px;width:1px;height:6px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <i style="left:62.18px;top:7.38px;width:21.65px;height:21.65px;background:#02161c;"></i>
+    <i style="left:62.18px;top:7.38px;width:21.65px;height:21.65px;border:2px solid var(--cyan);"></i>
+    <b style="left:237.71px;top:6px;font-size:17px;color:var(--cyan);">25%</b>
+    <i style="left:172.6px;top:0.2px;width:36px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <svg style="left:182.92px;top:17px;" width="15.36" height="2.4"><path d="M1.2 1.2L14.16 1.2" style="stroke:var(--text);stroke-width:2.4"/></svg>
+    <i style="left:295px;top:0.2px;width:36px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <svg style="left:305.32px;top:10.52px;" width="15.36" height="15.36"><path d="M1.2 7.68L14.16 7.68M7.68 1.2L7.68 14.16" style="stroke:var(--text);stroke-width:2.4"/></svg>
+   </div>
+   <b class="f1" style="left:38.4px;top:984px;font-size:18px;color:var(--tactical-text);">Scroll past the edge</b>
+   <b style="left:38.4px;top:1013px;font-size:15px;color:var(--tactical-text-faint);">How far the world map, 3D or 2D, scrolls past the world's ...</b>
+   <i style="left:774px;top:229px;width:4.8px;height:534.48px;background:color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Back" style="left:702.43px;top:25.2px;width:73.97px;height:43.2px"></a>
+<a class="hit" title="Interface" style="left:31.2px;top:89.8px;width:83.84px;height:38.4px"></a>
+<a class="hit" title="Display" style="left:119.84px;top:89.8px;width:71.84px;height:38.4px"></a>
+<a class="hit" title="Sound" style="left:196.48px;top:89.8px;width:66.18px;height:38.4px"></a>
+<a class="hit" title="Game" style="left:267.47px;top:89.8px;width:61.83px;height:38.4px"></a>
+<a class="hit" title="Saves" style="left:334.09px;top:89.8px;width:63.46px;height:38.4px"></a>
+<a class="hit" title="Information" style="left:402.36px;top:89.8px;width:102.54px;height:38.4px"></a>
+<a class="hit" title="Network" style="left:509.69px;top:89.8px;width:79.29px;height:38.4px"></a>
+<a class="hit" title="Keys" style="left:593.78px;top:89.8px;width:55.48px;height:38.4px"></a>
+<a class="hit" title="Debug" style="left:654.06px;top:89.8px;width:66.07px;height:38.4px"></a>
+<a class="hit" title="Full screen" style="left:28.8px;top:303.4px;width:742.8px;height:74.4px"></a>
+<a class="hit" title="Whole-pixel scaling" style="left:28.8px;top:377.8px;width:742.8px;height:74.4px"></a>
+<a class="hit" title="Sharp" style="left:536.89px;top:471.4px;width:65.77px;height:36px"></a>
+<a class="hit" title="Smooth" style="left:602.65px;top:471.4px;width:78.42px;height:36px"></a>
+<a class="hit" title="Pixel art" style="left:681.07px;top:471.4px;width:80.93px;height:36px"></a>
+<a class="hit" title="HD" style="left:645.66px;top:545.8px;width:44.69px;height:36px"></a>
+<a class="hit" title="Classic" style="left:690.35px;top:545.8px;width:71.65px;height:36px"></a>
+<a class="hit" title="Fog" style="left:28.8px;top:601px;width:742.8px;height:74.4px"></a>
+<a class="hit" title="Glow" style="left:564.38px;top:694.6px;width:58.33px;height:36px"></a>
+<a class="hit" title="Tinted" style="left:622.71px;top:694.6px;width:67.65px;height:36px"></a>
+<a class="hit" title="Classic" style="left:690.35px;top:694.6px;width:71.65px;height:36px"></a>
+<a class="hit" title="Animated borders" style="left:28.8px;top:749.8px;width:742.8px;height:74.4px"></a>
+<a class="hit" title="Growing order arrows" style="left:28.8px;top:824.2px;width:742.8px;height:74.4px"></a>
+<a class="hit" title="Moving water" style="left:28.8px;top:898.6px;width:742.8px;height:74.4px"></a>
+<a class="hit" title="-" style="left:603.6px;top:992.2px;width:36px;height:36px"></a>
+<a class="hit" title="+" style="left:726px;top:992.2px;width:36px;height:36px"></a>
+<a class="hit" title="Scroll past the edge" style="left:418.8px;top:973px;width:170.4px;height:74.4px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

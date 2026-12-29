@@ -1,6 +1,0 @@
-/* A page that is a whole game window: the scale follows the window's height as the game's does
-   (modern.c: the height / 900, 0.8 to 2.4, times uiscale), nothing scrolls but what scrolls
-   inside it, text is not selected. Link it after game.css. */
-:root { --u: clamp(.8px, calc(100vh / 900), 2.4px); }
-html, body { height: 100%; }
-body { overflow: hidden; user-select: none; }

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morale - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="hud/hud-morale">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-morale-84cc8d.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_morale" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:520px;top:194px;width:560px;height:512px;background:#02080c;"></i>
+   <div class="m_glass" style="left:520px;top:194px;width:560px;height:512px">
+    <i class="glass" style="left:0px;top:0px;width:560px;height:512px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-f44bd3.webp" style="left:534px;top:206px;width:30px;height:30px;">
+   <div class="m_glow" style="left:576px;top:206px;width:224px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">MORALE INFORMATION</b>
+   </div>
+   <div class="head_button" style="left:1045px;top:213px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <div class="head_button" style="left:1011px;top:209px;width:8px;height:21px">
+    <b class="f1" style="left:0.25px;top:0px;font-size:16px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:520px;top:248px;width:560px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:540px;top:269px;font-size:13px;color:var(--text-faint);">Morale is currently</b>
+  <b class="f1" style="left:540px;top:287px;font-size:40px;color:var(--text);">100</b>
+  <b class="f1" style="left:794.72px;top:296px;font-size:20px;color:var(--text-dim);">0</b>
+  <b style="left:959.86px;top:269px;font-size:13px;color:var(--text-faint);">Morale will become</b>
+  <b class="f1" style="left:1004.68px;top:287px;font-size:40px;color:var(--text);">100</b>
+  <i style="left:540px;top:359px;width:520px;height:10px;background:var(--steel-2);border-radius:5px;"></i>
+  <i style="left:540px;top:359px;width:520px;height:10px;background:color-mix(in srgb,var(--green) 55%,#0000);border-radius:5px;"></i>
+  <i style="left:1058.5px;top:355px;width:3px;height:18px;background:#ffffff;"></i>
+  <b style="left:540px;top:375px;font-size:11px;color:var(--text-faint);">0</b>
+  <b style="left:794px;top:375px;font-size:11px;color:var(--text-faint);">50</b>
+  <b style="left:1045.2px;top:375px;font-size:11px;color:var(--text-faint);">100</b>
+  <div class="mp_section" style="left:540px;top:405px;width:65px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">MODIFIERS</b>
+  </div>
+  <b style="left:540px;top:435px;font-size:15px;color:var(--text-faint);">Over Population</b>
+  <i style="left:774px;top:442px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:439px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:435px;font-size:15px;color:var(--text-faint);">0</b>
+  <b style="left:540px;top:469px;font-size:15px;color:var(--text-faint);">Starvation</b>
+  <i style="left:774px;top:476px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:473px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:469px;font-size:15px;color:var(--text-faint);">0</b>
+  <b style="left:540px;top:503px;font-size:15px;color:var(--text-faint);">Taxation</b>
+  <i style="left:774px;top:510px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:507px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:503px;font-size:15px;color:var(--text-faint);">0</b>
+  <b style="left:540px;top:537px;font-size:15px;color:var(--text-faint);">Cloning</b>
+  <i style="left:774px;top:544px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:541px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:537px;font-size:15px;color:var(--text-faint);">0</b>
+  <b style="left:540px;top:571px;font-size:15px;color:var(--text-faint);">Military Presence</b>
+  <i style="left:774px;top:578px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:575px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:571px;font-size:15px;color:var(--text-faint);">0</b>
+  <b style="left:540px;top:605px;font-size:15px;color:var(--text-faint);">Culture and Art</b>
+  <i style="left:774px;top:612px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:609px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:605px;font-size:15px;color:var(--text-faint);">0</b>
+  <b style="left:540px;top:639px;font-size:15px;color:var(--text-faint);">Hospitals</b>
+  <i style="left:774px;top:646px;width:218.4px;height:6px;background:var(--steel-1);border-radius:3px;"></i>
+  <i style="left:882.7px;top:643px;width:1px;height:12px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:1052.34px;top:639px;font-size:15px;color:var(--text-faint);">0</b>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1036px;top:204px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:998px;top:204px;width:34px;height:34px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1036px;top:204px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:998px;top:204px;width:34px;height:34px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-morale-3a11f6.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_morale" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:273.07px;top:165.55px;width:477.87px;height:436.91px;background:#02080c;"></i>
+   <div class="m_glass" style="left:273px;top:165px;width:478px;height:438px">
+    <i class="glass" style="left:0.07px;top:0.55px;width:477.87px;height:436.91px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-f44bd3.webp" style="left:285.01px;top:175.79px;width:25.6px;height:25.6px;">
+   <div class="m_glow" style="left:320px;top:176px;width:191px;height:22px">
+    <b class="f1" style="left:0.85px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">MORALE INFORMATION</b>
+   </div>
+   <div class="head_button" style="left:721px;top:181px;width:14px;height:15px">
+    <svg style="left:0.24px;top:0.93px;" width="13.32" height="13.32"><path d="M0.86 0.85L12.47 12.46M0.86 12.46L12.47 0.85" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <div class="head_button" style="left:692px;top:179px;width:7px;height:18px">
+    <b class="f1" style="left:0.27px;top:0px;font-size:14px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:273.07px;top:211.63px;width:477.87px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:290.13px;top:230px;font-size:11px;color:var(--text-faint);">Morale is currently</b>
+  <b class="f1" style="left:290.13px;top:245px;font-size:34px;color:var(--text);">100</b>
+  <b class="f1" style="left:507.49px;top:253px;font-size:17px;color:var(--text-dim);">0</b>
+  <b style="left:648.41px;top:230px;font-size:11px;color:var(--text-faint);">Morale will become</b>
+  <b class="f1" style="left:686.66px;top:245px;font-size:34px;color:var(--text);">100</b>
+  <i style="left:290.13px;top:306.49px;width:443.73px;height:8.53px;background:var(--steel-2);border-radius:4.26px;"></i>
+  <i style="left:290.13px;top:306.49px;width:443.73px;height:8.53px;background:color-mix(in srgb,var(--green) 55%,#0000);border-radius:4.26px;"></i>
+  <i style="left:732.59px;top:303.08px;width:2.56px;height:15.36px;background:#ffffff;"></i>
+  <b style="left:290.13px;top:321px;font-size:9px;color:var(--text-faint);">0</b>
+  <b style="left:506.88px;top:321px;font-size:9px;color:var(--text-faint);">50</b>
+  <b style="left:721.24px;top:321px;font-size:9px;color:var(--text-faint);">100</b>
+  <div class="mp_section" style="left:290px;top:346px;width:55px;height:13px">
+   <b class="f1" style="left:0.13px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">MODIFIERS</b>
+  </div>
+  <b style="left:290.13px;top:371px;font-size:12px;color:var(--text-faint);">Over Population</b>
+  <i style="left:489.81px;top:377.32px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:374.76px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:371px;font-size:12px;color:var(--text-faint);">0</b>
+  <b style="left:290.13px;top:400px;font-size:12px;color:var(--text-faint);">Starvation</b>
+  <i style="left:489.81px;top:406.33px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:403.77px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:400px;font-size:12px;color:var(--text-faint);">0</b>
+  <b style="left:290.13px;top:429px;font-size:12px;color:var(--text-faint);">Taxation</b>
+  <i style="left:489.81px;top:435.35px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:432.79px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:429px;font-size:12px;color:var(--text-faint);">0</b>
+  <b style="left:290.13px;top:458px;font-size:12px;color:var(--text-faint);">Cloning</b>
+  <i style="left:489.81px;top:464.36px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:461.8px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:458px;font-size:12px;color:var(--text-faint);">0</b>
+  <b style="left:290.13px;top:487px;font-size:12px;color:var(--text-faint);">Military Presence</b>
+  <i style="left:489.81px;top:493.37px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:490.81px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:487px;font-size:12px;color:var(--text-faint);">0</b>
+  <b style="left:290.13px;top:516px;font-size:12px;color:var(--text-faint);">Culture and Art</b>
+  <i style="left:489.81px;top:522.39px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:519.83px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:516px;font-size:12px;color:var(--text-faint);">0</b>
+  <b style="left:290.13px;top:545px;font-size:12px;color:var(--text-faint);">Hospitals</b>
+  <i style="left:489.81px;top:551.4px;width:186.37px;height:5.12px;background:var(--steel-1);border-radius:2.56px;"></i>
+  <i style="left:582.5px;top:548.84px;width:1px;height:10.24px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:727.33px;top:545px;font-size:12px;color:var(--text-faint);">0</b>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:713.39px;top:174.08px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:680.96px;top:174.08px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:713.39px;top:174.08px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:680.96px;top:174.08px;width:29.01px;height:29.01px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-morale-6d6254.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_morale" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:69px;top:232.8px;width:672px;height:614.4px;background:#02080c;"></i>
+   <div class="m_glass" style="left:69px;top:232px;width:672px;height:616px">
+    <i class="glass" style="left:0px;top:0.8px;width:672px;height:614.4px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-f44bd3.webp" style="left:85.8px;top:247.2px;width:36px;height:36px;">
+   <div class="m_glow" style="left:136px;top:246px;width:268px;height:33px">
+    <b class="f1" style="left:0.2px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">MORALE INFORMATION</b>
+    <b class="f1" style="left:0.2px;top:2px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">MORALE INFORMATION</b>
+   </div>
+   <div class="head_button" style="left:699px;top:255px;width:19px;height:20px">
+    <svg style="left:0.24px;top:0.84px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <div class="head_button" style="left:658px;top:251px;width:10px;height:25px">
+    <b class="f1" style="left:0.5px;top:0px;font-size:19px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:69px;top:297.6px;width:672px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:93px;top:322px;font-size:16px;color:var(--text-faint);">Morale is currently</b>
+  <b class="f1" style="left:93px;top:344px;font-size:48px;color:var(--text);">100</b>
+  <b class="f1" style="left:398.66px;top:356px;font-size:24px;color:var(--text-dim);">0</b>
+  <b style="left:596.83px;top:322px;font-size:16px;color:var(--text-faint);">Morale will become</b>
+  <b class="f1" style="left:650.62px;top:344px;font-size:48px;color:var(--text);">100</b>
+  <i style="left:93px;top:430.6px;width:624px;height:12px;background:var(--steel-2);border-radius:6px;"></i>
+  <i style="left:93px;top:430.6px;width:624px;height:12px;background:color-mix(in srgb,var(--green) 55%,#0000);border-radius:6px;"></i>
+  <i style="left:715.2px;top:425.8px;width:3.6px;height:21.6px;background:#ffffff;"></i>
+  <b style="left:93px;top:450px;font-size:13px;color:var(--text-faint);">0</b>
+  <b style="left:397.8px;top:450px;font-size:13px;color:var(--text-faint);">50</b>
+  <b style="left:699.25px;top:450px;font-size:13px;color:var(--text-faint);">100</b>
+  <div class="mp_section" style="left:93px;top:486px;width:76px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">MODIFIERS</b>
+  </div>
+  <b style="left:93px;top:521px;font-size:17px;color:var(--text-faint);">Over Population</b>
+  <i style="left:373.8px;top:530.2px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:526.6px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:521px;font-size:17px;color:var(--text-faint);">0</b>
+  <b style="left:93px;top:562px;font-size:17px;color:var(--text-faint);">Starvation</b>
+  <i style="left:373.8px;top:571px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:567.4px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:562px;font-size:17px;color:var(--text-faint);">0</b>
+  <b style="left:93px;top:603px;font-size:17px;color:var(--text-faint);">Taxation</b>
+  <i style="left:373.8px;top:611.8px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:608.2px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:603px;font-size:17px;color:var(--text-faint);">0</b>
+  <b style="left:93px;top:644px;font-size:17px;color:var(--text-faint);">Cloning</b>
+  <i style="left:373.8px;top:652.6px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:649px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:644px;font-size:17px;color:var(--text-faint);">0</b>
+  <b style="left:93px;top:684px;font-size:17px;color:var(--text-faint);">Military Presence</b>
+  <i style="left:373.8px;top:693.4px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:689.8px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:684px;font-size:17px;color:var(--text-faint);">0</b>
+  <b style="left:93px;top:725px;font-size:17px;color:var(--text-faint);">Culture and Art</b>
+  <i style="left:373.8px;top:734.2px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:730.6px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:725px;font-size:17px;color:var(--text-faint);">0</b>
+  <b style="left:93px;top:766px;font-size:17px;color:var(--text-faint);">Hospitals</b>
+  <i style="left:373.8px;top:775px;width:262.08px;height:7.2px;background:var(--steel-1);border-radius:3.6px;"></i>
+  <i style="left:504.34px;top:771.4px;width:1px;height:14.4px;background:var(--edge-hi);"></i>
+  <b class="f1" style="left:707.81px;top:766px;font-size:17px;color:var(--text-faint);">0</b>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:688.2px;top:244.8px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:642.6px;top:244.8px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:688.2px;top:244.8px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:642.6px;top:244.8px;width:40.8px;height:40.8px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

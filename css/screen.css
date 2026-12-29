@@ -1,0 +1,26 @@
+/* The game's screens and components as the game draws them (screens/, components/): written by
+   tools/extract from what OpenDeadlock's own code drew. A <div> is one of its C functions, its
+   class the function's name; in it the leaves: <i> a filled or framed box, <b> a text, <svg>
+   lines, <img> a picture; .glass is css/components.css's. All are placed in the window's pixels at the size recorded. */
+.stage, .sample { position: relative; overflow: hidden; background: #000; font: 400 13px/1.276 "Rajdhani", sans-serif; color: var(--text); text-align: left; }
+.sample { overflow: visible; background: none; }
+.stage div, .stage i, .stage b, .stage svg, .stage img, .stage a,
+.sample div, .sample i, .sample b, .sample svg, .sample img { position: absolute; box-sizing: border-box; display: block; margin: 0; max-width: none; }
+.stage img, .sample img { image-rendering: auto; }
+.stage img.px, .sample img.px { image-rendering: pixelated; }
+/* the type as platform/mfont.c sets it: no kerning, letters at fractions of a pixel */
+.stage b, .sample b { white-space: pre; line-height: normal; font-weight: 400; font-kerning: none; font-variant-ligatures: none; text-rendering: geometricPrecision; pointer-events: none; }
+.stage b.f1, .sample b.f1 { font-weight: 600; }
+.stage b.f2, .sample b.f2 { font-weight: 800; }
+.stage svg path, .sample svg path { fill: none; stroke-linecap: butt; }
+.stage svg, .sample svg { overflow: visible; }
+/* where the game takes the pointer: under it, the game's glow (modern_motion.c, mo_overlay) */
+.stage a.hit { cursor: default; z-index: 2; outline-offset: 1px; }
+.stage a.hit[href] { cursor: pointer; }
+.stage a.hit::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity var(--motion-hover-out);
+  background: linear-gradient(rgb(255 255 255 / .05), rgb(255 255 255 / .02)); border: 1px solid color-mix(in srgb, var(--cyan) 42%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--cyan) 18%, transparent); outline-offset: 1px; }
+.stage a.hit:hover::after { opacity: 1; transition-duration: var(--motion-hover-in); }
+.stage a.hit:active::after { background: rgb(0 0 0 / .24); border-color: color-mix(in srgb, var(--cyan) 90%, transparent); }
+.stage a.hit.map { z-index: 1; }
+.stage a.hit.map::after { display: none; }

@@ -1,0 +1,12 @@
+/* A screen on its own page (screens/): the window's shape chooses which of the game's three
+   layouts shows, scaled to fit (js/screen.js). */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body > .stage { display: none; position: absolute; left: 50%; top: 50%; transform-origin: 0 0; }
+body[data-size="wide"] > .stage[data-size="wide"],
+body[data-size="compact"] > .stage[data-size="compact"],
+body[data-size="portrait"] > .stage[data-size="portrait"] { display: block; }
+@media (scripting: none) { body > .stage[data-size="wide"] { display: block; left: 0; top: 0; } }
+/* a click on a control that opens no screen here: the game's flash */
+@keyframes flash { from { background: color-mix(in srgb, var(--cyan) 40%, transparent); } }
+.hit.flash { animation: flash var(--motion-flash) ease-out; }
+@media (prefers-reduced-motion: reduce) { .hit.flash { animation: none; } }
