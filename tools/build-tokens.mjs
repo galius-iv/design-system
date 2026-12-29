@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // build-tokens.mjs: tokens/tokens.json -> css/tokens.css (the variables) and docs/tokens.js (the
 // same list for the docs page, a plain script so it loads from file:// too). No dependencies:
-// `node tools/build-tokens.mjs` (or `npm run tokens`). `--check` fails when either is stale.
+// `node tools/build-tokens.mjs` (or `npm run build`). `--check` fails when either is stale.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ function walk(node, path) {
 walk(src, []);
 
 let css = `/* Design tokens. GENERATED from tokens/tokens.json by tools/build-tokens.mjs: edit the JSON,
-   then \`npm run tokens\`. Every size is in --u (the scale): 1px on a web page, the window's
+   then \`npm run build\`. Every size is in --u (the scale): 1px on a web page, the window's
    height times the UI scale in the game. */\n:root {\n`;
 let group = null;
 for (const l of lines) {
@@ -43,7 +43,7 @@ const js = `// GENERATED from tokens/tokens.json by tools/build-tokens.mjs: the 
 
 if (process.argv.includes('--check')) {
   const stale = [[out, css], [outJs, js]].filter(([f, t]) => { try { return readFileSync(f, 'utf8') !== t; } catch { return true; } });
-  if (stale.length) { console.error('stale: ' + stale.map(([f]) => f.slice(root.length + 1)).join(', ') + ': run npm run tokens'); process.exit(1); }
+  if (stale.length) { console.error('stale: ' + stale.map(([f]) => f.slice(root.length + 1)).join(', ') + ': run npm run build'); process.exit(1); }
   console.log('css/tokens.css and docs/tokens.js are up to date');
 } else {
   writeFileSync(out, css);

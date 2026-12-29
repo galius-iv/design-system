@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxes - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="hud/hud-taxes">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-taxes-8f976c.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_tax" style="left:1150px;top:68px;width:440px;height:822px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:440px;height:822px">
+   <i style="left:0px;top:0px;width:440px;height:822px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:440px;height:822px">
+    <i class="glass" style="left:0px;top:0px;width:440px;height:822px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mp-drawer-box-bd3b60.webp" style="left:14px;top:12px;width:34px;height:34px;">
+   <div class="m_glow" style="left:58px;top:9px;width:144px;height:25px">
+    <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SET TAX RATES</b>
+   </div>
+   <b style="left:58px;top:33px;font-size:13px;color:var(--text-faint);">Tarth Colony · turn 1</b>
+   <svg style="left:406px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+   <b class="f1" style="left:371.01px;top:17px;font-size:17px;color:var(--text);">?</b>
+   <i style="left:0px;top:58px;width:440px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_card" style="left:16px;top:75px;width:408px;height:66px">
+   <i style="left:0px;top:0px;width:408px;height:66px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:408px;height:66px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:30px;top:83px;font-size:13px;color:var(--text-faint);">Credits per turn from the colony</b>
+  <b class="f1" style="left:30px;top:99px;font-size:26px;color:var(--gold);">+28</b>
+  <b style="left:78.79px;top:111px;font-size:13px;color:var(--text-dim);">Cr. / turn</b>
+  <b style="left:329.32px;top:85px;font-size:13px;color:var(--gold);">treasury 500 Cr.</b>
+  <div class="mp_card" style="left:16px;top:151px;width:98px;height:46px">
+   <i style="left:0px;top:0px;width:97.5px;height:46px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:97.5px;height:46px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:24px;top:157px;font-size:11px;color:var(--text-faint);">Morale Effect</b>
+  <b class="f1" style="left:24px;top:173px;font-size:16px;color:var(--text-dim);">0</b>
+  <div class="mp_card" style="left:119px;top:151px;width:98px;height:46px">
+   <i style="left:0.5px;top:0px;width:97.5px;height:46px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.5px;top:0px;width:97.5px;height:46px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:127.5px;top:157px;font-size:11px;color:var(--text-faint);">Tax Revenue</b>
+  <b class="f1" style="left:127.5px;top:173px;font-size:16px;color:var(--gold);">30 Cr.</b>
+  <div class="mp_card" style="left:223px;top:151px;width:98px;height:46px">
+   <i style="left:0px;top:0px;width:97.5px;height:46px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:97.5px;height:46px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:231px;top:157px;font-size:11px;color:var(--text-faint);">Trade Revenue</b>
+  <b class="f1" style="left:231px;top:173px;font-size:16px;color:var(--text-dim);">0 Cr.</b>
+  <div class="mp_card" style="left:326px;top:151px;width:98px;height:46px">
+   <i style="left:0.5px;top:0px;width:97.5px;height:46px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.5px;top:0px;width:97.5px;height:46px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:334.5px;top:157px;font-size:11px;color:var(--text-faint);">Troop Upkeep</b>
+  <b class="f1" style="left:334.5px;top:173px;font-size:16px;color:var(--red);">-2 Cr.</b>
+  <div class="mp_section" style="left:16px;top:209px;width:106px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">GLOBAL TAX RATE</b>
+  </div>
+  <b style="left:244.48px;top:231px;font-size:11px;color:var(--text-faint);">Morale</b>
+  <b style="left:342.4px;top:231px;font-size:11px;color:var(--text-faint);">Yield</b>
+  <i style="left:26px;top:255.5px;width:16px;height:16px;border:1px solid var(--edge);border-radius:8px;"></i>
+  <b style="left:52px;top:253px;font-size:15px;color:var(--text);">No Taxes</b>
+  <b class="f1" style="left:244.48px;top:254px;font-size:14px;color:var(--green);">+10</b>
+  <b class="f1" style="left:342.4px;top:254px;font-size:14px;color:color-mix(in srgb,var(--gold) 50%,#0000);">0%</b>
+  <i style="left:26px;top:285.5px;width:16px;height:16px;border:1px solid var(--edge);border-radius:8px;"></i>
+  <b style="left:52px;top:283px;font-size:15px;color:var(--text);">Minimal Taxes</b>
+  <b class="f1" style="left:244.48px;top:284px;font-size:14px;color:var(--green);">+5</b>
+  <b class="f1" style="left:342.4px;top:284px;font-size:14px;color:var(--gold);">40%</b>
+  <i style="left:16px;top:309px;width:408px;height:29px;background:color-mix(in srgb,var(--cyan) 22%,#0000);"></i>
+  <i style="left:26px;top:315.5px;width:16px;height:16px;border:1px solid var(--cyan);border-radius:8px;"></i>
+  <i style="left:30.48px;top:319.98px;width:7.04px;height:7.04px;background:var(--cyan);border-radius:3.52px;"></i>
+  <b class="f1" style="left:52px;top:313px;font-size:15px;color:#ffffff;">Light Taxes</b>
+  <b class="f1" style="left:244.48px;top:314px;font-size:14px;color:var(--text-dim);">0</b>
+  <b class="f1" style="left:342.4px;top:314px;font-size:14px;color:var(--gold);">75%</b>
+  <i style="left:26px;top:345.5px;width:16px;height:16px;border:1px solid var(--edge);border-radius:8px;"></i>
+  <b style="left:52px;top:343px;font-size:15px;color:var(--text);">Moderate</b>
+  <b class="f1" style="left:244.48px;top:344px;font-size:14px;color:var(--red);">-5</b>
+  <b class="f1" style="left:342.4px;top:344px;font-size:14px;color:var(--gold);">100%</b>
+  <i style="left:26px;top:375.5px;width:16px;height:16px;border:1px solid var(--edge);border-radius:8px;"></i>
+  <b style="left:52px;top:373px;font-size:15px;color:var(--text);">Heavy Taxes</b>
+  <b class="f1" style="left:244.48px;top:374px;font-size:14px;color:var(--red);">-10</b>
+  <b class="f1" style="left:342.4px;top:374px;font-size:14px;color:var(--gold);">125%</b>
+  <i style="left:26px;top:405.5px;width:16px;height:16px;border:1px solid var(--edge);border-radius:8px;"></i>
+  <b style="left:52px;top:403px;font-size:15px;color:var(--text);">Oppressive Taxes</b>
+  <b class="f1" style="left:244.48px;top:404px;font-size:14px;color:var(--red);">-15</b>
+  <b class="f1" style="left:342.4px;top:404px;font-size:14px;color:var(--gold);">150%</b>
+  <div class="mp_card" style="left:16px;top:439px;width:408px;height:150px">
+   <i style="left:0px;top:0px;width:408px;height:150px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:408px;height:150px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:30px;top:451px;width:147px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">LOCAL TAX ADJUSTMENT</b>
+  </div>
+  <b class="f1" style="left:30px;top:469px;font-size:17px;color:var(--text);">Tarth Landing</b>
+  <i style="left:30px;top:497px;width:122.67px;height:34px;background:var(--steel-1);"></i>
+  <i style="left:30px;top:497px;width:122.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:52.07px;top:505px;font-size:13px;color:var(--text-dim);">Reduced Taxes</b>
+  <i style="left:156.67px;top:497px;width:122.67px;height:34px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:156.67px;top:497px;width:122.67px;height:34px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:176.62px;top:505px;font-size:13px;color:#ffffff;">Standard Taxes</b>
+  <i style="left:283.33px;top:497px;width:122.67px;height:34px;background:var(--steel-1);"></i>
+  <i style="left:283.33px;top:497px;width:122.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:302.31px;top:505px;font-size:13px;color:var(--text-dim);">Increased Taxes</b>
+  <b class="f1" style="left:30px;top:541px;font-size:15px;color:var(--text-dim);">0</b>
+  <b style="left:30px;top:560px;font-size:11px;color:var(--text-faint);">Morale Effect</b>
+  <b class="f1" style="left:156.67px;top:541px;font-size:15px;color:var(--gold);">30 Cr.</b>
+  <b style="left:156.67px;top:560px;font-size:11px;color:var(--text-faint);">Tax Revenue</b>
+  <b class="f1" style="left:283.33px;top:541px;font-size:15px;color:var(--text-dim);">0 Cr.</b>
+  <b style="left:283.33px;top:560px;font-size:11px;color:var(--text-faint);">Trade Revenue</b>
+  <div class="mp_foot_act" style="left:0px;top:760px;width:440px;height:49px">
+   <i style="left:0px;top:0px;width:440px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:16px;top:22px;font-size:13px;color:var(--text-faint);">Changes apply when you press OK</b>
+   <div class="m_button" style="left:379px;top:13px;width:45px;height:36px">
+    <i style="left:0.1px;top:0px;width:44.9px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+     <i style="left:0.1px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+    </div>
+    <b class="f1" style="left:14.1px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">OK</b>
+   </div>
+   <div class="m_button" style="left:294px;top:13px;width:78px;height:36px">
+    <i style="left:0.47px;top:0px;width:76.63px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+     <i style="left:0.47px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:14.47px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">CANCEL</b>
+   </div>
+  </div>
+ </div>
+<a class="hit" title="Taxes (F9)" style="left:14px;top:312px;width:46px;height:46px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1546px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:1508px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="No Taxes" style="left:1166px;top:317px;width:408px;height:29px"></a>
+<a class="hit" title="Minimal Taxes" style="left:1166px;top:347px;width:408px;height:29px"></a>
+<a class="hit" title="Moderate" style="left:1166px;top:407px;width:408px;height:29px"></a>
+<a class="hit" title="Heavy Taxes" style="left:1166px;top:437px;width:408px;height:29px"></a>
+<a class="hit" title="Oppressive Taxes" style="left:1166px;top:467px;width:408px;height:29px"></a>
+<a class="hit" title="Reduced Taxes" style="left:1180px;top:565px;width:122.67px;height:34px"></a>
+<a class="hit" title="Increased Taxes" style="left:1433.33px;top:565px;width:122.67px;height:34px"></a>
+<a class="hit" href="../hud/hud.html" title="OK" style="left:1529.1px;top:841px;width:44.9px;height:36px"></a>
+<a class="hit" href="../hud/hud.html" title="Cancel" style="left:1444.47px;top:841px;width:76.63px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-taxes-b7e52f.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_tax" style="left:640px;top:105px;width:376px;height:655px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:376px;height:655px">
+   <i style="left:0px;top:0.81px;width:375.47px;height:653.65px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:376px;height:655px">
+    <i class="glass" style="left:0px;top:0.81px;width:375.47px;height:653.65px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mp-drawer-box-bd3b60.webp" style="left:11.95px;top:11.05px;width:29.01px;height:29.01px;">
+   <div class="m_glow" style="left:49px;top:8px;width:122px;height:21px">
+    <b class="f1" style="left:0.49px;top:0px;font-size:16px;color:#ffffff;letter-spacing:1.95px;text-shadow:-0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SET TAX RATES</b>
+   </div>
+   <b style="left:49.49px;top:29px;font-size:11px;color:var(--text-faint);">Tarth Colony · turn 1</b>
+   <svg style="left:346.45px;top:19.58px;" width="11.95" height="11.95"><path d="M0.86 0.86L11.1 11.1M11.1 0.86L0.86 11.1" style="stroke:var(--text);stroke-width:1.71"/></svg>
+   <b class="f1" style="left:316.6px;top:15px;font-size:15px;color:var(--text);">?</b>
+   <i style="left:0px;top:50.31px;width:375.47px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_card" style="left:13px;top:64px;width:349px;height:58px">
+   <i style="left:0.65px;top:0.96px;width:348.16px;height:56.32px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.65px;top:0.96px;width:348.16px;height:56.32px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:25.6px;top:72px;font-size:11px;color:var(--text-faint);">Credits per turn from the colony</b>
+  <b class="f1" style="left:25.6px;top:86px;font-size:22px;color:var(--gold);">+28</b>
+  <b style="left:67.24px;top:96px;font-size:11px;color:var(--text-dim);">Cr. / turn</b>
+  <b style="left:281.02px;top:74px;font-size:11px;color:var(--gold);">treasury 500 Cr.</b>
+  <div class="mp_card" style="left:13px;top:129px;width:84px;height:41px">
+   <i style="left:0.65px;top:0.81px;width:83.2px;height:39.25px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.65px;top:0.81px;width:83.2px;height:39.25px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:20.48px;top:135px;font-size:9px;color:var(--text-faint);">Morale Effect</b>
+  <b class="f1" style="left:20.48px;top:149px;font-size:14px;color:var(--text-dim);">0</b>
+  <div class="mp_card" style="left:101px;top:129px;width:85px;height:41px">
+   <i style="left:0.97px;top:0.81px;width:83.2px;height:39.25px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.97px;top:0.81px;width:83.2px;height:39.25px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:108.8px;top:135px;font-size:9px;color:var(--text-faint);">Tax Revenue</b>
+  <b class="f1" style="left:108.8px;top:149px;font-size:14px;color:var(--gold);">30 Cr.</b>
+  <div class="mp_card" style="left:190px;top:129px;width:84px;height:41px">
+   <i style="left:0.29px;top:0.81px;width:83.2px;height:39.25px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.29px;top:0.81px;width:83.2px;height:39.25px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:197.12px;top:135px;font-size:9px;color:var(--text-faint);">Trade Revenue</b>
+  <b class="f1" style="left:197.12px;top:149px;font-size:14px;color:var(--text-dim);">0 Cr.</b>
+  <div class="mp_card" style="left:278px;top:129px;width:84px;height:41px">
+   <i style="left:0.61px;top:0.81px;width:83.2px;height:39.25px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.61px;top:0.81px;width:83.2px;height:39.25px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:285.44px;top:135px;font-size:9px;color:var(--text-faint);">Troop Upkeep</b>
+  <b class="f1" style="left:285.44px;top:149px;font-size:14px;color:var(--red);">-2 Cr.</b>
+  <div class="mp_section" style="left:13px;top:180px;width:90px;height:13px">
+   <b class="f1" style="left:0.65px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">GLOBAL TAX RATE</b>
+  </div>
+  <b style="left:208.62px;top:198px;font-size:9px;color:var(--text-faint);">Morale</b>
+  <b style="left:292.18px;top:198px;font-size:9px;color:var(--text-faint);">Yield</b>
+  <i style="left:22.19px;top:218.99px;width:13.65px;height:13.65px;border:1px solid var(--edge);border-radius:6.83px;"></i>
+  <b style="left:44.37px;top:217px;font-size:12px;color:var(--text);">No Taxes</b>
+  <b class="f1" style="left:208.62px;top:218px;font-size:12px;color:var(--green);">+10</b>
+  <b class="f1" style="left:292.18px;top:218px;font-size:12px;color:color-mix(in srgb,var(--gold) 50%,#0000);">0%</b>
+  <i style="left:22.19px;top:244.59px;width:13.65px;height:13.65px;border:1px solid var(--edge);border-radius:6.83px;"></i>
+  <b style="left:44.37px;top:243px;font-size:12px;color:var(--text);">Minimal Taxes</b>
+  <b class="f1" style="left:208.62px;top:243px;font-size:12px;color:var(--green);">+5</b>
+  <b class="f1" style="left:292.18px;top:243px;font-size:12px;color:var(--gold);">40%</b>
+  <i style="left:13.65px;top:264.64px;width:348.16px;height:24.75px;background:color-mix(in srgb,var(--cyan) 22%,#0000);"></i>
+  <i style="left:22.19px;top:270.19px;width:13.65px;height:13.65px;border:1px solid var(--cyan);border-radius:6.83px;"></i>
+  <i style="left:26.01px;top:274.01px;width:6.01px;height:6.01px;background:var(--cyan);border-radius:3px;"></i>
+  <b class="f1" style="left:44.37px;top:268px;font-size:12px;color:#ffffff;">Light Taxes</b>
+  <b class="f1" style="left:208.62px;top:269px;font-size:12px;color:var(--text-dim);">0</b>
+  <b class="f1" style="left:292.18px;top:269px;font-size:12px;color:var(--gold);">75%</b>
+  <i style="left:22.19px;top:295.79px;width:13.65px;height:13.65px;border:1px solid var(--edge);border-radius:6.83px;"></i>
+  <b style="left:44.37px;top:294px;font-size:12px;color:var(--text);">Moderate</b>
+  <b class="f1" style="left:208.62px;top:295px;font-size:12px;color:var(--red);">-5</b>
+  <b class="f1" style="left:292.18px;top:295px;font-size:12px;color:var(--gold);">100%</b>
+  <i style="left:22.19px;top:321.39px;width:13.65px;height:13.65px;border:1px solid var(--edge);border-radius:6.83px;"></i>
+  <b style="left:44.37px;top:320px;font-size:12px;color:var(--text);">Heavy Taxes</b>
+  <b class="f1" style="left:208.62px;top:320px;font-size:12px;color:var(--red);">-10</b>
+  <b class="f1" style="left:292.18px;top:320px;font-size:12px;color:var(--gold);">125%</b>
+  <i style="left:22.19px;top:346.99px;width:13.65px;height:13.65px;border:1px solid var(--edge);border-radius:6.83px;"></i>
+  <b style="left:44.37px;top:345px;font-size:12px;color:var(--text);">Oppressive Taxes</b>
+  <b class="f1" style="left:208.62px;top:346px;font-size:12px;color:var(--red);">-15</b>
+  <b class="f1" style="left:292.18px;top:346px;font-size:12px;color:var(--gold);">150%</b>
+  <div class="mp_card" style="left:13px;top:375px;width:349px;height:129px">
+   <i style="left:0.65px;top:0.57px;width:348.16px;height:128px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.65px;top:0.57px;width:348.16px;height:128px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:25px;top:386px;width:124px;height:13px">
+   <b class="f1" style="left:0.6px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">LOCAL TAX ADJUSTMENT</b>
+  </div>
+  <b class="f1" style="left:25.6px;top:401px;font-size:15px;color:var(--text);">Tarth Landing</b>
+  <i style="left:25.6px;top:425.07px;width:104.68px;height:29.01px;background:var(--steel-1);"></i>
+  <i style="left:25.6px;top:425.07px;width:104.68px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:44.43px;top:432px;font-size:11px;color:var(--text-dim);">Reduced Taxes</b>
+  <i style="left:133.69px;top:425.07px;width:104.68px;height:29.01px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:133.69px;top:425.07px;width:104.68px;height:29.01px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:150.72px;top:432px;font-size:11px;color:#ffffff;">Standard Taxes</b>
+  <i style="left:241.78px;top:425.07px;width:104.68px;height:29.01px;background:var(--steel-1);"></i>
+  <i style="left:241.78px;top:425.07px;width:104.68px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:257.97px;top:432px;font-size:11px;color:var(--text-dim);">Increased Taxes</b>
+  <b class="f1" style="left:25.6px;top:463px;font-size:13px;color:var(--text-dim);">0</b>
+  <b style="left:25.6px;top:479px;font-size:9px;color:var(--text-faint);">Morale Effect</b>
+  <b class="f1" style="left:133.69px;top:463px;font-size:13px;color:var(--gold);">30 Cr.</b>
+  <b style="left:133.69px;top:479px;font-size:9px;color:var(--text-faint);">Tax Revenue</b>
+  <b class="f1" style="left:241.78px;top:463px;font-size:13px;color:var(--text-dim);">0 Cr.</b>
+  <b style="left:241.78px;top:479px;font-size:9px;color:var(--text-faint);">Trade Revenue</b>
+  <div class="mp_foot_act" style="left:0px;top:601px;width:376px;height:43px">
+   <i style="left:0px;top:0.56px;width:375.47px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:13.65px;top:20px;font-size:11px;color:var(--text-faint);">Changes apply when you press OK</b>
+   <div class="m_button" style="left:323px;top:11px;width:39px;height:32px">
+    <i style="left:0.5px;top:0.65px;width:38.31px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+     <i style="left:0.5px;top:0.65px;width:2.56px;height:30.72px;background:var(--green);"></i>
+    </div>
+    <b class="f1" style="left:12.45px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">OK</b>
+   </div>
+   <div class="m_button" style="left:251px;top:11px;width:66px;height:32px">
+    <i style="left:0.28px;top:0.65px;width:65.39px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:2px;height:32px">
+     <i style="left:0.28px;top:0.65px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:12.23px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">CANCEL</b>
+   </div>
+  </div>
+ </div>
+<a class="hit" title="Taxes (F9)" style="left:11.95px;top:266.24px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:977.92px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:945.49px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="No Taxes" style="left:653.65px;top:318.44px;width:348.16px;height:24.75px"></a>
+<a class="hit" title="Minimal Taxes" style="left:653.65px;top:344.04px;width:348.16px;height:24.75px"></a>
+<a class="hit" title="Moderate" style="left:653.65px;top:395.24px;width:348.16px;height:24.75px"></a>
+<a class="hit" title="Heavy Taxes" style="left:653.65px;top:420.84px;width:348.16px;height:24.75px"></a>
+<a class="hit" title="Oppressive Taxes" style="left:653.65px;top:446.44px;width:348.16px;height:24.75px"></a>
+<a class="hit" title="Reduced Taxes" style="left:665.6px;top:530.07px;width:104.68px;height:29.01px"></a>
+<a class="hit" title="Increased Taxes" style="left:881.78px;top:530.07px;width:104.68px;height:29.01px"></a>
+<a class="hit" href="../hud/hud.html" title="OK" style="left:963.5px;top:717.65px;width:38.31px;height:30.72px"></a>
+<a class="hit" href="../hud/hud.html" title="Cancel" style="left:891.28px;top:717.65px;width:65.39px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-taxes-1b07d6.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_tax" style="left:270px;top:324px;width:528px;height:744px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:528px;height:744px">
+   <i style="left:0px;top:0px;width:528px;height:744px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:528px;height:744px">
+    <i class="glass" style="left:0px;top:0px;width:528px;height:744px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mp-drawer-box-bd3b60.webp" style="left:16.8px;top:14.4px;width:40.8px;height:40.8px;">
+   <div class="m_glow" style="left:69px;top:9px;width:175px;height:32px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:23px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.74px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 3px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SET TAX RATES</b>
+    <b class="f1" style="left:0.6px;top:2px;font-size:23px;color:#ffffff;letter-spacing:2.74px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">SET TAX RATES</b>
+   </div>
+   <b style="left:69.6px;top:40px;font-size:15px;color:var(--text-faint);">Tarth Colony · turn 1</b>
+   <svg style="left:487.2px;top:26.4px;" width="16.8" height="16.8"><path d="M1.2 1.2L15.6 15.6M15.6 1.2L1.2 15.6" style="stroke:var(--text);stroke-width:2.4"/></svg>
+   <b class="f1" style="left:445.22px;top:20px;font-size:20px;color:var(--text);">?</b>
+   <i style="left:0px;top:69.6px;width:528px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_card" style="left:19px;top:89px;width:490px;height:80px">
+   <i style="left:0.2px;top:0.8px;width:489.6px;height:79.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.2px;top:0.8px;width:489.6px;height:79.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:36px;top:99px;font-size:15px;color:var(--text-faint);">Credits per turn from the colony</b>
+  <b class="f1" style="left:36px;top:118px;font-size:31px;color:var(--gold);">+28</b>
+  <b style="left:94.55px;top:133px;font-size:16px;color:var(--text-dim);">Cr. / turn</b>
+  <b style="left:395.19px;top:102px;font-size:15px;color:var(--gold);">treasury 500 Cr.</b>
+  <div class="mp_card" style="left:19px;top:181px;width:118px;height:56px">
+   <i style="left:0.2px;top:0px;width:117px;height:55.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.2px;top:0px;width:117px;height:55.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:28.8px;top:188px;font-size:13px;color:var(--text-faint);">Morale Effect</b>
+  <b class="f1" style="left:28.8px;top:207px;font-size:19px;color:var(--text-dim);">0</b>
+  <div class="mp_card" style="left:143px;top:181px;width:118px;height:56px">
+   <i style="left:0.4px;top:0px;width:117px;height:55.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.4px;top:0px;width:117px;height:55.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:153px;top:188px;font-size:13px;color:var(--text-faint);">Tax Revenue</b>
+  <b class="f1" style="left:153px;top:207px;font-size:19px;color:var(--gold);">30 Cr.</b>
+  <div class="mp_card" style="left:267px;top:181px;width:118px;height:56px">
+   <i style="left:0.6px;top:0px;width:117px;height:55.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.6px;top:0px;width:117px;height:55.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:277.2px;top:188px;font-size:13px;color:var(--text-faint);">Trade Revenue</b>
+  <b class="f1" style="left:277.2px;top:207px;font-size:19px;color:var(--text-dim);">0 Cr.</b>
+  <div class="mp_card" style="left:391px;top:181px;width:118px;height:56px">
+   <i style="left:0.8px;top:0px;width:117px;height:55.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.8px;top:0px;width:117px;height:55.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:401.4px;top:188px;font-size:13px;color:var(--text-faint);">Troop Upkeep</b>
+  <b class="f1" style="left:401.4px;top:207px;font-size:19px;color:var(--red);">-2 Cr.</b>
+  <div class="mp_section" style="left:19px;top:251px;width:125px;height:18px">
+   <b class="f1" style="left:0.2px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">GLOBAL TAX RATE</b>
+  </div>
+  <b style="left:293.38px;top:277px;font-size:13px;color:var(--text-faint);">Morale</b>
+  <b style="left:410.88px;top:277px;font-size:13px;color:var(--text-faint);">Yield</b>
+  <i style="left:31.2px;top:306.4px;width:19.2px;height:19.2px;border:1px solid var(--edge);border-radius:9.6px;"></i>
+  <b style="left:62.4px;top:303px;font-size:17px;color:var(--text);">No Taxes</b>
+  <b class="f1" style="left:293.38px;top:304px;font-size:16px;color:var(--green);">+10</b>
+  <b class="f1" style="left:410.88px;top:304px;font-size:16px;color:color-mix(in srgb,var(--gold) 50%,#0000);">0%</b>
+  <i style="left:31.2px;top:342.4px;width:19.2px;height:19.2px;border:1px solid var(--edge);border-radius:9.6px;"></i>
+  <b style="left:62.4px;top:339px;font-size:17px;color:var(--text);">Minimal Taxes</b>
+  <b class="f1" style="left:293.38px;top:340px;font-size:16px;color:var(--green);">+5</b>
+  <b class="f1" style="left:410.88px;top:340px;font-size:16px;color:var(--gold);">40%</b>
+  <i style="left:19.2px;top:370.6px;width:489.6px;height:34.8px;background:color-mix(in srgb,var(--cyan) 22%,#0000);"></i>
+  <i style="left:31.2px;top:378.4px;width:19.2px;height:19.2px;border:1px solid var(--cyan);border-radius:9.6px;"></i>
+  <i style="left:36.58px;top:383.78px;width:8.45px;height:8.45px;background:var(--cyan);border-radius:4.22px;"></i>
+  <b class="f1" style="left:62.4px;top:375px;font-size:17px;color:#ffffff;">Light Taxes</b>
+  <b class="f1" style="left:293.38px;top:376px;font-size:16px;color:var(--text-dim);">0</b>
+  <b class="f1" style="left:410.88px;top:376px;font-size:16px;color:var(--gold);">75%</b>
+  <i style="left:31.2px;top:414.4px;width:19.2px;height:19.2px;border:1px solid var(--edge);border-radius:9.6px;"></i>
+  <b style="left:62.4px;top:411px;font-size:17px;color:var(--text);">Moderate</b>
+  <b class="f1" style="left:293.38px;top:412px;font-size:16px;color:var(--red);">-5</b>
+  <b class="f1" style="left:410.88px;top:412px;font-size:16px;color:var(--gold);">100%</b>
+  <i style="left:31.2px;top:450.4px;width:19.2px;height:19.2px;border:1px solid var(--edge);border-radius:9.6px;"></i>
+  <b style="left:62.4px;top:447px;font-size:17px;color:var(--text);">Heavy Taxes</b>
+  <b class="f1" style="left:293.38px;top:448px;font-size:16px;color:var(--red);">-10</b>
+  <b class="f1" style="left:410.88px;top:448px;font-size:16px;color:var(--gold);">125%</b>
+  <i style="left:31.2px;top:486.4px;width:19.2px;height:19.2px;border:1px solid var(--edge);border-radius:9.6px;"></i>
+  <b style="left:62.4px;top:483px;font-size:17px;color:var(--text);">Oppressive Taxes</b>
+  <b class="f1" style="left:293.38px;top:484px;font-size:16px;color:var(--red);">-15</b>
+  <b class="f1" style="left:410.88px;top:484px;font-size:16px;color:var(--gold);">150%</b>
+  <div class="mp_card" style="left:19px;top:526px;width:490px;height:181px">
+   <i style="left:0.2px;top:0.6px;width:489.6px;height:180px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.2px;top:0.6px;width:489.6px;height:180px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:36px;top:541px;width:172px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">LOCAL TAX ADJUSTMENT</b>
+  </div>
+  <b class="f1" style="left:36px;top:562px;font-size:20px;color:var(--text);">Tarth Landing</b>
+  <i style="left:36px;top:596.2px;width:147.2px;height:40.8px;background:var(--steel-1);"></i>
+  <i style="left:36px;top:596.2px;width:147.2px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:62.48px;top:605px;font-size:16px;color:var(--text-dim);">Reduced Taxes</b>
+  <i style="left:188px;top:596.2px;width:147.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:188px;top:596.2px;width:147.2px;height:40.8px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:211.95px;top:605px;font-size:16px;color:#ffffff;">Standard Taxes</b>
+  <i style="left:340px;top:596.2px;width:147.2px;height:40.8px;background:var(--steel-1);"></i>
+  <i style="left:340px;top:596.2px;width:147.2px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:362.78px;top:605px;font-size:16px;color:var(--text-dim);">Increased Taxes</b>
+  <b class="f1" style="left:36px;top:649px;font-size:18px;color:var(--text-dim);">0</b>
+  <b style="left:36px;top:672px;font-size:13px;color:var(--text-faint);">Morale Effect</b>
+  <b class="f1" style="left:188px;top:649px;font-size:18px;color:var(--gold);">30 Cr.</b>
+  <b style="left:188px;top:672px;font-size:13px;color:var(--text-faint);">Tax Revenue</b>
+  <b class="f1" style="left:340px;top:649px;font-size:18px;color:var(--text-dim);">0 Cr.</b>
+  <b style="left:340px;top:672px;font-size:13px;color:var(--text-faint);">Trade Revenue</b>
+  <div class="mp_foot_act" style="left:0px;top:669px;width:528px;height:60px">
+   <i style="left:0px;top:0.6px;width:528px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:19.2px;top:27px;font-size:15px;color:var(--text-faint);">Changes apply when you press OK</b>
+   <div class="m_button" style="left:454px;top:16px;width:55px;height:44px">
+    <i style="left:0.92px;top:0.2px;width:53.88px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+     <i style="left:0.92px;top:0.2px;width:3.6px;height:43.2px;background:var(--green);"></i>
+    </div>
+    <b class="f1" style="left:17.72px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">OK</b>
+   </div>
+   <div class="m_button" style="left:353px;top:16px;width:93px;height:44px">
+    <i style="left:0.36px;top:0.2px;width:91.96px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+     <i style="left:0.36px;top:0.2px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:17.16px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">CANCEL</b>
+   </div>
+  </div>
+ </div>
+<a class="hit" title="Taxes (F9)" style="left:182.4px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:745.2px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:699.6px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="No Taxes" style="left:289.2px;top:622.6px;width:489.6px;height:34.8px"></a>
+<a class="hit" title="Minimal Taxes" style="left:289.2px;top:658.6px;width:489.6px;height:34.8px"></a>
+<a class="hit" title="Moderate" style="left:289.2px;top:730.6px;width:489.6px;height:34.8px"></a>
+<a class="hit" title="Heavy Taxes" style="left:289.2px;top:766.6px;width:489.6px;height:34.8px"></a>
+<a class="hit" title="Oppressive Taxes" style="left:289.2px;top:802.6px;width:489.6px;height:34.8px"></a>
+<a class="hit" title="Reduced Taxes" style="left:306px;top:920.2px;width:147.2px;height:40.8px"></a>
+<a class="hit" title="Increased Taxes" style="left:610px;top:920.2px;width:147.2px;height:40.8px"></a>
+<a class="hit" href="../hud/hud.html" title="OK" style="left:724.92px;top:1009.2px;width:53.88px;height:43.2px"></a>
+<a class="hit" href="../hud/hud.html" title="Cancel" style="left:623.36px;top:1009.2px;width:91.96px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

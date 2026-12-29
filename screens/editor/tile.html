@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Tile Resources - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="editor/tile">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-tile-a06425.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_edtile" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:520px;top:207px;width:560px;height:486px;background:#02080c;"></i>
+   <div class="m_glass" style="left:520px;top:207px;width:560px;height:486px">
+    <i class="glass" style="left:0px;top:0px;width:560px;height:486px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:534.68px;top:219px;width:28.64px;height:30px;">
+   <div class="m_glow" style="left:576px;top:219px;width:218px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">EDIT TILE RESOURCES</b>
+   </div>
+   <div class="head_button" style="left:1045px;top:226px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <i style="left:520px;top:261px;width:560px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:540px;top:282px;width:128px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">PICK A TERRAIN TYPE</b>
+  </div>
+  <i style="left:548px;top:313px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:8px;"></i>
+  <b style="left:574px;top:310px;font-size:15px;color:var(--text);">Clear</b>
+  <i style="left:548px;top:345px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:8px;"></i>
+  <b style="left:574px;top:342px;font-size:15px;color:var(--text);">Lightly Wooded</b>
+  <i style="left:548px;top:377px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:8px;"></i>
+  <b style="left:574px;top:374px;font-size:15px;color:var(--text);">Densely Wooded</b>
+  <i style="left:548px;top:409px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:8px;"></i>
+  <b style="left:574px;top:406px;font-size:15px;color:var(--text);">Rocky</b>
+  <i style="left:540px;top:434px;width:248px;height:30px;background:color-mix(in srgb,var(--cyan) 16%,#0000);"></i>
+  <i style="left:548px;top:441px;width:16px;height:16px;border:1.5px solid var(--cyan);border-radius:8px;"></i>
+  <i style="left:552px;top:445px;width:8px;height:8px;background:var(--cyan);border-radius:4px;"></i>
+  <b style="left:574px;top:438px;font-size:15px;color:var(--text);">Rough</b>
+  <i style="left:548px;top:473px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:8px;"></i>
+  <b style="left:574px;top:470px;font-size:15px;color:var(--text);">Wet</b>
+  <i style="left:548px;top:505px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:8px;"></i>
+  <b style="left:574px;top:502px;font-size:15px;color:var(--text);">Worthless</b>
+  <div class="mp_section" style="left:540px;top:544px;width:100px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">PRODUCE BONUS</b>
+  </div>
+  <i style="left:540px;top:568px;width:66px;height:32px;background:var(--steel-1);"></i>
+  <i style="left:540px;top:568px;width:66px;height:32px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:562.95px;top:574px;font-size:14px;color:var(--text);">Yes</b>
+  <i style="left:610px;top:568px;width:66px;height:32px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+  <i style="left:610px;top:568px;width:66px;height:32px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:635.39px;top:574px;font-size:14px;color:var(--text);">No</b>
+  <div class="mp_section" style="left:812px;top:282px;width:147px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">YIELD AT FULL STAFFING</b>
+  </div>
+  <div class="mp_card" style="left:812px;top:306px;width:248px;height:34px">
+   <i style="left:0px;top:0px;width:248px;height:34px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:248px;height:34px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:822px;top:313px;font-size:14px;color:var(--text);">Food</b>
+  <i style="left:912px;top:319px;width:98px;height:8px;background:#00000099;"></i>
+  <i style="left:912px;top:319px;width:74.67px;height:8px;background:var(--blue);"></i>
+  <b class="f1" style="left:1035.37px;top:312px;font-size:15px;color:var(--text);">16</b>
+  <div class="mp_card" style="left:812px;top:346px;width:248px;height:34px">
+   <i style="left:0px;top:0px;width:248px;height:34px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:248px;height:34px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:812px;top:346px;width:248px;height:34px;border:1px solid var(--gold);"></i>
+  <b style="left:822px;top:353px;font-size:14px;color:var(--text);">Energy</b>
+  <i style="left:912px;top:359px;width:98px;height:8px;background:#00000099;"></i>
+  <i style="left:912px;top:359px;width:98px;height:8px;background:var(--gold);"></i>
+  <b class="f1" style="left:1035.79px;top:352px;font-size:15px;color:var(--gold);">21</b>
+  <div class="mp_card" style="left:812px;top:386px;width:248px;height:34px">
+   <i style="left:0px;top:0px;width:248px;height:34px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:248px;height:34px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:822px;top:393px;font-size:14px;color:var(--text);">Wood</b>
+  <i style="left:912px;top:399px;width:98px;height:8px;background:#00000099;"></i>
+  <i style="left:912px;top:399px;width:79.33px;height:8px;background:var(--blue);"></i>
+  <b class="f1" style="left:1036.92px;top:392px;font-size:15px;color:var(--text);">17</b>
+  <div class="mp_card" style="left:812px;top:426px;width:248px;height:34px">
+   <i style="left:0px;top:0px;width:248px;height:34px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:248px;height:34px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:822px;top:433px;font-size:14px;color:var(--text);">Iron</b>
+  <i style="left:912px;top:439px;width:98px;height:8px;background:#00000099;"></i>
+  <i style="left:912px;top:439px;width:56px;height:8px;background:var(--blue);"></i>
+  <b class="f1" style="left:1035.79px;top:432px;font-size:15px;color:var(--text);">12</b>
+  <div class="mp_card" style="left:812px;top:466px;width:248px;height:34px">
+   <i style="left:0px;top:0px;width:248px;height:34px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:248px;height:34px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:822px;top:473px;font-size:14px;color:var(--text);">Endurium</b>
+  <i style="left:912px;top:479px;width:98px;height:8px;background:#00000099;"></i>
+  <i style="left:912px;top:479px;width:28px;height:8px;background:var(--blue);"></i>
+  <b class="f1" style="left:1040.28px;top:472px;font-size:15px;color:var(--text);">6</b>
+  <i style="left:520px;top:631px;width:560px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:1015px;top:644px;width:45px;height:36px">
+   <i style="left:0.1px;top:0px;width:44.9px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.1px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.1px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">OK</b>
+  </div>
+  <div class="m_button" style="left:930px;top:644px;width:78px;height:36px">
+   <i style="left:0.47px;top:0px;width:76.63px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0.47px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.47px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../editor/view.html" title="Close" style="left:1036px;top:217px;width:34px;height:34px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:1036px;top:217px;width:34px;height:34px"></a>
+<a class="hit" title="Clear" style="left:540px;top:306px;width:248px;height:30px"></a>
+<a class="hit" title="Lightly Wooded" style="left:540px;top:338px;width:248px;height:30px"></a>
+<a class="hit" title="Densely Wooded" style="left:540px;top:370px;width:248px;height:30px"></a>
+<a class="hit" title="Rocky" style="left:540px;top:402px;width:248px;height:30px"></a>
+<a class="hit" title="Wet" style="left:540px;top:466px;width:248px;height:30px"></a>
+<a class="hit" title="Worthless" style="left:540px;top:498px;width:248px;height:30px"></a>
+<a class="hit" title="Yes" style="left:540px;top:568px;width:66px;height:32px"></a>
+<a class="hit" href="../editor/view.html" title="OK" style="left:1015.1px;top:644px;width:44.9px;height:36px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:930.47px;top:644px;width:76.63px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-tile-9b8ace.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_edtile" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:273.07px;top:176.64px;width:477.87px;height:414.72px;background:#02080c;"></i>
+   <div class="m_glass" style="left:273px;top:176px;width:478px;height:416px">
+    <i class="glass" style="left:0.07px;top:0.64px;width:477.87px;height:414.72px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:285.6px;top:186.88px;width:24.44px;height:25.6px;">
+   <div class="m_glow" style="left:320px;top:187px;width:187px;height:22px">
+    <b class="f1" style="left:0.85px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">EDIT TILE RESOURCES</b>
+   </div>
+   <div class="head_button" style="left:721px;top:193px;width:14px;height:14px">
+    <svg style="left:0.24px;top:0.03px;" width="13.32" height="13.31"><path d="M0.86 0.85L12.47 12.45M0.86 12.45L12.47 0.85" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <i style="left:273.07px;top:222.72px;width:477.87px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:290px;top:241px;width:108px;height:13px">
+   <b class="f1" style="left:0.13px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">PICK A TERRAIN TYPE</b>
+  </div>
+  <i style="left:296.96px;top:267.24px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:6.83px;"></i>
+  <b style="left:319.15px;top:265px;font-size:13px;color:var(--text);">Clear</b>
+  <i style="left:296.96px;top:294.55px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:6.83px;"></i>
+  <b style="left:319.15px;top:292px;font-size:13px;color:var(--text);">Lightly Wooded</b>
+  <i style="left:296.96px;top:321.85px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:6.83px;"></i>
+  <b style="left:319.15px;top:320px;font-size:13px;color:var(--text);">Densely Wooded</b>
+  <i style="left:296.96px;top:349.16px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:6.83px;"></i>
+  <b style="left:319.15px;top:347px;font-size:13px;color:var(--text);">Rocky</b>
+  <i style="left:290.13px;top:370.49px;width:211.63px;height:25.6px;background:color-mix(in srgb,var(--cyan) 16%,#0000);"></i>
+  <i style="left:296.96px;top:376.47px;width:13.65px;height:13.65px;border:1.28px solid var(--cyan);border-radius:6.83px;"></i>
+  <i style="left:300.37px;top:379.88px;width:6.83px;height:6.83px;background:var(--cyan);border-radius:3.41px;"></i>
+  <b style="left:319.15px;top:374px;font-size:13px;color:var(--text);">Rough</b>
+  <i style="left:296.96px;top:403.77px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:6.83px;"></i>
+  <b style="left:319.15px;top:402px;font-size:13px;color:var(--text);">Wet</b>
+  <i style="left:296.96px;top:431.08px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:6.83px;"></i>
+  <b style="left:319.15px;top:429px;font-size:13px;color:var(--text);">Worthless</b>
+  <div class="mp_section" style="left:290px;top:465px;width:84px;height:13px">
+   <b class="f1" style="left:0.13px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">PRODUCE BONUS</b>
+  </div>
+  <i style="left:290.13px;top:484.84px;width:56.32px;height:27.31px;background:var(--steel-1);"></i>
+  <i style="left:290.13px;top:484.84px;width:56.32px;height:27.31px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:309.72px;top:490px;font-size:12px;color:var(--text);">Yes</b>
+  <i style="left:349.87px;top:484.84px;width:56.32px;height:27.31px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+  <i style="left:349.87px;top:484.84px;width:56.32px;height:27.31px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:371.53px;top:490px;font-size:12px;color:var(--text);">No</b>
+  <div class="mp_section" style="left:522px;top:241px;width:123px;height:13px">
+   <b class="f1" style="left:0.24px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">YIELD AT FULL STAFFING</b>
+  </div>
+  <div class="mp_card" style="left:522px;top:261px;width:212px;height:30px">
+   <i style="left:0.24px;top:0.27px;width:211.63px;height:29.01px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.24px;top:0.27px;width:211.63px;height:29.01px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:530.77px;top:267px;font-size:12px;color:var(--text);">Food</b>
+  <i style="left:607.57px;top:272.36px;width:83.63px;height:6.83px;background:#00000099;"></i>
+  <i style="left:607.57px;top:272.36px;width:63.72px;height:6.83px;background:var(--blue);"></i>
+  <b class="f1" style="left:712.85px;top:267px;font-size:13px;color:var(--text);">16</b>
+  <div class="mp_card" style="left:522px;top:295px;width:212px;height:30px">
+   <i style="left:0.24px;top:0.4px;width:211.63px;height:29.01px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.24px;top:0.4px;width:211.63px;height:29.01px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:522.24px;top:295.4px;width:211.63px;height:29.01px;border:1px solid var(--gold);"></i>
+  <b style="left:530.77px;top:302px;font-size:12px;color:var(--text);">Energy</b>
+  <i style="left:607.57px;top:306.49px;width:83.63px;height:6.83px;background:#00000099;"></i>
+  <i style="left:607.57px;top:306.49px;width:83.63px;height:6.83px;background:var(--gold);"></i>
+  <b class="f1" style="left:713.21px;top:301px;font-size:13px;color:var(--gold);">21</b>
+  <div class="mp_card" style="left:522px;top:329px;width:212px;height:30px">
+   <i style="left:0.24px;top:0.53px;width:211.63px;height:29.01px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.24px;top:0.53px;width:211.63px;height:29.01px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:530.77px;top:336px;font-size:12px;color:var(--text);">Wood</b>
+  <i style="left:607.57px;top:340.63px;width:83.63px;height:6.83px;background:#00000099;"></i>
+  <i style="left:607.57px;top:340.63px;width:67.7px;height:6.83px;background:var(--blue);"></i>
+  <b class="f1" style="left:714.17px;top:335px;font-size:13px;color:var(--text);">17</b>
+  <div class="mp_card" style="left:522px;top:363px;width:212px;height:30px">
+   <i style="left:0.24px;top:0.67px;width:211.63px;height:29.01px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.24px;top:0.67px;width:211.63px;height:29.01px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:530.77px;top:370px;font-size:12px;color:var(--text);">Iron</b>
+  <i style="left:607.57px;top:374.76px;width:83.63px;height:6.83px;background:#00000099;"></i>
+  <i style="left:607.57px;top:374.76px;width:47.79px;height:6.83px;background:var(--blue);"></i>
+  <b class="f1" style="left:713.21px;top:369px;font-size:13px;color:var(--text);">12</b>
+  <div class="mp_card" style="left:522px;top:397px;width:212px;height:30px">
+   <i style="left:0.24px;top:0.8px;width:211.63px;height:29.01px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.24px;top:0.8px;width:211.63px;height:29.01px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:530.77px;top:404px;font-size:12px;color:var(--text);">Endurium</b>
+  <i style="left:607.57px;top:408.89px;width:83.63px;height:6.83px;background:#00000099;"></i>
+  <i style="left:607.57px;top:408.89px;width:23.89px;height:6.83px;background:var(--blue);"></i>
+  <b class="f1" style="left:717.03px;top:403px;font-size:13px;color:var(--text);">6</b>
+  <i style="left:273.07px;top:538.45px;width:477.87px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:695px;top:549px;width:39px;height:32px">
+   <i style="left:0.55px;top:0.55px;width:38.31px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+    <i style="left:0.55px;top:0.55px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.5px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">OK</b>
+  </div>
+  <div class="m_button" style="left:623px;top:549px;width:66px;height:32px">
+   <i style="left:0.33px;top:0.55px;width:65.39px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.33px;top:0.55px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.28px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../editor/view.html" title="Close" style="left:713.39px;top:185.17px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:713.39px;top:185.17px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Clear" style="left:290.13px;top:261.27px;width:211.63px;height:25.6px"></a>
+<a class="hit" title="Lightly Wooded" style="left:290.13px;top:288.57px;width:211.63px;height:25.6px"></a>
+<a class="hit" title="Densely Wooded" style="left:290.13px;top:315.88px;width:211.63px;height:25.6px"></a>
+<a class="hit" title="Rocky" style="left:290.13px;top:343.19px;width:211.63px;height:25.6px"></a>
+<a class="hit" title="Wet" style="left:290.13px;top:397.8px;width:211.63px;height:25.6px"></a>
+<a class="hit" title="Worthless" style="left:290.13px;top:425.11px;width:211.63px;height:25.6px"></a>
+<a class="hit" title="Yes" style="left:290.13px;top:484.84px;width:56.32px;height:27.31px"></a>
+<a class="hit" href="../editor/view.html" title="OK" style="left:695.55px;top:549.55px;width:38.31px;height:30.72px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:623.33px;top:549.55px;width:65.39px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-tile-76ecfb.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_edtile" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:69px;top:110.4px;width:672px;height:859.2px;background:#02080c;"></i>
+   <div class="m_glass" style="left:69px;top:110px;width:672px;height:860px">
+    <i class="glass" style="left:0px;top:0.4px;width:672px;height:859.2px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:86.62px;top:124.8px;width:34.36px;height:36px;">
+   <div class="m_glow" style="left:136px;top:126px;width:262px;height:31px">
+    <b class="f1" style="left:0.2px;top:0px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:-1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">EDIT TILE RESOURCES</b>
+   </div>
+   <div class="head_button" style="left:699px;top:133px;width:19px;height:20px">
+    <svg style="left:0.24px;top:0.44px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <i style="left:69px;top:175.2px;width:672px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:93px;top:200px;width:150px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">PICK A TERRAIN TYPE</b>
+  </div>
+  <i style="left:102.6px;top:237.4px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:9.6px;"></i>
+  <b style="left:133.8px;top:234px;font-size:18px;color:var(--text);">Clear</b>
+  <i style="left:102.6px;top:275.8px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:9.6px;"></i>
+  <b style="left:133.8px;top:272px;font-size:18px;color:var(--text);">Lightly Wooded</b>
+  <i style="left:102.6px;top:314.2px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:9.6px;"></i>
+  <b style="left:133.8px;top:311px;font-size:18px;color:var(--text);">Densely Wooded</b>
+  <i style="left:102.6px;top:352.6px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:9.6px;"></i>
+  <b style="left:133.8px;top:349px;font-size:18px;color:var(--text);">Rocky</b>
+  <i style="left:93px;top:382.6px;width:624px;height:36px;background:color-mix(in srgb,var(--cyan) 16%,#0000);"></i>
+  <i style="left:102.6px;top:391px;width:19.2px;height:19.2px;border:1.8px solid var(--cyan);border-radius:9.6px;"></i>
+  <i style="left:107.4px;top:395.8px;width:9.6px;height:9.6px;background:var(--cyan);border-radius:4.8px;"></i>
+  <b style="left:133.8px;top:387px;font-size:18px;color:var(--text);">Rough</b>
+  <i style="left:102.6px;top:429.4px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:9.6px;"></i>
+  <b style="left:133.8px;top:426px;font-size:18px;color:var(--text);">Wet</b>
+  <i style="left:102.6px;top:467.8px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--text-dim) 70%,#0000);border-radius:9.6px;"></i>
+  <b style="left:133.8px;top:464px;font-size:18px;color:var(--text);">Worthless</b>
+  <div class="mp_section" style="left:93px;top:515px;width:117px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">PRODUCE BONUS</b>
+  </div>
+  <i style="left:93px;top:543.4px;width:79.2px;height:38.4px;background:var(--steel-1);"></i>
+  <i style="left:93px;top:543.4px;width:79.2px;height:38.4px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:120.54px;top:550px;font-size:17px;color:var(--text);">Yes</b>
+  <i style="left:177px;top:543.4px;width:79.2px;height:38.4px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+  <i style="left:177px;top:543.4px;width:79.2px;height:38.4px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:207.47px;top:550px;font-size:17px;color:var(--text);">No</b>
+  <div class="mp_section" style="left:93px;top:606px;width:172px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">YIELD AT FULL STAFFING</b>
+  </div>
+  <div class="mp_card" style="left:93px;top:634px;width:624px;height:42px">
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:105px;top:643px;font-size:17px;color:var(--text);">Food</b>
+  <i style="left:213px;top:650.2px;width:444px;height:9.6px;background:#00000099;"></i>
+  <i style="left:213px;top:650.2px;width:338.29px;height:9.6px;background:var(--blue);"></i>
+  <b class="f1" style="left:687.44px;top:642px;font-size:18px;color:var(--text);">16</b>
+  <div class="mp_card" style="left:93px;top:682px;width:624px;height:42px">
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:93px;top:682.6px;width:624px;height:40.8px;border:1px solid var(--gold);"></i>
+  <b style="left:105px;top:691px;font-size:17px;color:var(--text);">Energy</b>
+  <i style="left:213px;top:698.2px;width:444px;height:9.6px;background:#00000099;"></i>
+  <i style="left:213px;top:698.2px;width:444px;height:9.6px;background:var(--gold);"></i>
+  <b class="f1" style="left:687.95px;top:690px;font-size:18px;color:var(--gold);">21</b>
+  <div class="mp_card" style="left:93px;top:730px;width:624px;height:42px">
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:105px;top:739px;font-size:17px;color:var(--text);">Wood</b>
+  <i style="left:213px;top:746.2px;width:444px;height:9.6px;background:#00000099;"></i>
+  <i style="left:213px;top:746.2px;width:359.43px;height:9.6px;background:var(--blue);"></i>
+  <b class="f1" style="left:689.3px;top:738px;font-size:18px;color:var(--text);">17</b>
+  <div class="mp_card" style="left:93px;top:778px;width:624px;height:42px">
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:105px;top:787px;font-size:17px;color:var(--text);">Iron</b>
+  <i style="left:213px;top:794.2px;width:444px;height:9.6px;background:#00000099;"></i>
+  <i style="left:213px;top:794.2px;width:253.71px;height:9.6px;background:var(--blue);"></i>
+  <b class="f1" style="left:687.95px;top:786px;font-size:18px;color:var(--text);">12</b>
+  <div class="mp_card" style="left:93px;top:826px;width:624px;height:42px">
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0.6px;width:624px;height:40.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:105px;top:835px;font-size:17px;color:var(--text);">Endurium</b>
+  <i style="left:213px;top:842.2px;width:444px;height:9.6px;background:#00000099;"></i>
+  <i style="left:213px;top:842.2px;width:126.86px;height:9.6px;background:var(--blue);"></i>
+  <b class="f1" style="left:693.33px;top:834px;font-size:18px;color:var(--text);">6</b>
+  <i style="left:69px;top:895.2px;width:672px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:663px;top:910px;width:54px;height:44px">
+   <i style="left:0.12px;top:0.8px;width:53.88px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0.12px;top:0.8px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:16.92px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">OK</b>
+  </div>
+  <div class="m_button" style="left:561px;top:910px;width:93px;height:44px">
+   <i style="left:0.56px;top:0.8px;width:91.96px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.56px;top:0.8px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.36px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../editor/view.html" title="Close" style="left:688.2px;top:122.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:688.2px;top:122.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Clear" style="left:93px;top:229px;width:624px;height:36px"></a>
+<a class="hit" title="Lightly Wooded" style="left:93px;top:267.4px;width:624px;height:36px"></a>
+<a class="hit" title="Densely Wooded" style="left:93px;top:305.8px;width:624px;height:36px"></a>
+<a class="hit" title="Rocky" style="left:93px;top:344.2px;width:624px;height:36px"></a>
+<a class="hit" title="Wet" style="left:93px;top:421px;width:624px;height:36px"></a>
+<a class="hit" title="Worthless" style="left:93px;top:459.4px;width:624px;height:36px"></a>
+<a class="hit" title="Yes" style="left:93px;top:543.4px;width:79.2px;height:38.4px"></a>
+<a class="hit" href="../editor/view.html" title="OK" style="left:663.12px;top:910.8px;width:53.88px;height:43.2px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:561.56px;top:910.8px;width:91.96px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

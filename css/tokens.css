@@ -1,9 +1,9 @@
 /* Design tokens. GENERATED from tokens/tokens.json by tools/build-tokens.mjs: edit the JSON,
-   then `npm run tokens`. Every size is in --u (the scale): 1px on a web page, the window's
+   then `npm run build`. Every size is in --u (the scale): 1px on a web page, the window's
    height times the UI scale in the game. */
 :root {
   /* scale */
-  --u: 1px; /* The unit every size is a multiple of. 1px on a web page; the game sets it from the window's height times the player's UI scale (css/game-window.css). */
+  --u: 1px; /* The unit every size is a multiple of. 1px on a web page; the game sets it from the window's height times the player's UI scale. */
 
   /* color */
   --bg: #07090d; /* Behind everything: the page, the space around the map. */

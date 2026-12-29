@@ -1,14 +1,48 @@
 <script type="application/json">
-{
-  "title": "Drawer",
-  "layer": "game",
-  "css": [".drawer"],
-  "native": ["platform/modern_drawer.c:mp_drawer_box", "platform/modern_drawer.c:mp_section", "platform/modern_drawer.c:mp_card"],
-  "about": "A screen beside the live map, docked at the right under the resource bar. It slides in; in a tall window it comes from below.",
-  "screens": ["hud/hud-taxes", "hud/hud-build"]
-}
+{"title": "Side panel", "group": "Surfaces", "about": "A panel at the right edge, the map still to be seen.", "native": ["platform/modern_drawer.c:mp_drawer_box"], "screens": ["bqueue/add", "combat/combat-battles", "editor/units", "elog/elog-drawer", "hud/hud-bpanel", "hud/hud-build", "hud/hud-taxes", "small/small-chat", "small/small-status"]}
 </script>
-<div class="panel drawer" style="position: static; width: 380px; height: 260px; animation: none">
-  <div class="panel-head">Taxes<span class="grow"></span><button class="btn ghost win-help">?</button><button class="btn ghost win-close">✕</button></div>
-  <div class="panel-body"><div class="section-title">Colonies</div><div class="row"><span class="grow name">Human Landing</span><span class="num gold">+74</span></div></div>
+<figure data-screen="hud/hud-build" data-size="wide"><div class="sample" style="width:760px;height:822px;--u:1px">
+<div class="mp_drawer_box" style="left:0px;top:0px;width:760px;height:822px">
+ <i style="left:0px;top:0px;width:760px;height:822px;background:#02080cf5;"></i>
+ <div class="m_glass" style="left:0px;top:0px;width:760px;height:822px">
+  <i class="glass" style="left:0px;top:0px;width:760px;height:822px;--a:1.05;"></i>
+ </div>
+ <img class="px" loading="lazy" alt="" src="../art/ui/build-26ff27.webp" style="left:14px;top:15.58px;width:34px;height:26.84px;">
+ <div class="m_glow" style="left:58px;top:9px;width:303px;height:25px">
+  <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NEW CONSTRUCTION SELECTION</b>
+ </div>
+ <svg style="left:726px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+ <b class="f1" style="left:691.01px;top:17px;font-size:17px;color:var(--text);">?</b>
+ <i style="left:0px;top:58px;width:760px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
 </div>
+</div></figure>
+<figure data-screen="hud/hud-bpanel" data-size="wide"><div class="sample" style="width:860px;height:822px;--u:1px">
+<div class="mp_drawer_box" style="left:0px;top:0px;width:860px;height:822px">
+ <i style="left:0px;top:0px;width:860px;height:822px;background:#02080cb8;"></i>
+ <div class="m_glass" style="left:0px;top:0px;width:860px;height:822px">
+  <i class="glass" style="left:0px;top:0px;width:860px;height:822px;--a:0.6;"></i>
+ </div>
+ <div class="m_glow" style="left:18px;top:9px;width:121px;height:25px">
+  <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CITY CENTER</b>
+ </div>
+ <svg style="left:826px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+ <b class="f1" style="left:791.01px;top:17px;font-size:17px;color:var(--text);">?</b>
+ <i style="left:0px;top:58px;width:860px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+</div>
+</div></figure>
+<figure data-screen="hud/hud-taxes" data-size="wide"><div class="sample" style="width:440px;height:822px;--u:1px">
+<div class="mp_drawer_box" style="left:0px;top:0px;width:440px;height:822px">
+ <i style="left:0px;top:0px;width:440px;height:822px;background:#02080cf5;"></i>
+ <div class="m_glass" style="left:0px;top:0px;width:440px;height:822px">
+  <i class="glass" style="left:0px;top:0px;width:440px;height:822px;--a:1.05;"></i>
+ </div>
+ <img class="px" loading="lazy" alt="" src="../art/ui/mp-drawer-box-bd3b60.webp" style="left:14px;top:12px;width:34px;height:34px;">
+ <div class="m_glow" style="left:58px;top:9px;width:144px;height:25px">
+  <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">SET TAX RATES</b>
+ </div>
+ <b style="left:58px;top:33px;font-size:13px;color:var(--text-faint);">Tarth Colony · turn 1</b>
+ <svg style="left:406px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+ <b class="f1" style="left:371.01px;top:17px;font-size:17px;color:var(--text);">?</b>
+ <i style="left:0px;top:58px;width:440px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+</div>
+</div></figure>

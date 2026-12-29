@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Market: technologies - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="blackmarket/mk-tech">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-mk-tech-913e80.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_mktech" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="mk_head" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="mp_full_window" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#040609;"></i>
+    <i style="left:12px;top:12px;width:1576px;height:876px;background:#02080c;"></i>
+    <div class="m_glass" style="left:12px;top:12px;width:1576px;height:876px">
+     <i class="glass" style="left:0px;top:0px;width:1576px;height:876px;--a:1.05;"></i>
+    </div>
+    <div class="m_glow" style="left:32px;top:26px;width:152px;height:26px">
+     <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">BLACK MARKET</b>
+    </div>
+    <svg style="left:1551px;top:34px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+    <b class="f1" style="left:1511.78px;top:28px;font-size:18px;color:var(--text);">?</b>
+    <i style="left:12px;top:70px;width:1576px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:12px;top:826px;width:1576px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="market_tabs" style="left:216px;top:22px;width:326px;height:38px">
+    <i style="left:176.1px;top:0px;width:101.95px;height:38px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:176.1px;top:36px;width:101.95px;height:2px;background:color-mix(in srgb,var(--cyan) 90%,#0000);"></i>
+    <b class="f1" style="left:0px;top:9px;font-size:14px;color:var(--text-dim);">Resources</b>
+    <b class="f1" style="left:90.23px;top:9px;font-size:14px;color:var(--text-dim);">Information</b>
+    <b class="f1" style="left:190.1px;top:9px;font-size:14px;color:#ffffff;">Technologies</b>
+    <b class="f1" style="left:296.05px;top:9px;font-size:14px;color:var(--text-dim);">Units</b>
+   </div>
+   <div class="mk_trader" style="left:28px;top:86px;width:243px;height:145px">
+    <div class="m_portrait" style="left:0px;top:0px;width:145px;height:145px">
+     <i style="left:0px;top:0px;width:144.8px;height:144.8px;background:#000000;"></i>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/m-portrait-8ced43.webp" style="left:0px;top:0px;width:144.8px;height:144.8px;">
+     <i style="left:0px;top:0px;width:144.8px;height:144.8px;border:1px solid var(--edge);"></i>
+    </div>
+    <b style="left:162.8px;top:0px;font-size:13px;color:var(--text-faint);">Available funds</b>
+    <b class="f1" style="left:162.8px;top:16px;font-size:22px;color:var(--gold);">852 Cr.</b>
+   </div>
+  </div>
+  <div class="mk_rows" style="left:28px;top:242px;width:742px;height:552px">
+   <div class="mp_card" style="left:0px;top:0px;width:742px;height:552px">
+    <i style="left:0px;top:0.8px;width:741.12px;height:551.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0px;top:0.8px;width:741.12px;height:551.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/metallurgy-d9adea.webp" style="left:12px;top:11.8px;width:34px;height:34px;">
+   <i style="left:12px;top:11.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:18px;font-size:15px;color:var(--text);">Metallurgy</b>
+   <div class="mp_cost_icon" style="left:661px;top:16px;width:10px;height:22px">
+    <b class="f1" style="left:0.33px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.76px;top:18px;font-size:15px;color:var(--gold);">250 Cr.</b>
+   <i style="left:6px;top:54.8px;width:729.12px;height:44px;background:color-mix(in srgb,var(--cyan) 25%,#0000);"></i>
+   <i style="left:6px;top:54.8px;width:729.12px;height:44px;border:1px solid var(--cyan);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/draw-mktech-ae2729.webp" style="left:12px;top:59.8px;width:34px;height:34px;">
+   <i style="left:12px;top:59.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:66px;font-size:15px;color:#ffffff;">Electronics</b>
+   <div class="mp_cost_icon" style="left:661px;top:64px;width:10px;height:22px">
+    <b class="f1" style="left:0.33px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.76px;top:66px;font-size:15px;color:var(--gold);">250 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/shockwave-projector-8707bd.webp" style="left:12px;top:107.8px;width:34px;height:34px;">
+   <i style="left:12px;top:107.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:114px;font-size:15px;color:var(--text);">Shockwave Projector</b>
+   <div class="mp_cost_icon" style="left:660px;top:112px;width:10px;height:22px">
+    <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.15px;top:114px;font-size:15px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/automation-a60bfb.webp" style="left:12px;top:155.8px;width:34px;height:34px;">
+   <i style="left:12px;top:155.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:162px;font-size:15px;color:var(--text);">Automation</b>
+   <div class="mp_cost_icon" style="left:660px;top:160px;width:10px;height:22px">
+    <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.15px;top:162px;font-size:15px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/cloning-e7429b.webp" style="left:12px;top:203.8px;width:34px;height:34px;">
+   <i style="left:12px;top:203.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:210px;font-size:15px;color:var(--text);">Cloning</b>
+   <div class="mp_cost_icon" style="left:660px;top:208px;width:10px;height:22px">
+    <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.15px;top:210px;font-size:15px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/surface-to-air-missiles-282fd2.webp" style="left:12px;top:251.8px;width:34px;height:34px;">
+   <i style="left:12px;top:251.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:258px;font-size:15px;color:var(--text);">Surface to Air Missiles</b>
+   <div class="mp_cost_icon" style="left:660px;top:256px;width:10px;height:22px">
+    <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.15px;top:258px;font-size:15px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/synthetic-fertilizer-421e9e.webp" style="left:12px;top:299.8px;width:34px;height:34px;">
+   <i style="left:12px;top:299.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:306px;font-size:15px;color:var(--text);">Synthetic Fertilizer</b>
+   <div class="mp_cost_icon" style="left:660px;top:304px;width:10px;height:22px">
+    <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.15px;top:306px;font-size:15px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hoverway-c77f73.webp" style="left:12px;top:347.8px;width:34px;height:34px;">
+   <i style="left:12px;top:347.8px;width:34px;height:34px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:58px;top:354px;font-size:15px;color:var(--text);">Hoverway</b>
+   <div class="mp_cost_icon" style="left:660px;top:352px;width:10px;height:22px">
+    <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:680.15px;top:354px;font-size:15px;color:var(--gold);">500 Cr.</b>
+  </div>
+  <div class="mp_card" style="left:785px;top:242px;width:787px;height:552px">
+   <i style="left:0.12px;top:0.8px;width:786.88px;height:551.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.12px;top:0.8px;width:786.88px;height:551.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-mktech-ae2729.webp" style="left:803.12px;top:260.8px;width:200px;height:200px;">
+  <i style="left:803.12px;top:260.8px;width:200px;height:200px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:1021.12px;top:261px;font-size:22px;color:#ffffff;">Electronics</b>
+  <i style="left:1021.12px;top:296.8px;width:65px;height:24px;background:var(--steel-2);border-radius:12px;"></i>
+  <b class="f1" style="left:1030.12px;top:300px;font-size:12px;color:var(--text-dim);">Level One</b>
+  <div class="mk_line" style="left:1021px;top:331px;width:221px;height:20px">
+   <b style="left:0.12px;top:1px;font-size:14px;color:var(--text-dim);">Research cost</b>
+   <b class="f1" style="left:204.74px;top:0px;font-size:15px;color:var(--text);">50</b>
+  </div>
+  <div class="mp_section" style="left:1021px;top:365px;width:59px;height:16px">
+   <b class="f1" style="left:0.12px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">REQUIRES</b>
+  </div>
+  <b style="left:1021.12px;top:387px;font-size:14px;color:var(--text-faint);">Nothing</b>
+  <div class="mp_section" style="left:1021px;top:419px;width:63px;height:16px">
+   <b class="f1" style="left:0.12px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">GIVES YOU</b>
+  </div>
+  <div class="m_wrap" style="left:1021px;top:441px;width:90px;height:18px">
+   <b class="f1" style="left:0.12px;top:0px;font-size:14px;color:var(--green);">Electronic Parts</b>
+  </div>
+  <div class="m_wrap" style="left:1021px;top:461px;width:333px;height:18px">
+   <b class="f1" style="left:0.12px;top:0px;font-size:14px;color:var(--green);">Lets you build Scout and Command Corps in a City Center.</b>
+  </div>
+  <div class="m_wrap" style="left:803px;top:499px;width:739px;height:38px">
+   <b style="left:0.12px;top:0px;font-size:14px;color:var(--text-dim);">Once you have achieved Electronics, your Universities, Tech Labs, and Collective Tech Labs are able to manufacture electronic parts.</b>
+   <b style="left:0.12px;top:20px;font-size:14px;color:var(--text-dim);">Also both Command Corps and Scouts cannot be made without this resource.</b>
+  </div>
+  <div class="mk_foot" style="left:1411px;top:839px;width:161px;height:36px">
+   <div class="m_button" style="left:85px;top:0px;width:76px;height:36px">
+    <i style="left:0.43px;top:0px;width:75.57px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+     <i style="left:0.43px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+    </div>
+    <b class="f1" style="left:14.43px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">SUBMIT</b>
+   </div>
+   <div class="m_button" style="left:0px;top:0px;width:78px;height:36px">
+    <i style="left:0.8px;top:0px;width:76.63px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+     <i style="left:0.8px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:14.8px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">CANCEL</b>
+   </div>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1540px;top:23px;width:36px;height:36px"></a>
+<a class="hit" title="Help" style="left:1498px;top:23px;width:36px;height:36px"></a>
+<a class="hit" href="../market/market-page.html" title="Resources" style="left:202px;top:22px;width:86.23px;height:38px"></a>
+<a class="hit" title="Information" style="left:292.23px;top:22px;width:95.87px;height:38px"></a>
+<a class="hit" href="../blackmarket/mk-units.html" title="Units" style="left:498.05px;top:22px;width:57.3px;height:38px"></a>
+<a class="hit" title="Metallurgy" style="left:34px;top:248.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Shockwave Projector" style="left:34px;top:344.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Automation" style="left:34px;top:392.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Cloning" style="left:34px;top:440.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Surface to Air Missiles" style="left:34px;top:488.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Synthetic Fertilizer" style="left:34px;top:536.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Hoverway" style="left:34px;top:584.8px;width:729.12px;height:44px"></a>
+<a class="hit" title="Submit" style="left:1496.43px;top:839px;width:75.57px;height:36px"></a>
+<a class="hit" href="../hud/hud.html" title="Cancel" style="left:1411.8px;top:839px;width:76.63px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-mk-tech-dbaaa7.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_mktech" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="mk_head" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="mp_full_window" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#040609;"></i>
+    <i style="left:10.24px;top:10.24px;width:1003.52px;height:747.52px;background:#02080c;"></i>
+    <div class="m_glass" style="left:10px;top:10px;width:1004px;height:748px">
+     <i class="glass" style="left:0.24px;top:0.24px;width:1003.52px;height:747.52px;--a:1.05;"></i>
+    </div>
+    <div class="m_glow" style="left:27px;top:23px;width:130px;height:22px">
+     <b class="f1" style="left:0.31px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000);">BLACK MARKET</b>
+    </div>
+    <svg style="left:982.18px;top:29.02px;" width="11.95" height="11.95"><path d="M0.86 0.86L11.1 11.09M11.1 0.86L0.86 11.09" style="stroke:var(--text);stroke-width:1.71"/></svg>
+    <b class="f1" style="left:948.72px;top:24px;font-size:15px;color:var(--text);">?</b>
+    <i style="left:10.24px;top:59.73px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:10.24px;top:704.85px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="market_tabs" style="left:184px;top:18px;width:279px;height:34px">
+    <i style="left:150.59px;top:0.77px;width:87px;height:32.43px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:150.59px;top:31.49px;width:87px;height:1.71px;background:color-mix(in srgb,var(--cyan) 90%,#0000);"></i>
+    <b class="f1" style="left:0.32px;top:9px;font-size:12px;color:var(--text-dim);">Resources</b>
+    <b class="f1" style="left:77.31px;top:9px;font-size:12px;color:var(--text-dim);">Information</b>
+    <b class="f1" style="left:162.54px;top:9px;font-size:12px;color:#ffffff;">Technologies</b>
+    <b class="f1" style="left:252.95px;top:9px;font-size:12px;color:var(--text-dim);">Units</b>
+   </div>
+   <div class="mk_trader" style="left:23px;top:73px;width:207px;height:124px">
+    <div class="m_portrait" style="left:0px;top:0px;width:125px;height:124px">
+     <i style="left:0.89px;top:0.39px;width:123.56px;height:123.56px;background:#000000;"></i>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/m-portrait-8ced43.webp" style="left:0.89px;top:0.39px;width:123.56px;height:123.56px;">
+     <i style="left:0.89px;top:0.39px;width:123.56px;height:123.56px;border:1px solid var(--edge);"></i>
+    </div>
+    <b style="left:139.82px;top:1px;font-size:11px;color:var(--text-faint);">Available funds</b>
+    <b class="f1" style="left:139.82px;top:14px;font-size:19px;color:var(--gold);">852 Cr.</b>
+   </div>
+  </div>
+  <div class="mk_rows" style="left:23px;top:207px;width:470px;height:471px">
+   <div class="mp_card" style="left:0px;top:0px;width:470px;height:471px">
+    <i style="left:0.89px;top:0.19px;width:468.58px;height:470.36px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.89px;top:0.19px;width:468.58px;height:470.36px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/metallurgy-d9adea.webp" style="left:11.13px;top:9.58px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:9.58px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:15px;font-size:13px;color:var(--text);">Metallurgy</b>
+   <div class="mp_cost_icon" style="left:401px;top:14px;width:9px;height:20px">
+    <b class="f1" style="left:0.39px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.97px;top:15px;font-size:13px;color:var(--gold);">250 Cr.</b>
+   <i style="left:6.01px;top:46.27px;width:458.34px;height:37.55px;background:color-mix(in srgb,var(--cyan) 25%,#0000);"></i>
+   <i style="left:6.01px;top:46.27px;width:458.34px;height:37.55px;border:1px solid var(--cyan);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/draw-mktech-ae2729.webp" style="left:11.13px;top:50.54px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:50.54px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:56px;font-size:13px;color:#ffffff;">Electronics</b>
+   <div class="mp_cost_icon" style="left:401px;top:55px;width:9px;height:20px">
+    <b class="f1" style="left:0.39px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.97px;top:56px;font-size:13px;color:var(--gold);">250 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/shockwave-projector-8707bd.webp" style="left:11.13px;top:91.5px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:91.5px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:97px;font-size:13px;color:var(--text);">Shockwave Projector</b>
+   <div class="mp_cost_icon" style="left:400px;top:96px;width:9px;height:20px">
+    <b class="f1" style="left:0.86px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.44px;top:97px;font-size:13px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/automation-a60bfb.webp" style="left:11.13px;top:132.46px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:132.46px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:138px;font-size:13px;color:var(--text);">Automation</b>
+   <div class="mp_cost_icon" style="left:400px;top:136px;width:9px;height:20px">
+    <b class="f1" style="left:0.86px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.44px;top:138px;font-size:13px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/cloning-e7429b.webp" style="left:11.13px;top:173.42px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:173.42px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:179px;font-size:13px;color:var(--text);">Cloning</b>
+   <div class="mp_cost_icon" style="left:400px;top:177px;width:9px;height:20px">
+    <b class="f1" style="left:0.86px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.44px;top:179px;font-size:13px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/surface-to-air-missiles-282fd2.webp" style="left:11.13px;top:214.38px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:214.38px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:220px;font-size:13px;color:var(--text);">Surface to Air Missiles</b>
+   <div class="mp_cost_icon" style="left:400px;top:218px;width:9px;height:20px">
+    <b class="f1" style="left:0.86px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.44px;top:220px;font-size:13px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/synthetic-fertilizer-421e9e.webp" style="left:11.13px;top:255.34px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:255.34px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:261px;font-size:13px;color:var(--text);">Synthetic Fertilizer</b>
+   <div class="mp_cost_icon" style="left:400px;top:259px;width:9px;height:20px">
+    <b class="f1" style="left:0.86px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.44px;top:261px;font-size:13px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hoverway-c77f73.webp" style="left:11.13px;top:296.3px;width:29.01px;height:29.01px;">
+   <i style="left:11.13px;top:296.3px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:50.39px;top:302px;font-size:13px;color:var(--text);">Hoverway</b>
+   <div class="mp_cost_icon" style="left:400px;top:300px;width:9px;height:20px">
+    <b class="f1" style="left:0.86px;top:0px;font-size:15px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:417.44px;top:302px;font-size:13px;color:var(--gold);">500 Cr.</b>
+  </div>
+  <div class="mp_card" style="left:506px;top:207px;width:495px;height:471px">
+   <i style="left:0.13px;top:0.19px;width:493.98px;height:470.36px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.13px;top:0.19px;width:493.98px;height:470.36px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-mktech-ae2729.webp" style="left:521.49px;top:222.55px;width:170.67px;height:170.67px;">
+  <i style="left:521.49px;top:222.55px;width:170.67px;height:170.67px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:707.52px;top:222px;font-size:19px;color:#ffffff;">Electronics</b>
+  <i style="left:707.52px;top:253.27px;width:55.47px;height:20.48px;background:var(--steel-2);border-radius:10.24px;"></i>
+  <b class="f1" style="left:715.2px;top:256px;font-size:10px;color:var(--text-dim);">Level One</b>
+  <div class="mk_line" style="left:707px;top:283px;width:189px;height:17px">
+   <b style="left:0.52px;top:0px;font-size:12px;color:var(--text-dim);">Research cost</b>
+   <b class="f1" style="left:175.13px;top:0px;font-size:13px;color:var(--text);">50</b>
+  </div>
+  <div class="mp_section" style="left:707px;top:312px;width:50px;height:13px">
+   <b class="f1" style="left:0.52px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">REQUIRES</b>
+  </div>
+  <b style="left:707.52px;top:330px;font-size:12px;color:var(--text-faint);">Nothing</b>
+  <div class="mp_section" style="left:707px;top:358px;width:54px;height:13px">
+   <b class="f1" style="left:0.52px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">GIVES YOU</b>
+  </div>
+  <div class="m_wrap" style="left:707px;top:376px;width:77px;height:16px">
+   <b class="f1" style="left:0.52px;top:0px;font-size:12px;color:var(--green);">Electronic Parts</b>
+  </div>
+  <div class="m_wrap" style="left:707px;top:393px;width:248px;height:33px">
+   <b class="f1" style="left:0.52px;top:0px;font-size:12px;color:var(--green);">Lets you build Scout and Command Corps in a City</b>
+   <b class="f1" style="left:0.52px;top:17px;font-size:12px;color:var(--green);">Center.</b>
+  </div>
+  <div class="m_wrap" style="left:521px;top:443px;width:452px;height:50px">
+   <b style="left:0.49px;top:0px;font-size:12px;color:var(--text-dim);">Once you have achieved Electronics, your Universities, Tech Labs, and Collective Tech Labs are</b>
+   <b style="left:0.49px;top:17px;font-size:12px;color:var(--text-dim);">able to manufacture electronic parts. Also both Command Corps and Scouts cannot be made</b>
+   <b style="left:0.49px;top:34px;font-size:12px;color:var(--text-dim);">without this resource.</b>
+  </div>
+  <div class="mk_foot" style="left:863px;top:715px;width:138px;height:32px">
+   <div class="m_button" style="left:72px;top:0px;width:66px;height:32px">
+    <i style="left:0.62px;top:0.95px;width:64.48px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+     <i style="left:0.62px;top:0.95px;width:2.56px;height:30.72px;background:var(--green);"></i>
+    </div>
+    <b class="f1" style="left:12.57px;top:9px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">SUBMIT</b>
+   </div>
+   <div class="m_button" style="left:0px;top:0px;width:66px;height:32px">
+    <i style="left:0.4px;top:0.95px;width:65.39px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+     <i style="left:0.4px;top:0.95px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:12.35px;top:9px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">CANCEL</b>
+   </div>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:972.8px;top:19.63px;width:30.72px;height:30.72px"></a>
+<a class="hit" title="Help" style="left:936.96px;top:19.63px;width:30.72px;height:30.72px"></a>
+<a class="hit" href="../market/market-page.html" title="Resources" style="left:172.37px;top:18.77px;width:73.58px;height:32.43px"></a>
+<a class="hit" title="Information" style="left:249.37px;top:18.77px;width:81.81px;height:32.43px"></a>
+<a class="hit" href="../blackmarket/mk-units.html" title="Units" style="left:425px;top:18.77px;width:48.9px;height:32.43px"></a>
+<a class="hit" title="Metallurgy" style="left:29.01px;top:212.31px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Shockwave Projector" style="left:29.01px;top:294.23px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Automation" style="left:29.01px;top:335.19px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Cloning" style="left:29.01px;top:376.15px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Surface to Air Missiles" style="left:29.01px;top:417.11px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Synthetic Fertilizer" style="left:29.01px;top:458.07px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Hoverway" style="left:29.01px;top:499.03px;width:458.34px;height:37.55px"></a>
+<a class="hit" title="Submit" style="left:935.62px;top:715.95px;width:64.48px;height:30.72px"></a>
+<a class="hit" href="../hud/hud.html" title="Cancel" style="left:863.4px;top:715.95px;width:65.39px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-mk-tech-ad0173.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_mktech" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="mk_head" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="mp_full_window" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#040609;"></i>
+    <i style="left:14.4px;top:14.4px;width:781.2px;height:1051.2px;background:#02080c;"></i>
+    <div class="m_glass" style="left:14px;top:14px;width:782px;height:1052px">
+     <i class="glass" style="left:0.4px;top:0.4px;width:781.2px;height:1051.2px;--a:1.05;"></i>
+    </div>
+    <div class="m_glow" style="left:38px;top:30px;width:183px;height:33px">
+     <b class="f1" style="left:0.4px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">BLACK MARKET</b>
+     <b class="f1" style="left:0.4px;top:2px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">BLACK MARKET</b>
+    </div>
+    <svg style="left:751.2px;top:40.8px;" width="16.8" height="16.8"><path d="M1.2 1.2L15.6 15.6M15.6 1.2L1.2 15.6" style="stroke:var(--text);stroke-width:2.4"/></svg>
+    <b class="f1" style="left:704.13px;top:34px;font-size:22px;color:var(--text);">?</b>
+    <i style="left:14.4px;top:84px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:14.4px;top:991.2px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="market_tabs" style="left:259px;top:26px;width:392px;height:46px">
+    <i style="left:211.52px;top:0.4px;width:122.34px;height:45.6px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:211.52px;top:43.6px;width:122.34px;height:2.4px;background:color-mix(in srgb,var(--cyan) 90%,#0000);"></i>
+    <b class="f1" style="left:0.2px;top:11px;font-size:17px;color:var(--text-dim);">Resources</b>
+    <b class="f1" style="left:108.47px;top:11px;font-size:17px;color:var(--text-dim);">Information</b>
+    <b class="f1" style="left:228.32px;top:11px;font-size:17px;color:#ffffff;">Technologies</b>
+    <b class="f1" style="left:355.46px;top:11px;font-size:17px;color:var(--text-dim);">Units</b>
+   </div>
+   <div class="mk_trader" style="left:33px;top:103px;width:288px;height:174px">
+    <div class="m_portrait" style="left:0px;top:0px;width:175px;height:174px">
+     <i style="left:0.6px;top:0.2px;width:173.76px;height:173.76px;background:#000000;"></i>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/m-portrait-8ced43.webp" style="left:0.6px;top:0.2px;width:173.76px;height:173.76px;">
+     <i style="left:0.6px;top:0.2px;width:173.76px;height:173.76px;border:1px solid var(--edge);"></i>
+    </div>
+    <b style="left:195.96px;top:0px;font-size:15px;color:var(--text-faint);">Available funds</b>
+    <b class="f1" style="left:195.96px;top:20px;font-size:26px;color:var(--gold);">852 Cr.</b>
+   </div>
+  </div>
+  <div class="mk_rows" style="left:33px;top:291px;width:358px;height:662px">
+   <div class="mp_card" style="left:0px;top:0px;width:358px;height:662px">
+    <i style="left:0.6px;top:0.36px;width:356.54px;height:661.44px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.6px;top:0.36px;width:356.54px;height:661.44px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/metallurgy-d9adea.webp" style="left:15px;top:13.56px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:13.56px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:21px;font-size:18px;color:var(--text);">Metallurgy</b>
+   <div class="mp_cost_icon" style="left:261px;top:19px;width:12px;height:27px">
+    <b class="f1" style="left:0.4px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:284.71px;top:21px;font-size:18px;color:var(--gold);">250 Cr.</b>
+   <i style="left:7.8px;top:65.16px;width:342.14px;height:52.8px;background:color-mix(in srgb,var(--cyan) 25%,#0000);"></i>
+   <i style="left:7.8px;top:65.16px;width:342.14px;height:52.8px;border:1px solid var(--cyan);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/draw-mktech-ae2729.webp" style="left:15px;top:71.16px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:71.16px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:78px;font-size:18px;color:#ffffff;">Electronics</b>
+   <div class="mp_cost_icon" style="left:261px;top:76px;width:12px;height:27px">
+    <b class="f1" style="left:0.4px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:284.71px;top:78px;font-size:18px;color:var(--gold);">250 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/shockwave-projector-8707bd.webp" style="left:15px;top:128.76px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:128.76px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:136px;font-size:18px;color:var(--text);">Shockwave Projector</b>
+   <div class="mp_cost_icon" style="left:260px;top:134px;width:12px;height:27px">
+    <b class="f1" style="left:0.66px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:283.97px;top:136px;font-size:18px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/automation-a60bfb.webp" style="left:15px;top:186.36px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:186.36px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:194px;font-size:18px;color:var(--text);">Automation</b>
+   <div class="mp_cost_icon" style="left:260px;top:192px;width:12px;height:27px">
+    <b class="f1" style="left:0.66px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:283.97px;top:194px;font-size:18px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/cloning-e7429b.webp" style="left:15px;top:243.96px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:243.96px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:251px;font-size:18px;color:var(--text);">Cloning</b>
+   <div class="mp_cost_icon" style="left:260px;top:249px;width:12px;height:27px">
+    <b class="f1" style="left:0.66px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:283.97px;top:251px;font-size:18px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/surface-to-air-missiles-282fd2.webp" style="left:15px;top:301.56px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:301.56px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:309px;font-size:18px;color:var(--text);">Surface to Air Missiles</b>
+   <div class="mp_cost_icon" style="left:260px;top:307px;width:12px;height:27px">
+    <b class="f1" style="left:0.66px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:283.97px;top:309px;font-size:18px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/synthetic-fertilizer-421e9e.webp" style="left:15px;top:359.16px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:359.16px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:366px;font-size:18px;color:var(--text);">Synthetic Fertilizer</b>
+   <div class="mp_cost_icon" style="left:260px;top:364px;width:12px;height:27px">
+    <b class="f1" style="left:0.66px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:283.97px;top:366px;font-size:18px;color:var(--gold);">500 Cr.</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hoverway-c77f73.webp" style="left:15px;top:416.76px;width:40.8px;height:40.8px;">
+   <i style="left:15px;top:416.76px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:70.2px;top:424px;font-size:18px;color:var(--text);">Hoverway</b>
+   <div class="mp_cost_icon" style="left:260px;top:422px;width:12px;height:27px">
+    <b class="f1" style="left:0.66px;top:0px;font-size:21px;color:var(--gold);">$</b>
+   </div>
+   <b class="f1" style="left:283.97px;top:424px;font-size:18px;color:var(--gold);">500 Cr.</b>
+  </div>
+  <div class="mp_card" style="left:409px;top:291px;width:368px;height:662px">
+   <i style="left:0.34px;top:0.36px;width:367.06px;height:661.44px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.34px;top:0.36px;width:367.06px;height:661.44px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-mktech-ae2729.webp" style="left:430.94px;top:312.96px;width:165.18px;height:165.18px;">
+  <i style="left:430.94px;top:312.96px;width:165.18px;height:165.18px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:617.72px;top:313px;font-size:26px;color:#ffffff;">Electronics</b>
+  <i style="left:617.72px;top:356.16px;width:78px;height:28.8px;background:var(--steel-2);border-radius:14.4px;"></i>
+  <b class="f1" style="left:628.52px;top:360px;font-size:14px;color:var(--text-dim);">Level One</b>
+  <div class="mk_line" style="left:617px;top:397px;width:138px;height:23px">
+   <b style="left:0.72px;top:1px;font-size:17px;color:var(--text-dim);">Research cost</b>
+   <b class="f1" style="left:119.35px;top:0px;font-size:18px;color:var(--text);">50</b>
+  </div>
+  <div class="mp_section" style="left:617px;top:438px;width:70px;height:18px">
+   <b class="f1" style="left:0.72px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">REQUIRES</b>
+  </div>
+  <b style="left:617.72px;top:464px;font-size:17px;color:var(--text-faint);">Nothing</b>
+  <div class="mp_section" style="left:617px;top:503px;width:75px;height:18px">
+   <b class="f1" style="left:0.72px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">GIVES YOU</b>
+  </div>
+  <div class="m_wrap" style="left:617px;top:529px;width:109px;height:22px">
+   <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--green);">Electronic Parts</b>
+  </div>
+  <div class="m_wrap" style="left:617px;top:553px;width:133px;height:94px">
+   <b class="f1" style="left:0.72px;top:0px;font-size:17px;color:var(--green);">Lets you build</b>
+   <b class="f1" style="left:0.72px;top:24px;font-size:17px;color:var(--green);">Scout and</b>
+   <b class="f1" style="left:0.72px;top:48px;font-size:17px;color:var(--green);">Command Corps in</b>
+   <b class="f1" style="left:0.72px;top:72px;font-size:17px;color:var(--green);">a City Center.</b>
+  </div>
+  <div class="m_wrap" style="left:430px;top:670px;width:318px;height:118px">
+   <b style="left:0.94px;top:0px;font-size:17px;color:var(--text-dim);">Once you have achieved Electronics, your</b>
+   <b style="left:0.94px;top:24px;font-size:17px;color:var(--text-dim);">Universities, Tech Labs, and Collective Tech</b>
+   <b style="left:0.94px;top:48px;font-size:17px;color:var(--text-dim);">Labs are able to manufacture electronic parts.</b>
+   <b style="left:0.94px;top:72px;font-size:17px;color:var(--text-dim);">Also both Command Corps and Scouts cannot</b>
+   <b style="left:0.94px;top:96px;font-size:17px;color:var(--text-dim);">be made without this resource.</b>
+  </div>
+  <div class="mk_foot" style="left:584px;top:1006px;width:193px;height:44px">
+   <div class="m_button" style="left:101px;top:0px;width:92px;height:44px">
+    <i style="left:0.72px;top:0.8px;width:90.68px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+     <i style="left:0.72px;top:0.8px;width:3.6px;height:43.2px;background:var(--green);"></i>
+    </div>
+    <b class="f1" style="left:17.52px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">SUBMIT</b>
+   </div>
+   <div class="m_button" style="left:0px;top:0px;width:93px;height:44px">
+    <i style="left:0.16px;top:0.8px;width:91.96px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+    <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+     <i style="left:0.16px;top:0.8px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:16.96px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">CANCEL</b>
+   </div>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:738px;top:27.6px;width:43.2px;height:43.2px"></a>
+<a class="hit" title="Help" style="left:687.6px;top:27.6px;width:43.2px;height:43.2px"></a>
+<a class="hit" href="../market/market-page.html" title="Resources" style="left:242.4px;top:26.4px;width:103.47px;height:45.6px"></a>
+<a class="hit" title="Information" style="left:350.67px;top:26.4px;width:115.05px;height:45.6px"></a>
+<a class="hit" href="../blackmarket/mk-units.html" title="Units" style="left:597.66px;top:26.4px;width:68.76px;height:45.6px"></a>
+<a class="hit" title="Metallurgy" style="left:40.8px;top:298.56px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Shockwave Projector" style="left:40.8px;top:413.76px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Automation" style="left:40.8px;top:471.36px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Cloning" style="left:40.8px;top:528.96px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Surface to Air Missiles" style="left:40.8px;top:586.56px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Synthetic Fertilizer" style="left:40.8px;top:644.16px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Hoverway" style="left:40.8px;top:701.76px;width:342.14px;height:52.8px"></a>
+<a class="hit" title="Submit" style="left:685.72px;top:1006.8px;width:90.68px;height:43.2px"></a>
+<a class="hit" href="../hud/hud.html" title="Cancel" style="left:584.16px;top:1006.8px;width:91.96px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

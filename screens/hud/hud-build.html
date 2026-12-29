@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="hud/hud-build">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-build-39f786.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_build" style="left:830px;top:68px;width:760px;height:822px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:760px;height:822px">
+   <i style="left:0px;top:0px;width:760px;height:822px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:760px;height:822px">
+    <i class="glass" style="left:0px;top:0px;width:760px;height:822px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/build-26ff27.webp" style="left:14px;top:15.58px;width:34px;height:26.84px;">
+   <div class="m_glow" style="left:58px;top:9px;width:303px;height:25px">
+    <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NEW CONSTRUCTION SELECTION</b>
+   </div>
+   <svg style="left:726px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+   <b class="f1" style="left:691.01px;top:17px;font-size:17px;color:var(--text);">?</b>
+   <i style="left:0px;top:58px;width:760px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:16px;top:81px;width:18px;height:18px;background:var(--steel-1);"></i>
+  <i style="left:16px;top:81px;width:18px;height:18px;border:1px solid var(--cyan);"></i>
+  <svg style="left:19.32px;top:85.4px;" width="11.72" height="9.56"><path d="M1 5.14L4.42 8.56M4.42 8.56L10.72 1" style="stroke:var(--cyan);stroke-width:2"/></svg>
+  <b style="left:44px;top:80px;font-size:14px;color:var(--text);">Only what can be built now</b>
+  <div class="draw_build_rows" style="left:16px;top:115px;width:356px;height:629px">
+   <i style="left:346px;top:0px;width:10px;height:629px;background:var(--steel-1);"></i>
+   <i style="left:346px;top:0px;width:10px;height:622.08px;background:color-mix(in srgb,var(--text-dim) 80%,#0000);"></i>
+   <i style="left:0px;top:0px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/housing-2b6ab8.webp" style="left:6px;top:5.7px;width:78px;height:48.59px;">
+   <b class="f1" style="left:96px;top:18px;font-size:16px;color:#ffffff;">Housing</b>
+   <i style="left:0px;top:64px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/farm-bd8fe0.webp" style="left:6px;top:73.35px;width:78px;height:41.29px;">
+   <b class="f1" style="left:96px;top:82px;font-size:16px;color:var(--text);">Farm</b>
+   <i style="left:0px;top:128px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/surface-mine-343c8c.webp" style="left:10px;top:132px;width:70px;height:52px;">
+   <b class="f1" style="left:96px;top:146px;font-size:16px;color:var(--text);">Surface Mine</b>
+   <i style="left:0px;top:192px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/nuclear-plant-d6c091.webp" style="left:13.39px;top:196px;width:63.22px;height:52px;">
+   <b class="f1" style="left:96px;top:210px;font-size:16px;color:var(--text);">Nuclear Plant</b>
+   <i style="left:0px;top:256px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/factory-579b86.webp" style="left:6.28px;top:260px;width:77.45px;height:52px;">
+   <b class="f1" style="left:96px;top:274px;font-size:16px;color:var(--text);">Factory</b>
+   <i style="left:0px;top:320px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/university-7a7524.webp" style="left:10.66px;top:324px;width:68.68px;height:52px;">
+   <b class="f1" style="left:96px;top:338px;font-size:16px;color:var(--text);">University</b>
+   <i style="left:0px;top:384px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/cultural-center-88f2df.webp" style="left:11.42px;top:388px;width:67.17px;height:52px;">
+   <b class="f1" style="left:96px;top:402px;font-size:16px;color:var(--text);">Cultural Center</b>
+   <i style="left:0px;top:448px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/shipyard-66e9f8.webp" style="left:6px;top:454.1px;width:78px;height:47.81px;">
+   <b class="f1" style="left:96px;top:466px;font-size:16px;color:var(--text);">Shipyard</b>
+   <i style="left:0px;top:512px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/airport-aee08c.webp" style="left:6.8px;top:516px;width:76.41px;height:52px;">
+   <b class="f1" style="left:96px;top:530px;font-size:16px;color:var(--text);">Airport</b>
+   <i style="left:0px;top:576px;width:338px;height:60px;background:color-mix(in srgb,var(--cyan) 4%,#0000);clip-path:inset(0px 0px 7px 0px);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/laser-defense-8142d8.webp" style="left:17.68px;top:580px;width:54.64px;height:52px;clip-path:inset(0px 0px 3px 0px);">
+   <b class="f1" style="left:96px;top:594px;font-size:16px;color:var(--text);">Laser Defense</b>
+  </div>
+  <div class="mp_card" style="left:388px;top:75px;width:356px;height:669px">
+   <i style="left:0px;top:0px;width:356px;height:669px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:356px;height:669px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b class="f1" style="left:404px;top:89px;font-size:22px;color:#ffffff;">Housing</b>
+  <b style="left:404px;top:123px;font-size:14px;color:var(--text-dim);">Upkeep: None</b>
+  <div class="mp_section" style="left:404px;top:153px;width:118px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">REQUIRED TO BUILD</b>
+  </div>
+  <div class="nc_cost" style="left:407px;top:170px;width:58px;height:25px">
+   <div class="mp_cost_icon" style="left:0px;top:0px;width:10px;height:25px">
+    <b class="f1" style="left:0.08px;top:0px;font-size:19px;color:var(--gold);">$</b>
+   </div>
+   <b style="left:23px;top:5px;font-size:15px;color:var(--text);">50 Cr.</b>
+  </div>
+  <div class="nc_cost" style="left:409px;top:199px;width:72px;height:20px">
+   <i style="left:0px;top:7px;width:6px;height:6px;background:var(--green);border-radius:3px;"></i>
+   <b style="left:21px;top:0px;font-size:15px;color:var(--text);">10 Labor</b>
+  </div>
+  <div class="nc_cost" style="left:402px;top:223px;width:124px;height:20px">
+   <div class="mp_cost_icon" style="left:0px;top:1px;width:20px;height:16px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:0px;top:0.92px;width:20px;height:14.17px;">
+   </div>
+   <b style="left:28px;top:0px;font-size:15px;color:var(--text);">10 tons of wood</b>
+  </div>
+  <div class="mp_section" style="left:404px;top:257px;width:63px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">PRODUCES</b>
+  </div>
+  <b class="f1" style="left:404px;top:279px;font-size:15px;color:var(--green);">Idle Colonists</b>
+  <div class="mp_section" style="left:404px;top:313px;width:93px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">WHAT IT IS FOR</b>
+  </div>
+  <div class="about_wrap" style="left:404px;top:335px;width:321px;height:94px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--text-dim);">Housing increases your population. The more empty</b>
+   <b style="left:0px;top:19px;font-size:14px;color:var(--text-dim);">houses you have the faster your population will grow.</b>
+   <b style="left:0px;top:38px;font-size:14px;color:var(--text-dim);">Colonists eventually upgrade Housing to an Apartment</b>
+   <b style="left:0px;top:57px;font-size:14px;color:var(--text-dim);">Complex. Housing supports up to 500 colonists (5 icons).</b>
+   <b style="left:0px;top:76px;font-size:14px;color:var(--text-dim);">These buildings take up one square in the Territory View.</b>
+  </div>
+  <i style="left:0px;top:760px;width:760px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b style="left:16px;top:782px;font-size:13px;color:var(--text-faint);">Double-click a building to place it</b>
+  <div class="m_button" style="left:668px;top:773px;width:76px;height:36px">
+   <i style="left:0.29px;top:0px;width:75.71px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.29px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.29px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">ACCEPT</b>
+  </div>
+  <div class="m_button" style="left:583px;top:773px;width:78px;height:36px">
+   <i style="left:0.66px;top:0px;width:76.63px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0.66px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.66px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud-settlement.html" title="Close" style="left:1546px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:1508px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="All or Producable" style="left:846px;top:143px;width:356px;height:30px"></a>
+<a class="hit" title="Slider" style="left:1186px;top:183px;width:22px;height:629px"></a>
+<a class="hit" title="Housing" style="left:846px;top:183px;width:338px;height:60px"></a>
+<a class="hit" title="Farm" style="left:846px;top:247px;width:338px;height:60px"></a>
+<a class="hit" title="Surface Mine" style="left:846px;top:311px;width:338px;height:60px"></a>
+<a class="hit" title="Nuclear Plant" style="left:846px;top:375px;width:338px;height:60px"></a>
+<a class="hit" title="Factory" style="left:846px;top:439px;width:338px;height:60px"></a>
+<a class="hit" title="University" style="left:846px;top:503px;width:338px;height:60px"></a>
+<a class="hit" title="Cultural Center" style="left:846px;top:567px;width:338px;height:60px"></a>
+<a class="hit" title="Shipyard" style="left:846px;top:631px;width:338px;height:60px"></a>
+<a class="hit" title="Airport" style="left:846px;top:695px;width:338px;height:60px"></a>
+<a class="hit" title="Laser Defense" style="left:846px;top:759px;width:338px;height:53px"></a>
+<a class="hit" href="../siteyield/moved.html" title="Accept" style="left:1498.29px;top:841px;width:75.71px;height:36px"></a>
+<a class="hit" href="../hud/hud-settlement.html" title="Cancel" style="left:1413.66px;top:841px;width:76.63px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-build-2b73bd.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_build" style="left:366px;top:105px;width:650px;height:655px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:650px;height:655px">
+   <i style="left:0.93px;top:0.81px;width:648.53px;height:653.65px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:650px;height:655px">
+    <i class="glass" style="left:0.93px;top:0.81px;width:648.53px;height:653.65px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/build-26ff27.webp" style="left:12.88px;top:14.11px;width:29.01px;height:22.91px;">
+   <div class="m_glow" style="left:50px;top:8px;width:256px;height:21px">
+    <b class="f1" style="left:0.43px;top:0px;font-size:16px;color:#ffffff;letter-spacing:1.95px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NEW CONSTRUCTION SELECTION</b>
+   </div>
+   <svg style="left:620.45px;top:19.58px;" width="11.95" height="11.95"><path d="M0.86 0.86L11.1 11.1M11.1 0.86L0.86 11.1" style="stroke:var(--text);stroke-width:1.71"/></svg>
+   <b class="f1" style="left:590.6px;top:15px;font-size:15px;color:var(--text);">?</b>
+   <i style="left:0.93px;top:50.31px;width:648.53px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:14.59px;top:70.08px;width:15.36px;height:15.36px;background:var(--steel-1);"></i>
+  <i style="left:14.59px;top:70.08px;width:15.36px;height:15.36px;border:1px solid var(--cyan);"></i>
+  <svg style="left:17.41px;top:73.84px;" width="10.01" height="8.16"><path d="M0.86 4.38L3.78 7.3M3.78 7.3L9.16 0.85" style="stroke:var(--cyan);stroke-width:1.71"/></svg>
+  <b style="left:38.48px;top:69px;font-size:12px;color:var(--text);">Only what can be built now</b>
+  <div class="draw_build_rows" style="left:14px;top:99px;width:305px;height:489px">
+   <i style="left:295.84px;top:0.09px;width:8.53px;height:488.81px;background:var(--steel-1);"></i>
+   <i style="left:295.84px;top:0.09px;width:8.53px;height:440.26px;background:color-mix(in srgb,var(--text-dim) 80%,#0000);"></i>
+   <i style="left:0.59px;top:0.09px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/housing-2b6ab8.webp" style="left:5.71px;top:4.96px;width:66.56px;height:41.46px;">
+   <b class="f1" style="left:82.51px;top:16px;font-size:14px;color:#ffffff;">Housing</b>
+   <i style="left:0.59px;top:54.71px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/farm-bd8fe0.webp" style="left:5.71px;top:62.69px;width:66.56px;height:35.24px;">
+   <b class="f1" style="left:82.51px;top:71px;font-size:14px;color:var(--text);">Farm</b>
+   <i style="left:0.59px;top:109.32px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/surface-mine-343c8c.webp" style="left:9.12px;top:112.73px;width:59.73px;height:44.37px;">
+   <b class="f1" style="left:82.51px;top:125px;font-size:14px;color:var(--text);">Surface Mine</b>
+   <i style="left:0.59px;top:163.93px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/nuclear-plant-d6c091.webp" style="left:12.01px;top:167.35px;width:53.94px;height:44.37px;">
+   <b class="f1" style="left:82.51px;top:180px;font-size:14px;color:var(--text);">Nuclear Plant</b>
+   <i style="left:0.59px;top:218.55px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/factory-579b86.webp" style="left:5.94px;top:221.96px;width:66.09px;height:44.37px;">
+   <b class="f1" style="left:82.51px;top:234px;font-size:14px;color:var(--text);">Factory</b>
+   <i style="left:0.59px;top:273.16px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/university-7a7524.webp" style="left:9.68px;top:276.57px;width:58.61px;height:44.37px;">
+   <b class="f1" style="left:82.51px;top:289px;font-size:14px;color:var(--text);">University</b>
+   <i style="left:0.59px;top:327.77px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/cultural-center-88f2df.webp" style="left:10.33px;top:331.19px;width:57.32px;height:44.37px;">
+   <b class="f1" style="left:82.51px;top:344px;font-size:14px;color:var(--text);">Cultural Center</b>
+   <i style="left:0.59px;top:382.39px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/shipyard-66e9f8.webp" style="left:5.71px;top:387.59px;width:66.56px;height:40.79px;">
+   <b class="f1" style="left:82.51px;top:398px;font-size:14px;color:var(--text);">Shipyard</b>
+   <i style="left:0.59px;top:437px;width:288.43px;height:51.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/airport-aee08c.webp" style="left:6.39px;top:440.41px;width:65.2px;height:44.37px;">
+   <b class="f1" style="left:82.51px;top:453px;font-size:14px;color:var(--text);">Airport</b>
+  </div>
+  <div class="mp_card" style="left:332px;top:64px;width:304px;height:524px">
+   <i style="left:0.03px;top:0.96px;width:303.79px;height:522.95px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.03px;top:0.96px;width:303.79px;height:522.95px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b class="f1" style="left:345.68px;top:77px;font-size:19px;color:#ffffff;">Housing</b>
+  <b style="left:345.68px;top:106px;font-size:12px;color:var(--text-dim);">Upkeep: None</b>
+  <div class="mp_section" style="left:345px;top:132px;width:99px;height:13px">
+   <b class="f1" style="left:0.68px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">REQUIRED TO BUILD</b>
+  </div>
+  <div class="nc_cost" style="left:348px;top:146px;width:48px;height:21px">
+   <div class="mp_cost_icon" style="left:0px;top:0px;width:9px;height:21px">
+    <b class="f1" style="left:0.31px;top:0px;font-size:16px;color:var(--gold);">$</b>
+   </div>
+   <b style="left:19.87px;top:4px;font-size:12px;color:var(--text);">50 Cr.</b>
+  </div>
+  <div class="nc_cost" style="left:349px;top:171px;width:60px;height:16px">
+   <i style="left:0.95px;top:5.75px;width:5.12px;height:5.12px;background:var(--green);border-radius:2.56px;"></i>
+   <b style="left:18.87px;top:0px;font-size:12px;color:var(--text);">10 Labor</b>
+  </div>
+  <div class="nc_cost" style="left:343px;top:191px;width:102px;height:16px">
+   <div class="mp_cost_icon" style="left:0px;top:1px;width:19px;height:13px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:0.97px;top:0.89px;width:17.07px;height:12.09px;">
+   </div>
+   <b style="left:24.87px;top:0px;font-size:12px;color:var(--text);">10 tons of wood</b>
+  </div>
+  <div class="mp_section" style="left:345px;top:221px;width:54px;height:13px">
+   <b class="f1" style="left:0.68px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">PRODUCES</b>
+  </div>
+  <b class="f1" style="left:345.68px;top:239px;font-size:12px;color:var(--green);">Idle Colonists</b>
+  <div class="mp_section" style="left:345px;top:268px;width:79px;height:13px">
+   <b class="f1" style="left:0.68px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">WHAT IT IS FOR</b>
+  </div>
+  <div class="about_wrap" style="left:345px;top:287px;width:276px;height:81px">
+   <b style="left:0.68px;top:0px;font-size:12px;color:var(--text-dim);">Housing increases your population. The more empty</b>
+   <b style="left:0.68px;top:16px;font-size:12px;color:var(--text-dim);">houses you have the faster your population will grow.</b>
+   <b style="left:0.68px;top:32px;font-size:12px;color:var(--text-dim);">Colonists eventually upgrade Housing to an Apartment</b>
+   <b style="left:0.68px;top:49px;font-size:12px;color:var(--text-dim);">Complex. Housing supports up to 500 colonists (5 icons).</b>
+   <b style="left:0.68px;top:65px;font-size:12px;color:var(--text-dim);">These buildings take up one square in the Territory View.</b>
+  </div>
+  <i style="left:0.93px;top:601.56px;width:648.53px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b style="left:14.59px;top:621px;font-size:11px;color:var(--text-faint);">Double-click a building to place it</b>
+  <div class="m_button" style="left:571px;top:612px;width:65px;height:32px">
+   <i style="left:0.21px;top:0.65px;width:64.61px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.21px;top:0.65px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.15px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">ACCEPT</b>
+  </div>
+  <div class="m_button" style="left:498px;top:612px;width:67px;height:32px">
+   <i style="left:0.99px;top:0.65px;width:65.39px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.99px;top:0.65px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.93px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud-settlement.html" title="Close" style="left:977.92px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:945.49px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="All or Producable" style="left:380.59px;top:169.96px;width:303.79px;height:25.6px"></a>
+<a class="hit" title="Slider" style="left:670.72px;top:204.09px;width:18.77px;height:488.81px"></a>
+<a class="hit" title="Housing" style="left:380.59px;top:204.09px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Farm" style="left:380.59px;top:258.71px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Surface Mine" style="left:380.59px;top:313.32px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Nuclear Plant" style="left:380.59px;top:367.93px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Factory" style="left:380.59px;top:422.55px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="University" style="left:380.59px;top:477.16px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Cultural Center" style="left:380.59px;top:531.77px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Shipyard" style="left:380.59px;top:586.39px;width:288.43px;height:51.2px"></a>
+<a class="hit" title="Airport" style="left:380.59px;top:641px;width:288.43px;height:51.2px"></a>
+<a class="hit" href="../siteyield/moved.html" title="Accept" style="left:937.21px;top:717.65px;width:64.61px;height:30.72px"></a>
+<a class="hit" href="../hud/hud-settlement.html" title="Cancel" style="left:864.99px;top:717.65px;width:65.39px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-build-bb9b9b.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_build" style="left:12px;top:324px;width:786px;height:744px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:786px;height:744px">
+   <i style="left:0px;top:0px;width:786px;height:744px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:786px;height:744px">
+    <i class="glass" style="left:0px;top:0px;width:786px;height:744px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/build-26ff27.webp" style="left:16.8px;top:18.69px;width:40.8px;height:32.21px;">
+   <div class="m_glow" style="left:69px;top:9px;width:366px;height:32px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:23px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.74px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 3px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NEW CONSTRUCTION SELECTION</b>
+    <b class="f1" style="left:0.6px;top:2px;font-size:23px;color:#ffffff;letter-spacing:2.74px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">NEW CONSTRUCTION SELECTION</b>
+   </div>
+   <svg style="left:745.2px;top:26.4px;" width="16.8" height="16.8"><path d="M1.2 1.2L15.6 15.6M15.6 1.2L1.2 15.6" style="stroke:var(--text);stroke-width:2.4"/></svg>
+   <b class="f1" style="left:703.22px;top:20px;font-size:20px;color:var(--text);">?</b>
+   <i style="left:0px;top:69.6px;width:786px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:19.2px;top:97px;width:21.6px;height:21.6px;background:var(--steel-1);"></i>
+  <i style="left:19.2px;top:97px;width:21.6px;height:21.6px;border:1px solid var(--cyan);"></i>
+  <svg style="left:23.18px;top:102.28px;" width="14.07" height="11.47"><path d="M1.2 6.17L5.31 10.27M5.31 10.27L12.87 1.2" style="stroke:var(--cyan);stroke-width:2.4"/></svg>
+  <b style="left:52.8px;top:96px;font-size:17px;color:var(--text);">Only what can be built now</b>
+  <div class="draw_build_rows" style="left:19px;top:137px;width:365px;height:514px">
+   <i style="left:352.4px;top:0.8px;width:12px;height:512.6px;background:var(--steel-1);"></i>
+   <i style="left:352.4px;top:0.8px;width:12px;height:344.29px;background:color-mix(in srgb,var(--text-dim) 80%,#0000);"></i>
+   <i style="left:0.2px;top:0.8px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/housing-2b6ab8.webp" style="left:7.4px;top:7.65px;width:93.6px;height:58.31px;">
+   <b class="f1" style="left:115.4px;top:23px;font-size:19px;color:#ffffff;">Housing</b>
+   <i style="left:0.2px;top:77.6px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/farm-bd8fe0.webp" style="left:7.4px;top:88.82px;width:93.6px;height:49.55px;">
+   <b class="f1" style="left:115.4px;top:100px;font-size:19px;color:var(--text);">Farm</b>
+   <i style="left:0.2px;top:154.4px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/surface-mine-343c8c.webp" style="left:12.2px;top:159.2px;width:84px;height:62.4px;">
+   <b class="f1" style="left:115.4px;top:176px;font-size:19px;color:var(--text);">Surface Mine</b>
+   <i style="left:0.2px;top:231.2px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/nuclear-plant-d6c091.webp" style="left:16.27px;top:236px;width:75.86px;height:62.4px;">
+   <b class="f1" style="left:115.4px;top:253px;font-size:19px;color:var(--text);">Nuclear Plant</b>
+   <i style="left:0.2px;top:308px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/factory-579b86.webp" style="left:7.73px;top:312.8px;width:92.94px;height:62.4px;">
+   <b class="f1" style="left:115.4px;top:330px;font-size:19px;color:var(--text);">Factory</b>
+   <i style="left:0.2px;top:384.8px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/university-7a7524.webp" style="left:12.99px;top:389.6px;width:82.42px;height:62.4px;">
+   <b class="f1" style="left:115.4px;top:407px;font-size:19px;color:var(--text);">University</b>
+   <i style="left:0.2px;top:461.6px;width:342.6px;height:72px;background:color-mix(in srgb,var(--cyan) 4%,#0000);clip-path:inset(0px 0px 20.6px 0px);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/cultural-center-88f2df.webp" style="left:13.9px;top:466.4px;width:80.6px;height:62.4px;clip-path:inset(0px 0px 15.8px 0px);">
+   <b class="f1" style="left:115.4px;top:484px;font-size:19px;color:var(--text);">Cultural Center</b>
+  </div>
+  <div class="mp_card" style="left:402px;top:89px;width:365px;height:562px">
+   <i style="left:0.6px;top:0.8px;width:364.2px;height:560.6px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.6px;top:0.8px;width:364.2px;height:560.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b class="f1" style="left:421.8px;top:107px;font-size:26px;color:#ffffff;">Housing</b>
+  <b style="left:421.8px;top:147px;font-size:16px;color:var(--text-dim);">Upkeep: None</b>
+  <div class="mp_section" style="left:421px;top:183px;width:139px;height:18px">
+   <b class="f1" style="left:0.8px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">REQUIRED TO BUILD</b>
+  </div>
+  <div class="nc_cost" style="left:425px;top:205px;width:68px;height:30px">
+   <div class="mp_cost_icon" style="left:0px;top:0px;width:13px;height:30px">
+    <b class="f1" style="left:0.49px;top:0px;font-size:23px;color:var(--gold);">$</b>
+   </div>
+   <b style="left:28px;top:5px;font-size:17px;color:var(--text);">50 Cr.</b>
+  </div>
+  <div class="nc_cost" style="left:427px;top:238px;width:84px;height:22px">
+   <i style="left:0.8px;top:9px;width:7.2px;height:7.2px;background:var(--green);border-radius:3.6px;"></i>
+   <b style="left:26px;top:0px;font-size:17px;color:var(--text);">10 Labor</b>
+  </div>
+  <div class="nc_cost" style="left:419px;top:267px;width:143px;height:22px">
+   <div class="mp_cost_icon" style="left:0px;top:2px;width:25px;height:18px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:0.4px;top:0.7px;width:24px;height:17px;">
+   </div>
+   <b style="left:34px;top:0px;font-size:17px;color:var(--text);">10 tons of wood</b>
+  </div>
+  <div class="mp_section" style="left:421px;top:308px;width:75px;height:18px">
+   <b class="f1" style="left:0.8px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">PRODUCES</b>
+  </div>
+  <b class="f1" style="left:421.8px;top:334px;font-size:17px;color:var(--green);">Idle Colonists</b>
+  <div class="mp_section" style="left:421px;top:375px;width:110px;height:18px">
+   <b class="f1" style="left:0.8px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">WHAT IT IS FOR</b>
+  </div>
+  <div class="about_wrap" style="left:421px;top:402px;width:302px;height:157px">
+   <b style="left:0.8px;top:0px;font-size:16px;color:var(--text-dim);">Housing increases your population. The more</b>
+   <b style="left:0.8px;top:22px;font-size:16px;color:var(--text-dim);">empty houses you have the faster your</b>
+   <b style="left:0.8px;top:45px;font-size:16px;color:var(--text-dim);">population will grow. Colonists eventually</b>
+   <b style="left:0.8px;top:68px;font-size:16px;color:var(--text-dim);">upgrade Housing to an Apartment Complex.</b>
+   <b style="left:0.8px;top:91px;font-size:16px;color:var(--text-dim);">Housing supports up to 500 colonists (5 icons).</b>
+   <b style="left:0.8px;top:114px;font-size:16px;color:var(--text-dim);">These buildings take up one square in the</b>
+   <b style="left:0.8px;top:136px;font-size:16px;color:var(--text-dim);">Territory View.</b>
+  </div>
+  <i style="left:0px;top:669.6px;width:786px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b style="left:19.2px;top:696px;font-size:15px;color:var(--text-faint);">Double-click a building to place it</b>
+  <div class="m_button" style="left:675px;top:685px;width:92px;height:44px">
+   <i style="left:0.95px;top:0.2px;width:90.85px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.95px;top:0.2px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:17.75px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">ACCEPT</b>
+  </div>
+  <div class="m_button" style="left:574px;top:685px;width:93px;height:44px">
+   <i style="left:0.39px;top:0.2px;width:91.96px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.39px;top:0.2px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.19px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud-settlement.html" title="Close" style="left:745.2px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:699.6px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="All or Producable" style="left:31.2px;top:413.8px;width:364.2px;height:36px"></a>
+<a class="hit" title="Slider" style="left:376.2px;top:461.8px;width:26.4px;height:512.6px"></a>
+<a class="hit" title="Housing" style="left:31.2px;top:461.8px;width:342.6px;height:72px"></a>
+<a class="hit" title="Farm" style="left:31.2px;top:538.6px;width:342.6px;height:72px"></a>
+<a class="hit" title="Surface Mine" style="left:31.2px;top:615.4px;width:342.6px;height:72px"></a>
+<a class="hit" title="Nuclear Plant" style="left:31.2px;top:692.2px;width:342.6px;height:72px"></a>
+<a class="hit" title="Factory" style="left:31.2px;top:769px;width:342.6px;height:72px"></a>
+<a class="hit" title="University" style="left:31.2px;top:845.8px;width:342.6px;height:72px"></a>
+<a class="hit" title="Cultural Center" style="left:31.2px;top:922.6px;width:342.6px;height:51.8px"></a>
+<a class="hit" href="../siteyield/moved.html" title="Accept" style="left:687.95px;top:1009.2px;width:90.85px;height:43.2px"></a>
+<a class="hit" href="../hud/hud-settlement.html" title="Cancel" style="left:586.39px;top:1009.2px;width:91.96px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

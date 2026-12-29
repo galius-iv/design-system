@@ -1,438 +1,113 @@
-/* Components: the parts every surface builds with (the game's windows, a website, a
-   document). Each is a class; its variants are a second class (.btn.primary). Sizes are
-   in --u, colours are tokens (css/tokens.css). The docs page (index.html) shows each one. */
+/* Components to build with: ordinary HTML and CSS that comes out as the game's own drawing does.
+   Every number is one the game's C code draws with (the Tactical look), read off components/,
+   which are cut from the game itself. When the two differ, components/ is right.
+   Sizes are the game's u, --u: 1px on a page. Needs tokens.css and fonts.css. */
+.ds { font: 400 calc(15 * var(--u))/1.276 var(--font); color: var(--text); font-kerning: none; text-rendering: geometricPrecision; }
+.ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
+.ds button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
 
-/* ------------------------------------------------------------------ panel
-   A dark steel panel with a lit top edge. .solid opaque, .riveted the original's rivets
-   in the top corners. Inside: .panel-head (title, then .grow, then the tools),
-   .panel-body, .panel-foot (the extra actions at the left, Cancel then the main action
-   at the right). */
-.panel {
-  position: relative;
-  background: var(--panel);
-  backdrop-filter: blur(calc(6 * var(--u))) saturate(1.1);
-  border: 1px solid var(--edge);
-  border-top-color: var(--edge-hi);
-  border-radius: var(--r);
-  box-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.45),
-              inset 0 1px 0 rgba(255,255,255,.04);
-}
-.panel.solid { background: var(--panel-solid); backdrop-filter: none; }
-.panel.riveted::before, .panel.riveted::after {
-  content: ""; position: absolute; top: calc(5 * var(--u));
-  width: calc(4 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #c4ccd6, var(--rivet) 45%, #3b4450);
-  opacity: .7;
-}
-.panel.riveted::before { left: calc(5 * var(--u)); }
-.panel.riveted::after { right: calc(5 * var(--u)); }
-
-.panel-head {
-  display: flex; align-items: center; gap: var(--gap);
-  padding: calc(9 * var(--u)) var(--pad);
-  border-bottom: 1px solid var(--edge);
-  font-size: calc(20 * var(--u)); font-weight: 600; letter-spacing: .02em;
-}
-.panel-head .sub { font-size: var(--fs-s); color: var(--text-dim); font-weight: 400; }
-.panel-head .grow { flex: 1; }
-/* a window's corner: Help (?) then close (x), always last in the head. play/shell.js
-   draws them from <div class="panel-head" data-help="Help" data-close="Done">; elsewhere
-   write two .btn.ghost with these classes. */
-.panel-head .win-help, .panel-head .win-close { flex: none; width: calc(34 * var(--u)); height: calc(34 * var(--u)); min-height: 0; padding: 0; justify-content: center;
-  background: transparent; border-color: transparent; }
-.panel-head .win-help .gi, .panel-head .win-close .gi { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
-.panel-head .win-help:hover { background: var(--steel-2); }
-.panel-head .win-close:hover { background: var(--steel-2); }
-.panel-head .win-close { margin-right: calc(-4 * var(--u)); }
-.panel-body { padding: var(--pad); }
-.panel-foot {
-  display: flex; gap: var(--gap); justify-content: flex-end; align-items: center;
-  padding: calc(9 * var(--u)) var(--pad); border-top: 1px solid var(--edge);
+/* m_glass: a dark teal pane, a scan line every 3u, the edge and a brighter line along the top.
+   --a: its fill's strength (m_glass's alpha) */
+.glass {
+  border: max(1px, var(--u, 1px)) solid color-mix(in srgb, var(--cyan) 28%, transparent);
+  background:
+    linear-gradient(color-mix(in srgb, var(--cyan) 50%, transparent) 0 0) 0 0 / 100% max(1px, var(--u, 1px)) no-repeat padding-box,
+    repeating-linear-gradient(color-mix(in srgb, var(--cyan) 3.5%, transparent) 0 max(1px, var(--u, 1px)), transparent max(1px, var(--u, 1px)) calc(3 * var(--u, 1px))) border-box,
+    linear-gradient(to bottom right, color-mix(in srgb, var(--tactical-glass-hi) calc(var(--a, 1) * 90%), transparent), color-mix(in srgb, #041319 calc(var(--a, 1) * 91%), transparent), color-mix(in srgb, var(--tactical-glass-lo) calc(var(--a, 1) * 92%), transparent)) border-box;
 }
 
-/* a small uppercase heading inside a panel */
-.section-title {
-  font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em;
-  color: var(--text-faint); margin: calc(10 * var(--u)) 0 calc(5 * var(--u));
+/* what the pointer does to every control (modern_motion.c mo_overlay): a wash and an edge under
+   it, a halo 2u outside; held down, darker with the edge in the accent */
+.btn, .menu-item, .head-btn, .check, .field, .dd, .seg > *, .stepper > button, .tabs > *, .pages > * { position: relative; }
+.btn::after, .menu-item::after, .head-btn::after, .check::after, .dd::after, .seg > *::after, .stepper > button::after, .tabs > *::after, .pages > *::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity var(--motion-hover-out);
+  background: linear-gradient(rgb(255 255 255 / .05), rgb(255 255 255 / .02));
+  border: 1px solid color-mix(in srgb, var(--cyan) 42%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--cyan) 18%, transparent); outline-offset: calc(1 * var(--u));
 }
-.section-title:first-child { margin-top: 0; }
+.btn:hover::after, .menu-item:hover::after, .head-btn:hover::after, .check:hover::after, .dd:hover::after, .seg > *:hover::after, .stepper > button:hover::after, .tabs > *:hover::after, .pages > *:hover::after { opacity: 1; transition-duration: var(--motion-hover-in); }
+.btn:active::after, .menu-item:active::after, .head-btn:active::after, .stepper > button:active::after { background: rgb(0 0 0 / .24); border-color: color-mix(in srgb, var(--cyan) 90%, transparent); }
+:disabled::after, .off::after { display: none; }
 
-/* ------------------------------------------------------------------ button
-   .btn: one plain word (Continue, Select, Start). .primary the main action (green, one
-   per window, last), .danger only for what destroys, .ghost no plate, .icon a square
-   picture button, .on pressed (a toggle). [disabled] greyed. .kbd a key cap. */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: calc(6 * var(--u));
-  min-height: calc(36 * var(--u)); padding: 0 calc(12 * var(--u));
-  background: linear-gradient(var(--steel-2), var(--steel-1));
-  border: 1px solid var(--edge); border-top-color: var(--edge-hi);
-  border-radius: var(--r-control); cursor: pointer; white-space: nowrap;
-  font-size: var(--fs-m); font-weight: 600;
-}
-.btn:hover { background: linear-gradient(#273343, var(--steel-1)); }
-.btn.primary { background: linear-gradient(var(--primary-hi), var(--primary-lo)); border-color: var(--primary-edge); }
-.btn.danger { background: linear-gradient(var(--danger-hi), var(--danger-lo)); border-color: var(--danger-edge); }
-.btn.ghost { background: transparent; border-color: transparent; }
-.btn.icon { width: calc(34 * var(--u)); height: calc(34 * var(--u)); min-height: 0; padding: 0; }
-.btn.icon .gi { width: calc(26 * var(--u)); height: calc(26 * var(--u)); object-fit: contain; }
-.btn.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 0 calc(10 * var(--u)) rgba(79,182,255,.35); }
-.btn[disabled] { opacity: .4; cursor: default; }
-.kbd {
-  font: var(--fs-xs) var(--mono); color: var(--text-faint);
-  border: 1px solid var(--edge); border-radius: 3px; padding: 0 calc(4 * var(--u));
-}
+/* m_button */
+.ds .btn { --c: var(--cyan); --t: var(--tactical-text); display: inline-flex; align-items: center; height: calc(36 * var(--u)); padding: 0 calc(14 * var(--u));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) var(--bar, 35%), transparent) calc(var(--w, 2) * var(--u)), transparent 0), color-mix(in srgb, var(--c) var(--f, 12%), transparent);
+  color: var(--t); font-weight: 600; font-size: calc(13 * var(--u)); letter-spacing: .1em; text-transform: uppercase; }
+.ds .btn:hover { --f: 24%; --bar: 100%; --t: #fff; }
+.ds .btn.primary { --c: var(--green); --t: #c9ffd6; --f: 18%; --bar: 100%; --w: 3; }
+.ds .btn.danger { --c: var(--red); --t: #ffd1cd; --f: 18%; --bar: 100%; --w: 3; }
+.ds .btn.primary:hover, .ds .btn.danger:hover { --f: 28%; }
+.ds .btn:disabled { opacity: .4; pointer-events: none; }
 
-/* ------------------------------------------------------------------ pixel picture
-   .gi: a pixel-art picture (an <img>, or an <i data-gi> play/shell.js fills), drawn
-   nearest-neighbour so it stays sharp. .s .l .xl sizes; .missing a hatched placeholder. */
-.gi { width: var(--icon); height: var(--icon); object-fit: contain; flex: none; display: inline-block; vertical-align: middle; }
-.gi.s { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
-.gi.l { width: calc(44 * var(--u)); height: calc(44 * var(--u)); }
-.gi.xl { width: calc(72 * var(--u)); height: calc(72 * var(--u)); }
-.gi.missing {
-  display: inline-grid; place-items: center; border-radius: 4px;
-  background: repeating-linear-gradient(45deg, #1b2430 0 4px, #222d3b 4px 8px);
-  color: var(--text-faint); font: calc(8 * var(--u))/1 var(--mono); text-align: center; overflow: hidden;
-}
+/* m_item: a line of the main menu */
+.ds .menu-item { display: flex; align-items: center; width: calc(400 * var(--u)); height: calc(46.24 * var(--u)); padding-left: calc(32 * var(--u));
+  color: var(--tactical-text-dim); font-weight: 600; font-size: calc(18 * var(--u)); letter-spacing: .16em; text-transform: uppercase; }
+.ds .menu-item::before { content: ""; position: absolute; left: calc(14 * var(--u)); top: calc(11 * var(--u)); bottom: calc(11 * var(--u)); width: calc(2 * var(--u)); background: color-mix(in srgb, var(--cyan) 28%, transparent); }
+.ds .menu-item:hover, .ds .menu-item.on { color: #fff; background: linear-gradient(90deg, color-mix(in srgb, var(--cyan) 20%, transparent), color-mix(in srgb, var(--cyan) 2%, transparent)); text-shadow: 0 0 calc(4 * var(--u)) color-mix(in srgb, var(--cyan) 60%, transparent); }
+.ds .menu-item:hover::before, .ds .menu-item.on::before { background: var(--cyan); box-shadow: 0 0 calc(4 * var(--u)) color-mix(in srgb, var(--cyan) 35%, transparent); }
 
-/* ------------------------------------------------------------------ list and row
-   .list a column of .row; .row.sel the selected one (blue). Inside a row: .grow (takes
-   the space), .name, .meta, .num. */
-.list { display: flex; flex-direction: column; gap: calc(3 * var(--u)); }
-.row {
-  display: flex; align-items: center; gap: var(--gap);
-  padding: calc(6 * var(--u)) calc(9 * var(--u));
-  background: var(--steel-1); border: 1px solid transparent; border-radius: calc(4 * var(--u));
-  cursor: pointer;
-}
-.row:hover { background: var(--steel-2); }
-.row.sel { border-color: var(--blue); background: linear-gradient(90deg, rgba(79,182,255,.22), rgba(79,182,255,.06)); }
-.row .grow { flex: 1; min-width: 0; }
-.row .name { font-weight: 600; }
-.row .meta { color: var(--text-dim); font-size: var(--fs-s); }
-.row .num { font-variant-numeric: tabular-nums; color: var(--text); }
+/* m_sheet: a window, its title glowing, Help and Close at the right, the body under a line */
+.ds .sheet { --a: 1.05; background-color: #02080c; }
+.ds .sheet-head { display: flex; align-items: center; gap: calc(4 * var(--u)); height: calc(54 * var(--u)); padding: 0 calc(9 * var(--u)) 0 calc(17 * var(--u)); border-bottom: 1px solid color-mix(in srgb, var(--cyan) 28%, transparent); }
+.ds .sheet-head > h3 { margin: 0 auto 0 0; font-weight: 600; font-size: calc(20 * var(--u)); letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 0 calc(4 * var(--u)) color-mix(in srgb, var(--cyan) 70%, transparent); }
+.ds .sheet-body { padding: calc(16 * var(--u)); }
+.ds .sheet-foot { display: flex; justify-content: flex-end; gap: calc(8 * var(--u)); padding: 0 calc(16 * var(--u)) calc(16 * var(--u)); }
+/* head_button: Help and Close */
+.ds .head-btn { width: calc(34 * var(--u)); height: calc(34 * var(--u)); text-align: center; font-weight: 600; font-size: calc(17 * var(--u)); }
+.ds .head-btn.close::before { content: ""; position: absolute; inset: calc(10 * var(--u)); background: linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0), linear-gradient(-45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0); }
 
-/* ------------------------------------------------------------------ stats
-   <dl class="stats"><dt>Attack</dt><dd>12</dd> ...: names left, numbers right */
-.stats { display: grid; grid-template-columns: auto 1fr; gap: calc(3 * var(--u)) calc(14 * var(--u)); font-size: var(--fs-s); }
-.stats dt { color: var(--text-dim); } .stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+/* mp_section, ml_section, heading */
+.ds .section { margin: 0; font-weight: 600; font-size: calc(12 * var(--u)); letter-spacing: .115em; text-transform: uppercase; color: var(--cyan); }
 
-/* ------------------------------------------------------------------ bar
-   <div class="bar"><i style="width: 60%"></i></div>: blue by default, .violet .green .gold .red */
-.bar { height: calc(6 * var(--u)); border-radius: 3px; background: var(--track); overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--blue); border-radius: 3px; }
-.bar.violet > i { background: var(--violet); } .bar.green > i { background: var(--ok); }
-.bar.gold > i { background: var(--gold); } .bar.red > i { background: var(--red); }
+/* check_row: a box, or a ring when it is one of several */
+.ds .check { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); cursor: pointer; }
+.ds .check > input { appearance: none; margin: 0; width: calc(20 * var(--u)); height: calc(20 * var(--u)); background: var(--tactical-field); border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent); }
+.ds .check > input:checked { border-color: var(--cyan); }
+.ds .check > input[type=checkbox]:checked { background: var(--tactical-field) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><path d="M4 8.9L7.8 12.7L14.8 4.3" fill="none" stroke="%2346e0ff" stroke-width="2"/></svg>') 0 0 / 100% 100%; }
+.ds .check > input[type=radio] { border-radius: 50%; border-width: calc(1.5 * var(--u)); }
+.ds .check > input[type=radio]:checked { background: radial-gradient(circle, var(--cyan) calc(4.4 * var(--u)), var(--tactical-field) calc(4.9 * var(--u))); }
+.ds .check:has(:disabled) { opacity: .4; pointer-events: none; }
 
-/* ------------------------------------------------------------------ chip
-   a small pill: a tag, a count with its picture */
-.chip {
-  display: inline-flex; align-items: center; gap: calc(4 * var(--u));
-  padding: calc(2 * var(--u)) calc(7 * var(--u)); border-radius: 99px;
-  background: var(--steel-2); font-size: var(--fs-s); white-space: nowrap;
-}
-.chip .gi { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+/* ml_field, game_field: a text typed in; .num a figure */
+.ds .field { height: calc(30 * var(--u)); width: calc(200 * var(--u)); padding: 0 calc(7 * var(--u)); font: 400 calc(14 * var(--u)) var(--font); color: var(--text); background: var(--tactical-field); border: 1px solid var(--edge); border-radius: 0; }
+.ds .field::placeholder { color: var(--text-faint); opacity: 1; }
+.ds .field.num { width: calc(58 * var(--u)); color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 30%, transparent); }
+.ds .field:disabled { opacity: .4; }
 
-/* ------------------------------------------------------------------ tabs
-   .tabs holding .tab, .tab.on the current one */
-.tabs { display: flex; gap: calc(2 * var(--u)); border-bottom: 1px solid var(--edge); padding: 0 var(--pad); }
-.tab {
-  display: inline-flex; align-items: center; gap: calc(6 * var(--u));
-  padding: calc(8 * var(--u)) calc(10 * var(--u)); color: var(--text-dim);
-  border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap;
-}
-.tab:hover { color: var(--text); }
-.tab.on { color: var(--text); border-bottom-color: var(--blue); }
-.tab .gi { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+/* ml_dd: a dropdown, closed; .on open */
+.ds .dd { display: inline-flex; align-items: center; justify-content: space-between; width: calc(150 * var(--u)); height: calc(30 * var(--u)); padding: 0 calc(7 * var(--u)) 0 calc(9 * var(--u)); font-size: calc(14 * var(--u)); background: var(--tactical-field); border: 1px solid var(--edge); }
+.ds .dd.on { border-color: var(--blue); }
+.ds .dd::before { content: ""; order: 1; width: calc(8.4 * var(--u)); height: calc(4.9 * var(--u)); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.4 4.9"><path d="M.7 .7L4.2 4.2L7.7 .7" fill="none" stroke="%23808d9c" stroke-width="1.4"/></svg>') 0 0 / 100% 100%; }
 
-/* ------------------------------------------------------------------ form controls
-   .radio / .check (.on chosen): the row is the target, the mark is drawn before the
-   text. .seg a segmented choice (children, .on chosen). .input a text field. .slider
-   a track with its fill (i) and thumb (b). */
-.radio, .check { --check: calc(18 * var(--u)); position: relative; display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(4 * var(--u)) 0; cursor: pointer; }
-.radio.l, .check.l { --check: calc(22 * var(--u)); }   /* Settings' switches (the lobby's 20u sits between) */
-.radio::before, .check::before {
-  content: ""; width: var(--check); height: var(--check); flex: none; box-sizing: border-box;
-  border: 1px solid var(--edge); background: var(--steel-1);
-  transition: background-color var(--motion-check) var(--motion-ease-out), border-color var(--motion-check) var(--motion-ease-out);
-}
-.radio::before { border-radius: 50%; }
-.check::before { border-radius: var(--r-field); }
-.radio:hover::before, .check:hover::before { border-color: var(--green); }
-/* a radio: a dot 44% of the ring in the colour that confirms */
-.radio.on::before { background: radial-gradient(circle, var(--green) 0 calc(var(--check) * .22), var(--steel-1) calc(var(--check) * .22 + .5px)); border-color: var(--green); }
-/* a check box, as the game's (modern_settings.c, modern_lobby.c): ticked, it fills with the
-   main action's green and its tick draws itself, the short stroke then the long (--motion-check) */
-.check.on::before { border-color: var(--green); background: linear-gradient(var(--primary-hi), var(--primary-lo)); }
-.check::after {
-  content: ""; position: absolute; left: 0; top: calc(50% - var(--check) / 2); width: var(--check); height: var(--check);
-  background: var(--check-tick, #e8ffef); pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M24 53L43 72L78 30' fill='none' stroke='%23000' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M24 53L43 72L78 30' fill='none' stroke='%23000' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
-  clip-path: inset(0 100% 0 0); transition: clip-path var(--motion-check) var(--motion-ease-out);
-}
-.check.on::after { clip-path: inset(0 0 0 0); }
-.radio.off, .check.off { pointer-events: auto; }
-.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: calc(5 * var(--u)); overflow: hidden; }
-.seg > * { padding: calc(5 * var(--u)) calc(10 * var(--u)); background: var(--steel-1); border-right: 1px solid var(--edge); cursor: pointer; white-space: nowrap; }
-.seg > *:last-child { border-right: 0; }
-.seg > *:hover { background: var(--steel-2); }
-.seg > .on, .seg > .on:hover { background: rgba(79,182,255,.24); color: #fff; box-shadow: inset 0 calc(-2 * var(--u)) 0 var(--blue); }
-.input {
-  background: var(--steel-1); border: 1px solid var(--edge); border-radius: var(--r-field);
-  padding: calc(6 * var(--u)) calc(9 * var(--u)); color: var(--text); font: inherit; min-width: 0;
-}
-.input:hover { border-color: var(--edge-hi); }
-.slider { display: flex; align-items: center; gap: var(--gap); }
-.slider .track { flex: 1; height: calc(4 * var(--u)); background: var(--track); border-radius: 2px; position: relative; }
-.slider .track > i { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--green) 80%, transparent); border-radius: 2px; }
-.slider .track > b { position: absolute; top: 50%; width: calc(14 * var(--u)); height: calc(14 * var(--u));
-  transform: translate(-50%, -50%); border-radius: 50%; background: var(--green); }
+/* seg: one of a few, side by side */
+.ds .seg { display: flex; width: calc(356 * var(--u)); height: calc(32 * var(--u)); background: color-mix(in srgb, var(--tactical-field) 90%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyan) 28%, transparent); }
+.ds .seg > * { flex: 1; text-align: center; font-weight: 600; font-size: calc(13 * var(--u)); color: var(--tactical-text-dim); }
+.ds .seg > .on { background: color-mix(in srgb, var(--cyan) 28%, transparent); color: #fff; }
 
-/* ------------------------------------------------------------------ portrait
-   a framed picture (4:3), its <img> covering it */
-.portrait {
-  border-radius: var(--r); overflow: hidden; background: #000;
-  border: 1px solid var(--edge); aspect-ratio: 4 / 3;
-}
-.portrait > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* stepper: a figure, one down or up */
+.ds .stepper { display: inline-flex; gap: calc(6 * var(--u)); font-weight: 600; }
+.ds .stepper > button { width: calc(38 * var(--u)); height: calc(40 * var(--u)); text-align: center; font-size: calc(20 * var(--u)); background: var(--steel-1); border: 1px solid var(--edge); border-radius: calc(5 * var(--u)); }
+.ds .stepper > output { width: calc(96 * var(--u)); line-height: calc(38 * var(--u)); text-align: center; font-size: calc(19 * var(--u)); color: #fff; background: var(--tactical-field); border: 1px solid var(--edge-hi); }
+.ds .stepper > :disabled { opacity: .4; }
 
-/* ------------------------------------------------------------------ tooltip
-   dark, its edge lit, as the game's modern UI draws it (the classic UI keeps the original's
-   yellow Balloon Help). .tip placed by its page; .tip.live follows the
-   pointer (play/shell.js shows every title in it at once), its lines kept, a .kbd
-   for the key; .tip.shown one drawn as if pointed at. */
-.tip {
-  position: absolute; z-index: 50; pointer-events: none;
-  background: var(--tip-bg); color: var(--tip-text); border: 1px solid var(--edge-hi); border-radius: calc(5 * var(--u));
-  padding: calc(4 * var(--u)) calc(10 * var(--u)); font-size: var(--fs-s); white-space: nowrap;
-}
+/* slider */
+.ds .slider { appearance: none; margin: 0; width: calc(187 * var(--u)); height: calc(14 * var(--u)); background: linear-gradient(color-mix(in srgb, var(--green) 80%, transparent) 0 0) 0 50% / calc(var(--v, 50) * 1%) calc(4 * var(--u)) no-repeat, linear-gradient(var(--steel-2) 0 0) 0 50% / 100% calc(4 * var(--u)) no-repeat; }
+.ds .slider::-webkit-slider-thumb { appearance: none; width: calc(14 * var(--u)); height: calc(14 * var(--u)); border-radius: 50%; background: var(--green); }
+.ds .slider::-moz-range-thumb { width: calc(14 * var(--u)); height: calc(14 * var(--u)); border: 0; border-radius: 50%; background: var(--green); }
 
-/* ------------------------------------------------------------------ dropdown
-   a button showing the choice (.dd, .open while its menu shows), its menu (.dd-menu
-   .panel, placed by the page's script at the button, position: fixed so a scrolling
-   panel doesn't cut it; a div per choice, .on the current, a <small> line under it) */
-.dd { display: inline-flex; align-items: center; gap: calc(7 * var(--u)); min-height: calc(30 * var(--u)); padding: 0 calc(8 * var(--u)) 0 calc(10 * var(--u));
-  background: var(--steel-1); border: 1px solid var(--edge); border-radius: calc(4 * var(--u)); color: var(--text); font: inherit; font-size: var(--fs-s); cursor: pointer; white-space: nowrap; }
-.dd:hover, .dd.open { border-color: var(--blue); }
-.dd::after { content: "▾"; color: var(--text-faint); margin-left: auto; padding-left: calc(4 * var(--u)); }
-.dd .pip, .dd-menu .pip { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; flex: none; }
-.dd-menu { position: fixed; z-index: 100; min-width: calc(250 * var(--u)); padding: calc(4 * var(--u)); display: flex; flex-direction: column; }
-.dd-menu > div { display: grid; grid-template-columns: auto 1fr; gap: 0 calc(8 * var(--u)); align-items: center; padding: calc(6 * var(--u)) calc(8 * var(--u)); border-radius: calc(4 * var(--u)); cursor: pointer; font-size: var(--fs-s); }
-.dd-menu > div:hover { background: var(--steel-2); }
-.dd-menu > div.on { background: rgba(79,182,255,.15); }
-.dd-menu > div small { grid-column: 2; color: var(--text-faint); font-size: var(--fs-xs); }
+/* market_tabs: a window's pages, filled; tabs: a report's, underlined */
+.ds .tabs { display: flex; }
+.ds .tabs > * { height: calc(38 * var(--u)); padding: 0 calc(14 * var(--u)); font-weight: 600; font-size: calc(14 * var(--u)); color: var(--text-dim); }
+.ds .tabs > .on { color: #fff; background: linear-gradient(color-mix(in srgb, var(--cyan) 90%, transparent) 0 0) 0 100% / 100% calc(2 * var(--u)) no-repeat, color-mix(in srgb, var(--cyan) 28%, transparent); }
+.ds .tabs > :disabled { color: color-mix(in srgb, var(--text-dim) 40%, transparent); }
+.ds .pages { display: flex; gap: calc(16 * var(--u)); }
+.ds .pages > * { height: calc(29 * var(--u)); padding: 0 calc(6 * var(--u)) calc(9 * var(--u)); font-weight: 600; font-size: calc(15 * var(--u)); color: var(--text-dim); }
+.ds .pages > .on { color: var(--text); box-shadow: inset 0 calc(-3 * var(--u)) var(--cyan); }
 
-/* ------------------------------------------------------------------ states
-   what a control does when it is pointed at, pressed or reached from the keyboard (the
-   focus ring is in base.css), as the game's modern_motion.c draws it: the pointer's glow
-   eases in (--motion-hover-in) and out (--motion-hover-out); held down, the control sinks
-   -- darker, a shade along its top, its edge in the accent (--blue; Tactical's cyan). A
-   click let go flashes and a click on a control that is off is refused (js/motion.js). */
-.btn, .row, .tab, .seg > *, .chip, .dd, .mm-item {
-  transition: background-color var(--motion-hover-out), border-color var(--motion-hover-out), color var(--motion-hover-out),
-              box-shadow var(--motion-hover-out), filter var(--motion-press);
-}
-:is(.btn, .row, .tab, .seg > *, .chip, .dd, .mm-item):hover { transition-duration: var(--motion-hover-in), var(--motion-hover-in), var(--motion-hover-in), var(--motion-hover-in), var(--motion-press); }
-.btn:active:not([disabled], .off) {
-  filter: brightness(.78);
-  box-shadow: inset 0 calc(3 * var(--u)) calc(2 * var(--u)) rgba(0,0,0,.35), 0 0 0 1.5px color-mix(in srgb, var(--blue) 90%, transparent);
-}
-.btn.primary:hover { background: linear-gradient(var(--primary-hover-hi), var(--primary-hover-lo)); }
-.btn.danger:hover { background: linear-gradient(var(--danger-hover-hi), var(--danger-hover-lo)); }
-.btn.ghost:hover { background: var(--steel-2); }
-.input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
-
-/* off: a control that cannot be used now, drawn dimmed and still pointable (the game's
-   m_hit_off): under the pointer a faint red ring, and a click is refused -- shaken, with why
-   (data-off="why", js/motion.js). [disabled] is the same look for a control with no why. */
-.off, .btn.off { opacity: .45; cursor: not-allowed; }
-.off:hover { box-shadow: 0 0 0 1px rgba(255,95,86,.22); }
-
-/* ------------------------------------------------------------------ feedback (js/motion.js)
-   drawn over a control, outside the page's flow: .mo-flash a click let go (a wash, and a
-   ring that spreads 6u and fades), .mo-deny a click refused (a red ring shaken three times),
-   .mo-why the reason under it, for --motion-deny-why */
-.mo-fx { position: fixed; z-index: 300; pointer-events: none; border-radius: calc(5 * var(--u)); }
-.mo-flash { animation: mo-flash var(--motion-flash) linear forwards; }
-@keyframes mo-flash {
-  from { background: color-mix(in srgb, var(--blue) 30%, transparent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--blue) 85%, transparent); }
-  to { background: transparent; box-shadow: 0 0 0 calc(6 * var(--u)) transparent; }
-}
-.mo-deny { background: rgba(255,95,86,.16); box-shadow: 0 0 0 2px rgba(255,95,86,.95); animation: mo-deny var(--motion-deny) linear forwards; }
-@keyframes mo-deny {
-  16.7% { translate: calc(4 * var(--u)) 0; } 50% { translate: calc(-3 * var(--u)) 0; } 83.3% { translate: calc(1.5 * var(--u)) 0; }
-  to { translate: 0 0; opacity: 0; }
-}
-/* reduced motion: the ring without the shake, the flash without the spread (as the game) */
-@keyframes mo-fade { to { opacity: 0; } }
-html[data-motion="reduced"] .mo-deny { animation-name: mo-fade; }
-@media (prefers-reduced-motion: reduce) { html:not([data-motion]) .mo-deny { animation-name: mo-fade; } }
-.mo-why {
-  height: calc(24 * var(--u)); padding: 0 calc(8 * var(--u)); display: flex; align-items: center; white-space: nowrap;
-  font: 700 calc(13 * var(--u))/1 var(--font); color: #ffd6d3;
-  background: linear-gradient(rgba(42,13,13,.95), rgba(28,9,9,.95)); border: 1px solid rgba(255,95,86,.8); border-radius: calc(4 * var(--u));
-  animation: mo-why var(--motion-deny-why) linear forwards;
-}
-@keyframes mo-why { 81.25% { opacity: 1; } to { opacity: 0; } }
-
-/* ------------------------------------------------------------------ arriving
-   .list.stagger: its rows fade and slide in one after another (--motion-row, 25 ms apart),
-   as the game's saved games and event log; .pop: a thing chosen or added pops in */
-.list.stagger > * { animation: row-in var(--motion-row) var(--motion-ease-out) backwards; }
-.list.stagger > :nth-child(2) { animation-delay: calc(1 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(3) { animation-delay: calc(2 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(4) { animation-delay: calc(3 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(5) { animation-delay: calc(4 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(6) { animation-delay: calc(5 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(7) { animation-delay: calc(6 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(8) { animation-delay: calc(7 * var(--motion-row-stagger)); }
-.list.stagger > :nth-child(n+9) { animation-delay: calc(8 * var(--motion-row-stagger)); }
-@keyframes row-in { from { opacity: 0; translate: calc(-10 * var(--u)) 0; } }
-.pop { animation: pop var(--motion-pop) var(--motion-ease-back); }
-@keyframes pop { from { scale: .86; } }
-
-/* ------------------------------------------------------------------ toast
-   a short word that goes by itself (the game's toasts: a refusal, a notice): a panel with
-   a stripe of its colour at the left, the picture, the title in that colour over the text,
-   and a bar along the foot running out with its time. Red a refusal, .info gold. Held while
-   the pointer rests on it, --motion-toast-linger more after it leaves; a click takes it
-   down. The page places it (the game: centred above the foot of the view). */
-.toast {
-  position: relative; display: grid; grid-template-columns: auto 1fr; gap: calc(14 * var(--u)); align-items: center;
-  width: max-content; max-width: calc(560 * var(--u));
-  padding: calc(5 * var(--u)) calc(18 * var(--u)) calc(7 * var(--u)) calc(13 * var(--u));
-  background: rgba(13,18,25,.92); border: 1px solid var(--edge); border-top-color: var(--edge-hi); border-radius: var(--r);
-  box-shadow: inset calc(3 * var(--u)) 0 0 var(--toast-c, var(--red)), 0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.45);
-  overflow: hidden; --toast-c: var(--red);
-  animation: toast-in var(--motion-toast-in) var(--motion-ease-out);
-}
-.toast.info { --toast-c: var(--gold); }
-.toast > img, .toast > .gi { width: calc(60 * var(--u)); height: calc(60 * var(--u)); object-fit: cover; image-rendering: pixelated;
-  background: #000; border: 1px solid var(--edge-hi); border-radius: calc(4 * var(--u)); }
-.toast.no-pic { grid-template-columns: 1fr; padding-left: calc(19 * var(--u)); }
-.toast .ttl { font: 700 calc(14 * var(--u))/1.25 var(--font); color: var(--toast-c); margin-bottom: calc(2 * var(--u)); }
-.toast .txt { font-size: calc(18 * var(--u)); line-height: calc(23 * var(--u)); white-space: pre-line; color: var(--text); }
-.toast .time { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--toast-c); opacity: .75; transform-origin: left;
-  animation: toast-time var(--for, 4s) linear forwards; }
-.toast.held .time { animation-play-state: paused; }
-.toast.out { animation: toast-out var(--motion-toast-out) linear forwards; }
-@keyframes toast-in { from { opacity: 0; translate: 0 calc(10 * var(--u)); } }
-@keyframes toast-out { to { opacity: 0; translate: 0 calc(6 * var(--u)); } }
-@keyframes toast-time { to { transform: scaleX(0); } }
-
-/* ------------------------------------------------------------------ keyhint
-   a line that says how to use what is in hand (the game's Shift hint while a building is
-   placed): a pill, its keys as .kbd caps; .on a green dot before it (placing more) */
-.keyhint {
-  display: inline-flex; align-items: center; gap: calc(3 * var(--u)); height: calc(34 * var(--u)); padding: 0 calc(16 * var(--u));
-  background: rgba(13,18,25,.81); border: 1px solid var(--edge); border-top-color: var(--edge-hi); border-radius: calc(17 * var(--u));
-  font-size: calc(17 * var(--u)); color: var(--text); white-space: nowrap;
-}
-.keyhint.on::before { content: ""; width: calc(7 * var(--u)); height: calc(7 * var(--u)); margin-right: calc(8 * var(--u)); border-radius: 50%;
-  background: var(--green); box-shadow: 0 0 0 calc(3 * var(--u)) rgba(110,240,142,.25); }
-.keyhint .kbd {
-  height: calc(22 * var(--u)); display: inline-flex; align-items: center; padding: 0 calc(7 * var(--u)); margin: 0 calc(3 * var(--u));
-  font: 700 calc(14 * var(--u))/1 var(--font); color: var(--gold);
-  background: var(--steel-2); border: 1px solid var(--edge-hi); border-radius: calc(4 * var(--u)); box-shadow: inset 0 -1px 0 var(--edge-hi);
-}
-
-/* ------------------------------------------------------------------ figure and its change
-   <span class="fig" data-count>1,246</span>: a number that counts to a new value
-   (--motion-count) and is lit green or red for a moment (js/motion.js countTo). .delta is
-   its change: always shown under a stock (red falling, green rising, faint at +0); .delta.fly
-   a "+120" that rises from the figure and fades (--motion-delta). */
-.fig { font-weight: 700; font-variant-numeric: tabular-nums; transition: color .6s; }
-.fig.lit-up { color: var(--green); transition: none; } .fig.lit-down { color: var(--red); transition: none; }
-.delta { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--text-faint); }
-.delta.up { color: var(--green); } .delta.down { color: var(--red); }
-.delta.fly { position: absolute; font: 700 calc(12 * var(--u))/1 var(--font); pointer-events: none;
-  animation: delta-fly var(--motion-delta) var(--motion-ease-out) forwards; }
-@keyframes delta-fly { from { translate: 0 0; } 70% { opacity: 1; } to { translate: 0 calc(-14 * var(--u)); opacity: 0; } }
-
-.tip.live { position: fixed; z-index: 200; white-space: pre-line; line-height: 1.35; max-width: calc(380 * var(--u)); box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) rgba(0,0,0,.5); }
-.tip.live .kbd { margin-left: calc(6 * var(--u)); color: var(--gold); border-color: var(--edge-hi); font-family: var(--font); font-weight: 600; }
-.tip.shown { pointer-events: none; }
-
-/* ------------------------------------------------------------------ tag
-   <span class="tag">Beta</span>: a word after a name that marks what it is, in red (the game's
-   Planetary Defense card, modern.c draw_choices, GALI-161; the main menu's update badge in
-   the same shape). 11u SemiBold upper case, 20u high, a pill (square in Tactical). .gold for
-   a notice (an update). Never a count, never a decoration. */
-.tag {
-  --tag-c: var(--red); display: inline-flex; align-items: center; height: calc(20 * var(--u)); padding: 0 calc(7 * var(--u));
-  margin-left: calc(10 * var(--u)); vertical-align: middle;
-  font: 600 calc(11 * var(--u))/1 var(--font); text-transform: uppercase; letter-spacing: .04em; color: var(--tag-c);
-  background: color-mix(in srgb, var(--tag-c) 16%, transparent); border: 1px solid var(--tag-c); border-radius: calc(10 * var(--u));
-}
-.tag.gold { --tag-c: var(--gold); }
-
-/* ------------------------------------------------------------------ stepper
-   <span class="stepper"><label>Quantity</label><button>-</button><input value="10"><button>+</button></span>:
-   a number with - and + beside it (the game's Trade, modern_panels.c stepper; Settings'
-   numbers): its label above in faint 12.5u, the keys 38 x 40u, the field 96u, the value 19u
-   SemiBold white in the well, typed into in place. A key that cannot go further is .off. */
-.stepper { display: inline-grid; grid-template-columns: auto auto auto; column-gap: calc(6 * var(--u)); row-gap: calc(6 * var(--u)); align-items: center; }
-.stepper > label { grid-column: 1 / -1; font-size: calc(12.5 * var(--u)); color: var(--text-faint); }
-.stepper > button {
-  width: calc(38 * var(--u)); height: calc(40 * var(--u)); padding: 0; cursor: pointer;
-  font: 600 calc(20 * var(--u))/1 var(--font); color: var(--text);
-  background: var(--steel-1); border: 1px solid var(--edge); border-radius: calc(5 * var(--u));
-}
-.stepper > button:hover { background: var(--steel-2); }
-.stepper > button.off { opacity: .4; }
-.stepper > input {
-  width: calc(96 * var(--u)); height: calc(40 * var(--u)); box-sizing: border-box; text-align: center;
-  font: 600 calc(19 * var(--u))/1 var(--font); color: #fff; font-variant-numeric: tabular-nums;
-  background: var(--bg); border: 1px solid var(--edge-hi); border-radius: var(--r-field); outline: none;
-}
-.stepper > input:focus { border-color: var(--blue); caret-color: var(--blue); }
-
-/* ------------------------------------------------------------------ busy
-   .busy on a control whose action is under way (the game's m_busy_bar, GALI-224): drawn held,
-   a bar a third of its width running along its foot (--motion-busy), so a click that takes a
-   while does not look lost. .busy-note: for work the whole screen waits on, a pill low in the
-   middle of the window, a ring of eight dots turning before its word ("Working...",
-   modern.c busy_draw): 44u high, 15u SemiBold. */
-.busy { position: relative; overflow: hidden; pointer-events: none; }
-.btn.busy { background: linear-gradient(var(--steel-1), #0f151d); }
-.busy::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 35%; height: max(2px, calc(3 * var(--u)));
-  background: var(--busy-c, var(--green)); animation: busy-run var(--motion-busy) linear infinite;
-}
-@keyframes busy-run { from { translate: -100% 0; } to { translate: calc(100% / .35) 0; } }
-.busy-note {
-  --busy-c: var(--green); display: inline-flex; align-items: center; gap: calc(12 * var(--u));
-  height: calc(44 * var(--u)); padding: 0 calc(16 * var(--u)); box-sizing: border-box;
-  background: linear-gradient(rgba(17,24,33,.94), rgba(11,16,22,.94));
-  border: 1px solid color-mix(in srgb, var(--busy-c) 55%, transparent); border-radius: calc(22 * var(--u));
-  font: 600 var(--fs-m)/1 var(--font); color: var(--text); white-space: nowrap;
-}
-.busy-note::before {   /* eight dots, the newest lit, the rest fading behind it */
-  content: ""; width: calc(22 * var(--u)); height: calc(22 * var(--u)); flex: none; border-radius: 50%;
-  background: conic-gradient(from 22.5deg, color-mix(in srgb, var(--busy-c) 20%, transparent), var(--busy-c));
-  -webkit-mask: repeating-conic-gradient(from -11deg, #000 0 22deg, transparent 0 45deg),
-    radial-gradient(circle, transparent calc(7 * var(--u)), #000 calc(7 * var(--u) + .5px) calc(11 * var(--u)), transparent calc(11 * var(--u) + .5px));
-  -webkit-mask-composite: source-in;
-  mask: repeating-conic-gradient(from -11deg, #000 0 22deg, transparent 0 45deg),
-    radial-gradient(circle, transparent calc(7 * var(--u)), #000 calc(7 * var(--u) + .5px) calc(11 * var(--u)), transparent calc(11 * var(--u) + .5px));
-  mask-composite: intersect;
-  animation: busy-turn calc(8 * var(--motion-busy-step)) steps(8) infinite;
-}
-@keyframes busy-turn { to { rotate: 1turn; } }
-
-/* ------------------------------------------------------------------ touch
-   html[data-touch] (set by a page's script for a coarse pointer; play/shell.js
-   also takes ?touch=1): the same components for a finger. Everything one taps is at
-   least 44 px whatever the page sized it for a mouse (hence !important); a finger held
-   still is the tooltip and the right click, so nothing needs hovering. */
-html[data-touch] { --hit: 44px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-html[data-touch] body { -webkit-user-select: none; user-select: none; }
-html[data-touch] :is(.btn, .dd, .tab, .seg > *, .radio, .check, .row, .dd-menu > div) { min-height: var(--hit) !important; }
-html[data-touch] :is(.btn.icon, .panel-head .win-help, .panel-head .win-close) { min-width: var(--hit) !important; }
-html[data-touch] .seg > * { display: flex; align-items: center; }
-/* a slider: a thumb for a thumb, and the page doesn't scroll under it */
-html[data-touch] .slider { min-height: var(--hit); touch-action: none; }
-html[data-touch] .slider .track > b { width: 24px; height: 24px; }
-/* what a page says about the mouse or the finger */
-html[data-touch] .mouse-only, html:not([data-touch]) .touch-only { display: none !important; }
+/* ca_kpi: a figure that matters */
+.ds .kpi { display: inline-block; height: calc(42 * var(--u)); padding: calc(5 * var(--u)) calc(10 * var(--u)) 0; background: var(--steel-1); font-weight: 600; font-size: calc(16 * var(--u)); line-height: calc(20 * var(--u)); }
+.ds .kpi > small { display: block; font-weight: 400; font-size: calc(10 * var(--u)); line-height: calc(13 * var(--u)); letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+.ds .kpi > span { font-weight: 400; font-size: calc(13 * var(--u)); color: var(--text-dim); }
+/* a key of the keyboard (modern_toast.c hint_line) */
+.ds kbd { display: inline-block; height: calc(22 * var(--u)); padding: 0 calc(6 * var(--u)); font: 600 calc(14 * var(--u))/calc(19 * var(--u)) var(--font); color: var(--gold); background: var(--steel-2); border: 1px solid var(--edge-hi); border-bottom-width: 2px; }

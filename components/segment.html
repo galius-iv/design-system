@@ -1,11 +1,51 @@
 <script type="application/json">
-{
-  "title": "Segment",
-  "layer": "system",
-  "css": [".seg"],
-  "native": ["platform/modern_lobby.c:seg"],
-  "about": "One of two to four short choices, side by side. The highlight slides to the one chosen.",
-  "screens": ["modern/settings"]
-}
+{"title": "Segment", "group": "Controls", "about": "One of a few, side by side.", "native": ["platform/modern_ingame.c:seg", "platform/modern_scr_assistant.c:ca_seg"], "screens": ["ingame/playsettings", "research/frame-assistant"]}
 </script>
-<span class="seg"><span>Small</span><span class="on">Medium</span><span>Large</span></span>
+<figure data-screen="ingame/playsettings" data-size="wide"><div class="sample" style="width:356px;height:32px;--u:1px">
+<div class="seg" style="left:0px;top:0px;width:356px;height:32px">
+ <i style="left:0px;top:0px;width:356px;height:32px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+ <i style="left:0px;top:0px;width:356px;height:32px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:35.27px;top:7px;font-size:13px;color:var(--tactical-text-dim);">No Detail</b>
+ <b class="f1" style="left:150.31px;top:7px;font-size:13px;color:var(--tactical-text-dim);">Low Detail</b>
+ <i style="left:237.33px;top:0px;width:118.67px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:267.72px;top:7px;font-size:13px;color:#ffffff;">High Detail</b>
+</div>
+</div></figure>
+<figure data-screen="ingame/playsettings" data-size="wide"><div class="sample" style="width:356px;height:32px;--u:1px">
+<div class="seg" style="left:0px;top:0px;width:356px;height:32px">
+ <i style="left:0px;top:0px;width:356px;height:32px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+ <i style="left:0px;top:0px;width:356px;height:32px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:30.1px;top:7px;font-size:13px;color:var(--tactical-text-dim);">No Borders</b>
+ <i style="left:118.67px;top:0px;width:118.67px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:143.76px;top:7px;font-size:13px;color:#ffffff;">Gray Borders</b>
+ <b class="f1" style="left:262.42px;top:7px;font-size:13px;color:var(--tactical-text-dim);">Dark Borders</b>
+</div>
+</div></figure>
+<figure data-screen="ingame/playsettings" data-size="wide"><div class="sample" style="width:356px;height:32px;--u:1px">
+<div class="seg" style="left:0px;top:0px;width:356px;height:32px">
+ <i style="left:0px;top:0px;width:356px;height:32px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+ <i style="left:0px;top:0px;width:356px;height:32px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:63.25px;top:7px;font-size:13px;color:var(--tactical-text-dim);">Top Down</b>
+ <i style="left:178px;top:0px;width:178px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:236.24px;top:7px;font-size:13px;color:#ffffff;">Perspective</b>
+</div>
+</div></figure>
+<figure data-screen="ingame/playsettings" data-size="wide"><div class="sample" style="width:356px;height:32px;--u:1px">
+<div class="seg" style="left:0px;top:0px;width:356px;height:32px">
+ <i style="left:0px;top:0px;width:356px;height:32px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+ <i style="left:0px;top:0px;width:356px;height:32px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <i style="left:0px;top:0px;width:178px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:82.05px;top:7px;font-size:13px;color:#ffffff;">On</b>
+ <b class="f1" style="left:259.06px;top:7px;font-size:13px;color:var(--tactical-text-dim);">Off</b>
+</div>
+</div></figure>
+<figure data-screen="research/frame-assistant" data-size="wide"><div class="sample" style="width:140.29px;height:30px;--u:1px">
+<div class="ca_seg" style="left:0px;top:0px;width:141px;height:30px">
+ <i style="left:0px;top:0px;width:34.67px;height:30px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <b class="f1" style="left:11px;top:6px;font-size:13px;color:#ffffff;">All</b>
+ <i style="left:0px;top:28px;width:34.67px;height:2px;background:color-mix(in srgb,var(--cyan) 90%,#0000);"></i>
+ <b class="f1" style="left:45.68px;top:6px;font-size:13px;color:var(--text-dim);">Labour</b>
+ <b class="f1" style="left:103.12px;top:6px;font-size:13px;color:var(--text-dim);">Units</b>
+ <i style="left:0px;top:0px;width:140.29px;height:30px;border:1px solid var(--edge);"></i>
+</div>
+</div></figure>

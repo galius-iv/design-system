@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start: the race - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="modern/race">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-race-d5acfb.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_race" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:180px;top:30px;width:1240px;height:840px;background:#02080c;"></i>
+   <div class="m_glass" style="left:180px;top:30px;width:1240px;height:840px">
+    <i class="glass" style="left:0px;top:0px;width:1240px;height:840px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/place-the-building-first-or-right-click--048318.webp" style="left:196.5px;top:42px;width:25px;height:30px;">
+   <div class="m_glow" style="left:236px;top:42px;width:159px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHOOSE A RACE</b>
+   </div>
+   <div class="head_button" style="left:1385px;top:49px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <div class="head_button" style="left:1351px;top:45px;width:8px;height:21px">
+    <b class="f1" style="left:0.25px;top:0px;font-size:16px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:180px;top:84px;width:1240px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="hero" style="left:198px;top:103px;width:506px;height:567px">
+   <i style="left:0px;top:0px;width:505.68px;height:567px;background:linear-gradient(#0b1118,#020304);"></i>
+   <i style="left:0px;top:0px;width:505.68px;height:567px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/hero-e52e8a.webp" style="left:-1.39px;top:-1.35px;width:508.44px;height:569.28px"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hero-11e19f.webp" style="left:51.24px;top:0px;width:403.2px;height:567px;">
+   <i style="left:0px;top:311.85px;width:505.68px;height:255.15px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0px;width:505.68px;height:567px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:16px;top:495px;font-size:13px;color:var(--text-dim);">Your race</b>
+   <b class="f1" style="left:16px;top:513px;font-size:34px;color:#ffffff;">Tarth</b>
+  </div>
+  <b style="left:727.68px;top:107px;font-size:15px;color:var(--green);">Select which race you will command.</b>
+  <b class="f1" style="left:727.68px;top:135px;font-size:34px;color:#ffffff;">Tarth</b>
+  <div class="m_wrap" style="left:727px;top:185px;width:674px;height:44px">
+   <b style="left:0.68px;top:0px;font-size:16px;color:var(--text);">(Boosted) An easier level.  Your starting resources are slightly increased, your military is a little stronger,</b>
+   <b style="left:0.68px;top:23px;font-size:16px;color:var(--text);">and your production is faster than normal.  Your game score will take a twenty-five percent hit.</b>
+  </div>
+  <div class="mg_race_traits" style="left:727px;top:245px;width:477px;height:231px">
+   <b class="f1" style="left:0.68px;top:0px;font-size:12px;color:var(--green);letter-spacing:1.38px;">STRENGTHS</b>
+   <i style="left:1.68px;top:29px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:24px;font-size:14px;color:var(--green);">Food +50%</b>
+   <i style="left:1.68px;top:50px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:45px;font-size:14px;color:var(--green);">Infantry attack +20%</b>
+   <i style="left:1.68px;top:71px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:66px;font-size:14px;color:var(--green);">Infantry defense +20%</b>
+   <i style="left:1.68px;top:92px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:87px;font-size:14px;color:var(--green);">Artillery attack +10%</b>
+   <i style="left:1.68px;top:113px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:108px;font-size:14px;color:var(--green);">Artillery defense +20%</b>
+   <i style="left:1.68px;top:134px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:129px;font-size:14px;color:var(--green);">Aircraft defense +10%</b>
+   <i style="left:1.68px;top:155px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:150px;font-size:14px;color:var(--green);">Defense post attack +10%</b>
+   <i style="left:1.68px;top:176px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:171px;font-size:14px;color:var(--green);">Defense post defense +10%</b>
+   <i style="left:1.68px;top:197px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:192px;font-size:14px;color:var(--green);">Enemy spies caught +10</b>
+   <i style="left:1.68px;top:218px;width:5px;height:5px;background:var(--green);"></i>
+   <b style="left:14.68px;top:213px;font-size:14px;color:var(--green);">Juggernaut</b>
+   <b class="f1" style="left:337.84px;top:0px;font-size:12px;color:var(--red);letter-spacing:1.38px;">WEAKNESSES</b>
+   <i style="left:338.84px;top:29px;width:5px;height:5px;background:var(--red);"></i>
+   <b style="left:351.84px;top:24px;font-size:14px;color:var(--red);">Naval attack -10%</b>
+   <i style="left:338.84px;top:50px;width:5px;height:5px;background:var(--red);"></i>
+   <b style="left:351.84px;top:45px;font-size:14px;color:var(--red);">Naval defense -20%</b>
+   <i style="left:338.84px;top:71px;width:5px;height:5px;background:var(--red);"></i>
+   <b style="left:351.84px;top:66px;font-size:14px;color:var(--red);">Own spies caught +20</b>
+  </div>
+  <b class="f1" style="left:727.68px;top:499px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">PLAYER SKILL LEVEL</b>
+  <i style="left:727.68px;top:521px;width:402.32px;height:34px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+  <i style="left:727.68px;top:521px;width:402.32px;height:34px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:739.68px;top:528px;font-size:14px;color:var(--tactical-text-dim);">Hog-Tied</b>
+  <b class="f1" style="left:813.83px;top:528px;font-size:14px;color:var(--tactical-text-dim);">Hindered</b>
+  <b class="f1" style="left:889.36px;top:528px;font-size:14px;color:var(--tactical-text-dim);">Fair Fight</b>
+  <i style="left:955.14px;top:521px;width:71px;height:34px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:967.14px;top:528px;font-size:14px;color:#ffffff;">Boosted</b>
+  <b class="f1" style="left:1038.13px;top:528px;font-size:14px;color:var(--tactical-text-dim);">Supercharged</b>
+  <div class="m_card_pic" style="left:198px;top:678px;width:166px;height:110px">
+   <i style="left:0px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1px;top:1px;width:163.14px;height:108px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/ch-cht-603502.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0px;width:165.14px;height:110px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10px;top:86px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31px;top:83px;font-size:14px;color:var(--text);">Ch-Cht</b>
+  </div>
+  <div class="m_card_pic" style="left:371px;top:678px;width:166px;height:110px">
+   <i style="left:0.14px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.14px;top:1px;width:163.14px;height:108px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/cyth-aac7ce.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1.14px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.14px;top:0px;width:165.14px;height:110px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.14px;top:86px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.14px;top:83px;font-size:14px;color:var(--text);">Cyth</b>
+  </div>
+  <div class="m_card_pic" style="left:544px;top:678px;width:166px;height:110px">
+   <i style="left:0.29px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.29px;top:1px;width:163.14px;height:108px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/human-b10719.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1.29px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.29px;top:0px;width:165.14px;height:110px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.29px;top:86px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.29px;top:83px;font-size:14px;color:var(--text);">Human</b>
+  </div>
+  <div class="m_card_pic" style="left:717px;top:678px;width:166px;height:110px">
+   <i style="left:0.43px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.43px;top:1px;width:163.14px;height:108px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-6f6f8d.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1.43px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.43px;top:0px;width:165.14px;height:110px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.43px;top:86px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.43px;top:83px;font-size:14px;color:var(--text);">Maug</b>
+  </div>
+  <div class="m_card_pic" style="left:890px;top:678px;width:166px;height:110px">
+   <i style="left:0.57px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.57px;top:1px;width:163.14px;height:108px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/re-lu-97967a.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1.57px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.57px;top:0px;width:165.14px;height:110px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.57px;top:86px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.57px;top:83px;font-size:14px;color:var(--text);">Re'Lu</b>
+  </div>
+  <div class="m_card_pic" style="left:1063px;top:678px;width:166px;height:110px">
+   <i style="left:0.71px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 22%,#0000));"></i>
+   <i style="left:1.71px;top:1px;width:163.14px;height:108px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/tarth-a164f5.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1.71px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.71px;top:0px;width:165.14px;height:110px;border:2px solid var(--cyan);"></i>
+   <i style="left:10.71px;top:86px;width:14px;height:14px;border:1.5px solid var(--cyan);"></i>
+   <i style="left:14.63px;top:89.92px;width:6.16px;height:6.16px;background:var(--cyan);"></i>
+   <b class="f1" style="left:31.71px;top:83px;font-size:14px;color:#ffffff;">Tarth</b>
+  </div>
+  <div class="m_card_pic" style="left:1236px;top:678px;width:166px;height:110px">
+   <i style="left:0.86px;top:0px;width:165.14px;height:110px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.86px;top:1px;width:163.14px;height:108px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-b2d2e0.webp" style="left:-0.77px;top:-0.13px;width:164.67px;height:108.34px"></i>
+   <i style="left:1.86px;top:60px;width:163.14px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.86px;top:0px;width:165.14px;height:110px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.86px;top:86px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.86px;top:83px;font-size:14px;color:var(--text);">Uva Mosk</b>
+  </div>
+  <i style="left:180px;top:806px;width:1240px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:1342px;top:820px;width:60px;height:36px">
+   <i style="left:0.5px;top:0px;width:59.5px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.5px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.5px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">NEXT</b>
+  </div>
+  <div class="m_button" style="left:1272px;top:820px;width:63px;height:36px">
+   <i style="left:0.86px;top:0px;width:61.64px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0.86px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.86px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">BACK</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/single.html" title="Close" style="left:1376px;top:40px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:1338px;top:40px;width:34px;height:34px"></a>
+<a class="hit" href="../modern/single.html" title="Close" style="left:1376px;top:40px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:1338px;top:40px;width:34px;height:34px"></a>
+<a class="hit" title="Hog-Tied" style="left:727.68px;top:521px;width:74.15px;height:34px"></a>
+<a class="hit" title="Hindered" style="left:801.83px;top:521px;width:75.53px;height:34px"></a>
+<a class="hit" title="Fair Fight" style="left:877.36px;top:521px;width:77.77px;height:34px"></a>
+<a class="hit" title="Supercharged" style="left:1026.13px;top:521px;width:103.87px;height:34px"></a>
+<a class="hit" title="Ch-Cht" style="left:198px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" title="Cyth" style="left:371.14px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" title="Human" style="left:544.29px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" title="Maug" style="left:717.43px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" title="Re&#x27;Lu" style="left:890.57px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" title="Tarth" style="left:1063.71px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" title="Uva Mosk" style="left:1236.86px;top:678px;width:165.14px;height:110px"></a>
+<a class="hit" href="../modern/landing.html" title="Next" style="left:1342.5px;top:820px;width:59.5px;height:36px"></a>
+<a class="hit" href="../modern/single.html" title="Back" style="left:1272.86px;top:820px;width:61.64px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-race-2f4537.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_race" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:10.24px;top:25.6px;width:1003.52px;height:716.8px;background:#02080c;"></i>
+   <div class="m_glass" style="left:10px;top:25px;width:1004px;height:718px">
+    <i class="glass" style="left:0.24px;top:0.6px;width:1003.52px;height:716.8px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/place-the-building-first-or-right-click--048318.webp" style="left:24.32px;top:35.84px;width:21.33px;height:25.6px;">
+   <div class="m_glow" style="left:58px;top:36px;width:136px;height:22px">
+    <b class="f1" style="left:0.03px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHOOSE A RACE</b>
+   </div>
+   <div class="head_button" style="left:984px;top:41px;width:14px;height:15px">
+    <svg style="left:0.06px;top:0.99px;" width="13.31" height="13.31"><path d="M0.86 0.85L12.46 12.45M0.86 12.45L12.46 0.85" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <div class="head_button" style="left:955px;top:39px;width:7px;height:18px">
+    <b class="f1" style="left:0.09px;top:0px;font-size:14px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:10.24px;top:71.68px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="hero" style="left:25px;top:88px;width:410px;height:510px">
+   <i style="left:0.6px;top:0.04px;width:408.58px;height:509.29px;background:linear-gradient(#0b1118,#020304);"></i>
+   <i style="left:0.6px;top:0.04px;width:408.58px;height:509.29px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/hero-b7ac70.webp" style="left:-1.12px;top:-1.69px;width:410.81px;height:512.63px"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hero-d689f7.webp" style="left:23.81px;top:0.04px;width:362.16px;height:509.29px;">
+   <i style="left:0.6px;top:280.15px;width:408.58px;height:229.18px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.6px;top:0.04px;width:408.58px;height:509.29px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:14.25px;top:448px;font-size:11px;color:var(--text-dim);">Your race</b>
+   <b class="f1" style="left:14.25px;top:463px;font-size:29px;color:#ffffff;">Tarth</b>
+  </div>
+  <b style="left:454.66px;top:92px;font-size:13px;color:var(--green);">Select which race you will command.</b>
+  <b class="f1" style="left:454.66px;top:115px;font-size:29px;color:#ffffff;">Tarth</b>
+  <div class="m_wrap" style="left:454px;top:158px;width:536px;height:57px">
+   <b style="left:0.66px;top:0px;font-size:14px;color:var(--text);">(Boosted) An easier level.  Your starting resources are slightly increased, your military is a little</b>
+   <b style="left:0.66px;top:20px;font-size:14px;color:var(--text);">stronger, and your production is faster than normal.  Your game score will take a twenty-five</b>
+   <b style="left:0.66px;top:39px;font-size:14px;color:var(--text);">percent hit.</b>
+  </div>
+  <div class="mg_race_traits" style="left:454px;top:229px;width:392px;height:197px">
+   <b class="f1" style="left:0.66px;top:0px;font-size:10px;color:var(--green);letter-spacing:1.18px;">STRENGTHS</b>
+   <i style="left:1.51px;top:24.59px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:20px;font-size:12px;color:var(--green);">Food +50%</b>
+   <i style="left:1.51px;top:42.51px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:38px;font-size:12px;color:var(--green);">Infantry attack +20%</b>
+   <i style="left:1.51px;top:60.43px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:56px;font-size:12px;color:var(--green);">Infantry defense +20%</b>
+   <i style="left:1.51px;top:78.35px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:74px;font-size:12px;color:var(--green);">Artillery attack +10%</b>
+   <i style="left:1.51px;top:96.27px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:92px;font-size:12px;color:var(--green);">Artillery defense +20%</b>
+   <i style="left:1.51px;top:114.19px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:110px;font-size:12px;color:var(--green);">Aircraft defense +10%</b>
+   <i style="left:1.51px;top:132.11px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:128px;font-size:12px;color:var(--green);">Defense post attack +10%</b>
+   <i style="left:1.51px;top:150.03px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:145px;font-size:12px;color:var(--green);">Defense post defense +10%</b>
+   <i style="left:1.51px;top:167.95px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:163px;font-size:12px;color:var(--green);">Enemy spies caught +10</b>
+   <i style="left:1.51px;top:185.87px;width:4.27px;height:4.27px;background:var(--green);"></i>
+   <b style="left:12.6px;top:181px;font-size:12px;color:var(--green);">Juggernaut</b>
+   <b class="f1" style="left:272.53px;top:0px;font-size:10px;color:var(--red);letter-spacing:1.18px;">WEAKNESSES</b>
+   <i style="left:273.38px;top:24.59px;width:4.27px;height:4.27px;background:var(--red);"></i>
+   <b style="left:284.47px;top:20px;font-size:12px;color:var(--red);">Naval attack -10%</b>
+   <i style="left:273.38px;top:42.51px;width:4.27px;height:4.27px;background:var(--red);"></i>
+   <b style="left:284.47px;top:38px;font-size:12px;color:var(--red);">Naval defense -20%</b>
+   <i style="left:273.38px;top:60.43px;width:4.27px;height:4.27px;background:var(--red);"></i>
+   <b style="left:284.47px;top:56px;font-size:12px;color:var(--red);">Own spies caught +20</b>
+  </div>
+  <b class="f1" style="left:454.66px;top:446px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">PLAYER SKILL LEVEL</b>
+  <i style="left:454.66px;top:464.36px;width:343.32px;height:29.01px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+  <i style="left:454.66px;top:464.36px;width:343.32px;height:29.01px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:464.9px;top:470px;font-size:12px;color:var(--tactical-text-dim);">Hog-Tied</b>
+  <b class="f1" style="left:528.17px;top:470px;font-size:12px;color:var(--tactical-text-dim);">Hindered</b>
+  <b class="f1" style="left:592.62px;top:470px;font-size:12px;color:var(--tactical-text-dim);">Fair Fight</b>
+  <i style="left:648.75px;top:464.36px;width:60.58px;height:29.01px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:658.99px;top:470px;font-size:12px;color:#ffffff;">Boosted</b>
+  <b class="f1" style="left:719.58px;top:470px;font-size:12px;color:var(--tactical-text-dim);">Supercharged</b>
+  <div class="m_card_pic" style="left:25px;top:604px;width:134px;height:69px">
+   <i style="left:0.6px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.6px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/ch-cht-424565.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.6px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.6px;top:0.16px;width:133.12px;height:68.27px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.13px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:27.05px;top:46px;font-size:12px;color:var(--text);">Ch-Cht</b>
+  </div>
+  <div class="m_card_pic" style="left:165px;top:604px;width:134px;height:69px">
+   <i style="left:0.55px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.55px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/cyth-9fffaf.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.55px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.55px;top:0.16px;width:133.12px;height:68.27px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.08px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:27px;top:46px;font-size:12px;color:var(--text);">Cyth</b>
+  </div>
+  <div class="m_card_pic" style="left:305px;top:604px;width:134px;height:69px">
+   <i style="left:0.49px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.49px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/human-1deba8.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.49px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.49px;top:0.16px;width:133.12px;height:68.27px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.03px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26.95px;top:46px;font-size:12px;color:var(--text);">Human</b>
+  </div>
+  <div class="m_card_pic" style="left:445px;top:604px;width:134px;height:69px">
+   <i style="left:0.44px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.44px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-a20fba.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.44px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.44px;top:0.16px;width:133.12px;height:68.27px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:8.97px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26.89px;top:46px;font-size:12px;color:var(--text);">Maug</b>
+  </div>
+  <div class="m_card_pic" style="left:585px;top:604px;width:134px;height:69px">
+   <i style="left:0.39px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.39px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/re-lu-f9073e.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.39px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.39px;top:0.16px;width:133.12px;height:68.27px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:8.92px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26.84px;top:46px;font-size:12px;color:var(--text);">Re'Lu</b>
+  </div>
+  <div class="m_card_pic" style="left:725px;top:604px;width:134px;height:69px">
+   <i style="left:0.33px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 22%,#0000));"></i>
+   <i style="left:1.33px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/tarth-c7fc41.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.33px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.33px;top:0.16px;width:133.12px;height:68.27px;border:2px solid var(--cyan);"></i>
+   <i style="left:8.87px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid var(--cyan);"></i>
+   <i style="left:12.21px;top:51.29px;width:5.26px;height:5.26px;background:var(--cyan);"></i>
+   <b class="f1" style="left:26.79px;top:46px;font-size:12px;color:#ffffff;">Tarth</b>
+  </div>
+  <div class="m_card_pic" style="left:865px;top:604px;width:134px;height:69px">
+   <i style="left:0.28px;top:0.16px;width:133.12px;height:68.27px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.28px;top:1.16px;width:131.12px;height:66.27px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-4e76f4.webp" style="left:-0.62px;top:-0.49px;width:132.35px;height:67.04px"></i>
+   <i style="left:1.28px;top:25.76px;width:131.12px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.28px;top:0.16px;width:133.12px;height:68.27px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:8.81px;top:47.95px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26.73px;top:46px;font-size:12px;color:var(--text);">Uva Mosk</b>
+  </div>
+  <i style="left:10.24px;top:687.79px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:947px;top:699px;width:52px;height:32px">
+   <i style="left:0.63px;top:0.73px;width:50.77px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+    <i style="left:0.63px;top:0.73px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.57px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">NEXT</b>
+  </div>
+  <div class="m_button" style="left:888px;top:699px;width:53px;height:32px">
+   <i style="left:0.2px;top:0.73px;width:52.6px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:32px">
+    <i style="left:0.2px;top:0.73px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.14px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">BACK</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/single.html" title="Close" style="left:976.21px;top:34.13px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:943.79px;top:34.13px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../modern/single.html" title="Close" style="left:976.21px;top:34.13px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:943.79px;top:34.13px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Hog-Tied" style="left:454.66px;top:464.36px;width:63.27px;height:29.01px"></a>
+<a class="hit" title="Hindered" style="left:517.93px;top:464.36px;width:64.46px;height:29.01px"></a>
+<a class="hit" title="Fair Fight" style="left:582.38px;top:464.36px;width:66.37px;height:29.01px"></a>
+<a class="hit" title="Supercharged" style="left:709.34px;top:464.36px;width:88.64px;height:29.01px"></a>
+<a class="hit" title="Ch-Cht" style="left:25.6px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" title="Cyth" style="left:165.55px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" title="Human" style="left:305.49px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" title="Maug" style="left:445.44px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" title="Re&#x27;Lu" style="left:585.39px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" title="Tarth" style="left:725.33px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" title="Uva Mosk" style="left:865.28px;top:604.16px;width:133.12px;height:68.27px"></a>
+<a class="hit" href="../modern/landing.html" title="Next" style="left:947.63px;top:699.73px;width:50.77px;height:30.72px"></a>
+<a class="hit" href="../modern/single.html" title="Back" style="left:888.2px;top:699.73px;width:52.6px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-race-9c80d7.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_race" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:14.4px;top:36px;width:781.2px;height:1008px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:36px;width:782px;height:1008px">
+    <i class="glass" style="left:0.4px;top:0px;width:781.2px;height:1008px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/place-the-building-first-or-right-click--048318.webp" style="left:34.2px;top:50.4px;width:30px;height:36px;">
+   <div class="m_glow" style="left:81px;top:49px;width:192px;height:34px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">CHOOSE A RACE</b>
+    <b class="f1" style="left:0.6px;top:3px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHOOSE A RACE</b>
+   </div>
+   <div class="head_button" style="left:753px;top:59px;width:20px;height:19px">
+    <svg style="left:0.84px;top:0.04px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <div class="head_button" style="left:713px;top:54px;width:10px;height:25px">
+    <b class="f1" style="left:0.1px;top:0px;font-size:19px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:14.4px;top:100.8px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="hero" style="left:36px;top:123px;width:738px;height:202px">
+   <i style="left:0px;top:0.4px;width:738px;height:201.6px;background:linear-gradient(#0b1118,#020304);"></i>
+   <i style="left:0px;top:0.4px;width:738px;height:201.6px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/hero-f46bef.webp" style="left:-2.03px;top:-1.81px;width:742.03px;height:206.13px"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hero-142f0a.webp" style="left:297.32px;top:0.4px;width:143.36px;height:201.6px;">
+   <i style="left:0px;top:111.28px;width:738px;height:90.72px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0.4px;width:738px;height:201.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:19.2px;top:115px;font-size:16px;color:var(--text-dim);">Your race</b>
+   <b class="f1" style="left:19.2px;top:137px;font-size:41px;color:#ffffff;">Tarth</b>
+  </div>
+  <b style="left:36px;top:344px;font-size:18px;color:var(--green);">Select which race you will command.</b>
+  <div class="m_wrap" style="left:36px;top:377px;width:726px;height:81px">
+   <b style="left:0px;top:0px;font-size:19px;color:var(--text);">(Boosted) An easier level.  Your starting resources are slightly increased, your military is a little</b>
+   <b style="left:0px;top:28px;font-size:19px;color:var(--text);">stronger, and your production is faster than normal.  Your game score will take a twenty-five</b>
+   <b style="left:0px;top:56px;font-size:19px;color:var(--text);">percent hit.</b>
+  </div>
+  <div class="mg_race_traits" style="left:36px;top:477px;width:537px;height:277px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--green);letter-spacing:1.66px;">STRENGTHS</b>
+   <i style="left:1.2px;top:35.2px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:28px;font-size:17px;color:var(--green);">Food +50%</b>
+   <i style="left:1.2px;top:60.4px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:54px;font-size:17px;color:var(--green);">Infantry attack +20%</b>
+   <i style="left:1.2px;top:85.6px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:79px;font-size:17px;color:var(--green);">Infantry defense +20%</b>
+   <i style="left:1.2px;top:110.8px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:104px;font-size:17px;color:var(--green);">Artillery attack +10%</b>
+   <i style="left:1.2px;top:136px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:129px;font-size:17px;color:var(--green);">Artillery defense +20%</b>
+   <i style="left:1.2px;top:161.2px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:154px;font-size:17px;color:var(--green);">Aircraft defense +10%</b>
+   <i style="left:1.2px;top:186.4px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:180px;font-size:17px;color:var(--green);">Defense post attack +10%</b>
+   <i style="left:1.2px;top:211.6px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:205px;font-size:17px;color:var(--green);">Defense post defense +10%</b>
+   <i style="left:1.2px;top:236.8px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:230px;font-size:17px;color:var(--green);">Enemy spies caught +10</b>
+   <i style="left:1.2px;top:262px;width:6px;height:6px;background:var(--green);"></i>
+   <b style="left:16.8px;top:255px;font-size:17px;color:var(--green);">Juggernaut</b>
+   <b class="f1" style="left:369px;top:0px;font-size:14px;color:var(--red);letter-spacing:1.66px;">WEAKNESSES</b>
+   <i style="left:370.2px;top:35.2px;width:6px;height:6px;background:var(--red);"></i>
+   <b style="left:385.8px;top:28px;font-size:17px;color:var(--red);">Naval attack -10%</b>
+   <i style="left:370.2px;top:60.4px;width:6px;height:6px;background:var(--red);"></i>
+   <b style="left:385.8px;top:54px;font-size:17px;color:var(--red);">Naval defense -20%</b>
+   <i style="left:370.2px;top:85.6px;width:6px;height:6px;background:var(--red);"></i>
+   <b style="left:385.8px;top:79px;font-size:17px;color:var(--red);">Own spies caught +20</b>
+  </div>
+  <b class="f1" style="left:36px;top:782px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">PLAYER SKILL LEVEL</b>
+  <i style="left:36px;top:808.6px;width:482.79px;height:40.8px;background:color-mix(in srgb,var(--tactical-field) 90%,#0000);"></i>
+  <i style="left:36px;top:808.6px;width:482.79px;height:40.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:50.4px;top:817px;font-size:17px;color:var(--tactical-text-dim);">Hog-Tied</b>
+  <b class="f1" style="left:139.38px;top:817px;font-size:17px;color:var(--tactical-text-dim);">Hindered</b>
+  <b class="f1" style="left:230.02px;top:817px;font-size:17px;color:var(--tactical-text-dim);">Fair Fight</b>
+  <i style="left:308.95px;top:808.6px;width:85.2px;height:40.8px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:323.35px;top:817px;font-size:17px;color:#ffffff;">Boosted</b>
+  <b class="f1" style="left:408.54px;top:817px;font-size:17px;color:var(--tactical-text-dim);">Supercharged</b>
+  <div class="m_card_pic" style="left:36px;top:849px;width:98px;height:97px">
+   <i style="left:0px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1px;top:1.6px;width:95.2px;height:94px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/ch-cht-6c78e5.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0.6px;width:97.2px;height:96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:37.2px;top:64px;font-size:17px;color:var(--text);">Ch-Cht</b>
+  </div>
+  <div class="m_card_pic" style="left:142px;top:849px;width:98px;height:97px">
+   <i style="left:0.8px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.8px;top:1.6px;width:95.2px;height:94px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/cyth-64f293.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1.8px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.8px;top:0.6px;width:97.2px;height:96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.8px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:38px;top:64px;font-size:17px;color:var(--text);">Cyth</b>
+  </div>
+  <div class="m_card_pic" style="left:249px;top:849px;width:98px;height:97px">
+   <i style="left:0.6px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.6px;top:1.6px;width:95.2px;height:94px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/human-0dc335.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1.6px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.6px;top:0.6px;width:97.2px;height:96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.6px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:37.8px;top:64px;font-size:17px;color:var(--text);">Human</b>
+  </div>
+  <div class="m_card_pic" style="left:356px;top:849px;width:98px;height:97px">
+   <i style="left:0.4px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.4px;top:1.6px;width:95.2px;height:94px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-f455eb.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1.4px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.4px;top:0.6px;width:97.2px;height:96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.4px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:37.6px;top:64px;font-size:17px;color:var(--text);">Maug</b>
+  </div>
+  <div class="m_card_pic" style="left:463px;top:849px;width:98px;height:97px">
+   <i style="left:0.2px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.2px;top:1.6px;width:95.2px;height:94px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/re-lu-f85a81.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1.2px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.2px;top:0.6px;width:97.2px;height:96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.2px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:37.4px;top:64px;font-size:17px;color:var(--text);">Re'Lu</b>
+  </div>
+  <div class="m_card_pic" style="left:570px;top:849px;width:98px;height:97px">
+   <i style="left:0px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 22%,#0000));"></i>
+   <i style="left:1px;top:1.6px;width:95.2px;height:94px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/tarth-c555c9.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0.6px;width:97.2px;height:96px;border:2px solid var(--cyan);"></i>
+   <i style="left:12px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid var(--cyan);"></i>
+   <i style="left:16.7px;top:72.5px;width:7.39px;height:7.39px;background:var(--cyan);"></i>
+   <b class="f1" style="left:37.2px;top:64px;font-size:17px;color:#ffffff;">Tarth</b>
+  </div>
+  <div class="m_card_pic" style="left:676px;top:849px;width:98px;height:97px">
+   <i style="left:0.8px;top:0.6px;width:97.2px;height:96px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.8px;top:1.6px;width:95.2px;height:94px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-0762e7.webp" style="left:-0.45px;top:-0.33px;width:96.09px;height:94.83px"></i>
+   <i style="left:1.8px;top:36.6px;width:95.2px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.8px;top:0.6px;width:97.2px;height:96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.8px;top:67.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:38px;top:64px;font-size:17px;color:var(--text);">Uva M...</b>
+  </div>
+  <i style="left:14.4px;top:967.2px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:702px;top:984px;width:72px;height:44px">
+   <i style="left:0.6px;top:0px;width:71.4px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.6px;top:0px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:17.4px;top:10px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">NEXT</b>
+  </div>
+  <div class="m_button" style="left:619px;top:984px;width:74px;height:44px">
+   <i style="left:0.03px;top:0px;width:73.97px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.03px;top:0px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:16.83px;top:10px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">BACK</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/single.html" title="Close" style="left:742.8px;top:48px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:697.2px;top:48px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../modern/single.html" title="Close" style="left:742.8px;top:48px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:697.2px;top:48px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Hog-Tied" style="left:36px;top:808.6px;width:88.98px;height:40.8px"></a>
+<a class="hit" title="Hindered" style="left:124.98px;top:808.6px;width:90.64px;height:40.8px"></a>
+<a class="hit" title="Fair Fight" style="left:215.62px;top:808.6px;width:93.33px;height:40.8px"></a>
+<a class="hit" title="Supercharged" style="left:394.14px;top:808.6px;width:124.64px;height:40.8px"></a>
+<a class="hit" title="Ch-Cht" style="left:36px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" title="Cyth" style="left:142.8px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" title="Human" style="left:249.6px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" title="Maug" style="left:356.4px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" title="Re&#x27;Lu" style="left:463.2px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" title="Tarth" style="left:570px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" title="Uva Mosk" style="left:676.8px;top:849.6px;width:97.2px;height:96px"></a>
+<a class="hit" href="../modern/landing.html" title="Next" style="left:702.6px;top:984px;width:71.4px;height:43.2px"></a>
+<a class="hit" href="../modern/single.html" title="Back" style="left:619.03px;top:984px;width:73.97px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

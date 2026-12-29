@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alliances - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="alliances/alliances-offer">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-alliances-offer-636dc3.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_ally" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="mp_full_window" style="left:0px;top:0px;width:1600px;height:900px">
+   <i style="left:0px;top:0px;width:1600px;height:900px;background:#040609;"></i>
+   <i style="left:12px;top:12px;width:1576px;height:876px;background:#02080c;"></i>
+   <div class="m_glass" style="left:12px;top:12px;width:1576px;height:876px">
+    <i class="glass" style="left:0px;top:0px;width:1576px;height:876px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:32px;top:26px;width:110px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">ALLIANCES</b>
+   </div>
+   <svg style="left:1551px;top:34px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+   <b class="f1" style="left:1511.78px;top:28px;font-size:18px;color:var(--text);">?</b>
+   <i style="left:12px;top:70px;width:1576px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12px;top:826px;width:1576px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:28px;top:86px;width:167px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">PACTS BETWEEN THE RACES</b>
+  </div>
+  <div class="draw_ally_grid" style="left:184px;top:158px;width:653px;height:591px">
+   <div class="ally_face" style="left:249px;top:0px;width:65px;height:64px">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-93a393.webp" style="left:0.08px;top:1.05px;width:64px;height:61.9px;">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:271.14px;top:69px;font-size:13px;color:#ffffff;">You</b>
+   <div class="ally_face" style="left:399px;top:0px;width:65px;height:64px">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-cdf51a.webp" style="left:0.08px;top:1.05px;width:64px;height:61.9px;">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:405.96px;top:69px;font-size:13px;color:var(--text);">Uva Mosk</b>
+   <div class="ally_face" style="left:549px;top:0px;width:65px;height:64px">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.08px;top:1.05px;width:64px;height:61.9px;">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:563.84px;top:69px;font-size:13px;color:var(--text);">ChCh't</b>
+   <i style="left:0.08px;top:90px;width:202px;height:142px;background:var(--steel-1);"></i>
+   <i style="left:0.08px;top:90px;width:202px;height:142px;border:1px solid var(--edge);"></i>
+   <div class="ally_face" style="left:132px;top:129px;width:65px;height:64px">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-cdf51a.webp" style="left:0.08px;top:1.05px;width:64px;height:61.9px;">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:10.08px;top:143px;font-size:15px;color:#ffffff;">Uva Mosk</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:10.48px;top:162px;width:25.2px;height:18px;">
+   <b style="left:42.08px;top:163px;font-size:13px;color:var(--text-dim);">Neutral</b>
+   <i style="left:210.08px;top:90px;width:142px;height:142px;background:var(--well);"></i>
+   <i style="left:210.08px;top:90px;width:142px;height:142px;border:1px solid var(--edge-hi);"></i>
+   <i style="left:213.08px;top:93px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:282.58px;top:93px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:213.08px;top:162.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:282.58px;top:162.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:0.08px;top:240px;width:202px;height:142px;background:color-mix(in srgb,var(--blue) 20%,#0000);"></i>
+   <i style="left:0.08px;top:240px;width:202px;height:142px;border:1px solid var(--cyan);"></i>
+   <div class="ally_face" style="left:132px;top:279px;width:65px;height:64px">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.08px;top:1.05px;width:64px;height:61.9px;">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:10.08px;top:293px;font-size:15px;color:#ffffff;">ChCh't</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:10.48px;top:312px;width:25.2px;height:18px;">
+   <b style="left:42.08px;top:313px;font-size:13px;color:var(--text-dim);">Neutral</b>
+   <i style="left:210.08px;top:240px;width:142px;height:142px;background:var(--well);"></i>
+   <i style="left:210.08px;top:240px;width:142px;height:142px;border:2px solid var(--cyan);"></i>
+   <i style="left:213.08px;top:243px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:282.58px;top:243px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:213.08px;top:312.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:282.58px;top:312.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:360.08px;top:240px;width:142px;height:142px;background:var(--well);"></i>
+   <i style="left:360.08px;top:240px;width:142px;height:142px;border:1px solid var(--edge);"></i>
+   <i style="left:363.08px;top:243px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:432.58px;top:243px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:363.08px;top:312.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:432.58px;top:312.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:0.08px;top:390px;width:202px;height:142px;background:var(--steel-1);"></i>
+   <i style="left:0.08px;top:390px;width:202px;height:142px;border:1px solid var(--edge);"></i>
+   <div class="ally_face" style="left:132px;top:429px;width:65px;height:64px">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/cyth-750926.webp" style="left:0.08px;top:1.05px;width:64px;height:61.9px;">
+    <i style="left:0.08px;top:0px;width:64px;height:64px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:10.08px;top:443px;font-size:15px;color:#ffffff;">Cyth</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:10.48px;top:462px;width:25.2px;height:18px;">
+   <b style="left:42.08px;top:463px;font-size:13px;color:var(--text-dim);">Neutral</b>
+   <i style="left:210.08px;top:390px;width:142px;height:142px;background:var(--well);"></i>
+   <i style="left:210.08px;top:390px;width:142px;height:142px;border:1px solid var(--edge-hi);"></i>
+   <i style="left:213.08px;top:393px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:282.58px;top:393px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:213.08px;top:462.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:282.58px;top:462.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:360.08px;top:390px;width:142px;height:142px;background:var(--well);"></i>
+   <i style="left:360.08px;top:390px;width:142px;height:142px;border:1px solid var(--edge);"></i>
+   <i style="left:363.08px;top:393px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:432.58px;top:393px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:363.08px;top:462.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:432.58px;top:462.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:510.08px;top:390px;width:142px;height:142px;background:var(--well);"></i>
+   <i style="left:510.08px;top:390px;width:142px;height:142px;border:1px solid var(--edge);"></i>
+   <i style="left:513.08px;top:393px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:582.58px;top:393px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:513.08px;top:462.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <i style="left:582.58px;top:462.5px;width:66.5px;height:66.5px;background:var(--steel-1);"></i>
+   <div class="ally_pact" style="left:0px;top:548px;width:21px;height:20px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-4f2ea4.webp" style="left:0.08px;top:0px;width:20px;height:20px;">
+   </div>
+   <b style="left:25.08px;top:550px;font-size:13px;color:var(--text-dim);">Non-aggression</b>
+   <div class="ally_pact" style="left:119px;top:548px;width:21px;height:20px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-6d45a6.webp" style="left:0.68px;top:0px;width:20px;height:20px;">
+   </div>
+   <b style="left:144.68px;top:550px;font-size:13px;color:var(--text-dim);">Military</b>
+   <div class="ally_pact" style="left:197px;top:548px;width:21px;height:20px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-15b762.webp" style="left:0.52px;top:0px;width:20px;height:20px;">
+   </div>
+   <b style="left:222.52px;top:550px;font-size:13px;color:var(--text-dim);">Victory</b>
+   <div class="ally_pact" style="left:272px;top:548px;width:21px;height:20px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-bafece.webp" style="left:0.51px;top:0px;width:20px;height:20px;">
+   </div>
+   <b style="left:297.51px;top:550px;font-size:13px;color:var(--text-dim);">Technology</b>
+   <div class="ally_pact" style="left:369px;top:548px;width:21px;height:20px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-73229a.webp" style="left:0.59px;top:0px;width:20px;height:20px;">
+   </div>
+   <b style="left:394.59px;top:550px;font-size:13px;color:var(--text-dim);">Intelligence</b>
+   <b style="left:0.08px;top:574px;font-size:13px;color:var(--text-faint);">The first column holds your pacts; the others, the pacts between the other races as last turn left them.</b>
+  </div>
+  <div class="mp_section" style="left:1016px;top:86px;width:194px;height:16px">
+   <b class="f1" style="left:0.16px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">RELATIONSHIP WITH THE CHCH'T</b>
+  </div>
+  <div class="ally_face" style="left:1016px;top:112px;width:73px;height:72px">
+   <i style="left:0.16px;top:0px;width:72px;height:72px;background:var(--well);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.16px;top:1.18px;width:72px;height:69.64px;">
+   <i style="left:0.16px;top:0px;width:72px;height:72px;border:1px solid var(--edge-hi);"></i>
+  </div>
+  <b class="f1" style="left:1102.16px;top:122px;font-size:22px;color:#ffffff;">ChCh't</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:1102.16px;top:154px;width:28px;height:20px;">
+  <b style="left:1136.16px;top:155px;font-size:14px;color:var(--text-dim);">Neutral</b>
+  <i style="left:1016.16px;top:204px;width:8px;height:8px;background:var(--green);border-radius:4px;"></i>
+  <b style="left:1032.16px;top:198px;font-size:14px;color:var(--text);">Propose Non-aggression pact to the ChCh't</b>
+  <i style="left:1016.16px;top:228px;width:8px;height:8px;background:var(--edge);border-radius:4px;"></i>
+  <b style="left:1032.16px;top:222px;font-size:14px;color:var(--text-dim);">No Victory pact with the ChCh't</b>
+  <i style="left:1016.16px;top:252px;width:8px;height:8px;background:var(--edge);border-radius:4px;"></i>
+  <b style="left:1032.16px;top:246px;font-size:14px;color:var(--text-dim);">No Technology pact with the ChCh't</b>
+  <i style="left:1016.16px;top:276px;width:8px;height:8px;background:var(--edge);border-radius:4px;"></i>
+  <b style="left:1032.16px;top:270px;font-size:14px;color:var(--text-dim);">No Intelligence pact with the ChCh't</b>
+  <div class="mp_section" style="left:1016px;top:310px;width:37px;height:16px">
+   <b class="f1" style="left:0.16px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">OFFER</b>
+  </div>
+  <i style="left:1016.16px;top:334px;width:273.92px;height:86px;background:var(--steel-1);"></i>
+  <i style="left:1016.16px;top:334px;width:273.92px;height:86px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/propose-non-aggresion-7d4525.webp" style="left:1026.16px;top:344px;width:66px;height:66px;">
+  <div class="m_wrap" style="left:1102px;top:350px;width:134px;height:18px">
+   <b class="f1" style="left:0.16px;top:0px;font-size:14px;color:var(--text);">Propose Non Aggresion</b>
+  </div>
+  <i style="left:1298.08px;top:334px;width:273.92px;height:86px;background:var(--steel-1);"></i>
+  <i style="left:1298.08px;top:334px;width:273.92px;height:86px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-alliance-pact-f39df8.webp" style="left:1308.08px;top:344px;width:66px;height:66px;">
+  <div class="m_wrap" style="left:1384px;top:350px;width:92px;height:18px">
+   <b class="f1" style="left:0.08px;top:0px;font-size:14px;color:var(--text);">No Alliance Pact</b>
+  </div>
+  <i style="left:1016.16px;top:428px;width:273.92px;height:86px;background:var(--steel-1);"></i>
+  <i style="left:1016.16px;top:428px;width:273.92px;height:86px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-technology-pact-00b114.webp" style="left:1026.16px;top:438px;width:66px;height:66px;">
+  <div class="m_wrap" style="left:1102px;top:444px;width:112px;height:18px">
+   <b class="f1" style="left:0.16px;top:0px;font-size:14px;color:var(--text);">No Technology Pact</b>
+  </div>
+  <i style="left:1298.08px;top:428px;width:273.92px;height:86px;background:var(--steel-1);"></i>
+  <i style="left:1298.08px;top:428px;width:273.92px;height:86px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-intelligence-pact-44b563.webp" style="left:1308.08px;top:438px;width:66px;height:66px;">
+  <div class="m_wrap" style="left:1384px;top:444px;width:114px;height:18px">
+   <b class="f1" style="left:0.08px;top:0px;font-size:14px;color:var(--text);">No Intelligence Pact</b>
+  </div>
+  <div class="m_button" style="left:1453px;top:839px;width:119px;height:36px">
+   <i style="left:0.27px;top:0px;width:118.73px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.27px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.27px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">SUBMIT OFFER</b>
+  </div>
+  <div class="m_button" style="left:1297px;top:839px;width:149px;height:36px">
+   <i style="left:0.8px;top:0px;width:147.47px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0.8px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.8px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">RESET SELECTIONS</b>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1540px;top:23px;width:36px;height:36px"></a>
+<a class="hit" title="Help" style="left:1498px;top:23px;width:36px;height:36px"></a>
+<a class="hit" title="Uva Mosk" style="left:184.08px;top:248px;width:202px;height:142px"></a>
+<a class="hit" title="Cyth" style="left:184.08px;top:548px;width:202px;height:142px"></a>
+<a class="hit" title="Propose Non Aggresion" style="left:1016.16px;top:334px;width:273.92px;height:86px"></a>
+<a class="hit" title="No Alliance Pact" style="left:1298.08px;top:334px;width:273.92px;height:86px"></a>
+<a class="hit" title="No Technology Pact" style="left:1016.16px;top:428px;width:273.92px;height:86px"></a>
+<a class="hit" title="No Intelligence Pact" style="left:1298.08px;top:428px;width:273.92px;height:86px"></a>
+<a class="hit" href="../pactoffer/pactoffer.html" title="Submit Offer" style="left:1453.27px;top:839px;width:118.73px;height:36px"></a>
+<a class="hit" title="Reset Selections" style="left:1297.8px;top:839px;width:147.47px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-alliances-offer-1e9d9d.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_ally" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="mp_full_window" style="left:0px;top:0px;width:1024px;height:768px">
+   <i style="left:0px;top:0px;width:1024px;height:768px;background:#040609;"></i>
+   <i style="left:10.24px;top:10.24px;width:1003.52px;height:747.52px;background:#02080c;"></i>
+   <div class="m_glass" style="left:10px;top:10px;width:1004px;height:748px">
+    <i class="glass" style="left:0.24px;top:0.24px;width:1003.52px;height:747.52px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:27px;top:23px;width:94px;height:22px">
+    <b class="f1" style="left:0.31px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000);">ALLIANCES</b>
+   </div>
+   <svg style="left:982.18px;top:29.02px;" width="11.95" height="11.95"><path d="M0.86 0.86L11.1 11.09M11.1 0.86L0.86 11.09" style="stroke:var(--text);stroke-width:1.71"/></svg>
+   <b class="f1" style="left:948.72px;top:24px;font-size:15px;color:var(--text);">?</b>
+   <i style="left:10.24px;top:59.73px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.24px;top:704.85px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:23px;top:74px;width:141px;height:13px">
+   <b class="f1" style="left:0.89px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">PACTS BETWEEN THE RACES</b>
+  </div>
+  <div class="draw_ally_grid" style="left:47px;top:134px;width:558px;height:506px">
+   <div class="ally_face" style="left:213px;top:0px;width:55px;height:56px">
+    <i style="left:0.33px;top:0.83px;width:54.61px;height:54.61px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-93a393.webp" style="left:0.33px;top:1.72px;width:54.61px;height:52.82px;">
+    <i style="left:0.33px;top:0.83px;width:54.61px;height:54.61px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:232.16px;top:60px;font-size:11px;color:#ffffff;">You</b>
+   <div class="ally_face" style="left:341px;top:0px;width:55px;height:56px">
+    <i style="left:0.33px;top:0.83px;width:54.61px;height:54.61px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-cdf51a.webp" style="left:0.33px;top:1.72px;width:54.61px;height:52.82px;">
+    <i style="left:0.33px;top:0.83px;width:54.61px;height:54.61px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:347.2px;top:60px;font-size:11px;color:var(--text);">Uva Mosk</b>
+   <div class="ally_face" style="left:469px;top:0px;width:55px;height:56px">
+    <i style="left:0.33px;top:0.83px;width:54.61px;height:54.61px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.33px;top:1.72px;width:54.61px;height:52.82px;">
+    <i style="left:0.33px;top:0.83px;width:54.61px;height:54.61px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:481.93px;top:60px;font-size:11px;color:var(--text);">ChCh't</b>
+   <i style="left:0.85px;top:77.63px;width:172.37px;height:121.17px;background:var(--steel-1);"></i>
+   <i style="left:0.85px;top:77.63px;width:172.37px;height:121.17px;border:1px solid var(--edge);"></i>
+   <div class="ally_face" style="left:113px;top:110px;width:56px;height:56px">
+    <i style="left:0.49px;top:0.91px;width:54.61px;height:54.61px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-cdf51a.webp" style="left:0.49px;top:1.8px;width:54.61px;height:52.82px;">
+    <i style="left:0.49px;top:0.91px;width:54.61px;height:54.61px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:9.39px;top:123px;font-size:13px;color:#ffffff;">Uva Mosk</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:9.73px;top:139.07px;width:21.5px;height:15.36px;">
+   <b style="left:36.69px;top:140px;font-size:11px;color:var(--text-dim);">Neutral</b>
+   <i style="left:180.05px;top:77.63px;width:121.17px;height:121.17px;background:var(--well);"></i>
+   <i style="left:180.05px;top:77.63px;width:121.17px;height:121.17px;border:1px solid var(--edge-hi);"></i>
+   <i style="left:182.61px;top:80.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:241.92px;top:80.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:182.61px;top:139.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:241.92px;top:139.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:0.85px;top:205.63px;width:172.37px;height:121.17px;background:color-mix(in srgb,var(--blue) 20%,#0000);"></i>
+   <i style="left:0.85px;top:205.63px;width:172.37px;height:121.17px;border:1px solid var(--cyan);"></i>
+   <div class="ally_face" style="left:113px;top:238px;width:56px;height:56px">
+    <i style="left:0.49px;top:0.91px;width:54.61px;height:54.61px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.49px;top:1.8px;width:54.61px;height:52.82px;">
+    <i style="left:0.49px;top:0.91px;width:54.61px;height:54.61px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:9.39px;top:251px;font-size:13px;color:#ffffff;">ChCh't</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:9.73px;top:267.07px;width:21.5px;height:15.36px;">
+   <b style="left:36.69px;top:268px;font-size:11px;color:var(--text-dim);">Neutral</b>
+   <i style="left:180.05px;top:205.63px;width:121.17px;height:121.17px;background:var(--well);"></i>
+   <i style="left:180.05px;top:205.63px;width:121.17px;height:121.17px;border:2px solid var(--cyan);"></i>
+   <i style="left:182.61px;top:208.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:241.92px;top:208.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:182.61px;top:267.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:241.92px;top:267.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:308.05px;top:205.63px;width:121.17px;height:121.17px;background:var(--well);"></i>
+   <i style="left:308.05px;top:205.63px;width:121.17px;height:121.17px;border:1px solid var(--edge);"></i>
+   <i style="left:310.61px;top:208.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:369.92px;top:208.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:310.61px;top:267.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:369.92px;top:267.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:0.85px;top:333.63px;width:172.37px;height:121.17px;background:var(--steel-1);"></i>
+   <i style="left:0.85px;top:333.63px;width:172.37px;height:121.17px;border:1px solid var(--edge);"></i>
+   <div class="ally_face" style="left:113px;top:366px;width:56px;height:56px">
+    <i style="left:0.49px;top:0.91px;width:54.61px;height:54.61px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/cyth-750926.webp" style="left:0.49px;top:1.8px;width:54.61px;height:52.82px;">
+    <i style="left:0.49px;top:0.91px;width:54.61px;height:54.61px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:9.39px;top:379px;font-size:13px;color:#ffffff;">Cyth</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:9.73px;top:395.07px;width:21.5px;height:15.36px;">
+   <b style="left:36.69px;top:396px;font-size:11px;color:var(--text-dim);">Neutral</b>
+   <i style="left:180.05px;top:333.63px;width:121.17px;height:121.17px;background:var(--well);"></i>
+   <i style="left:180.05px;top:333.63px;width:121.17px;height:121.17px;border:1px solid var(--edge-hi);"></i>
+   <i style="left:182.61px;top:336.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:241.92px;top:336.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:182.61px;top:395.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:241.92px;top:395.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:308.05px;top:333.63px;width:121.17px;height:121.17px;background:var(--well);"></i>
+   <i style="left:308.05px;top:333.63px;width:121.17px;height:121.17px;border:1px solid var(--edge);"></i>
+   <i style="left:310.61px;top:336.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:369.92px;top:336.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:310.61px;top:395.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:369.92px;top:395.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:436.05px;top:333.63px;width:121.17px;height:121.17px;background:var(--well);"></i>
+   <i style="left:436.05px;top:333.63px;width:121.17px;height:121.17px;border:1px solid var(--edge);"></i>
+   <i style="left:438.61px;top:336.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:497.92px;top:336.19px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:438.61px;top:395.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <i style="left:497.92px;top:395.49px;width:56.75px;height:56.75px;background:var(--steel-1);"></i>
+   <div class="ally_pact" style="left:0px;top:468px;width:18px;height:18px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-4f2ea4.webp" style="left:0.85px;top:0.45px;width:17.07px;height:17.07px;">
+   </div>
+   <b style="left:22.19px;top:470px;font-size:11px;color:var(--text-dim);">Non-aggression</b>
+   <div class="ally_pact" style="left:102px;top:468px;width:18px;height:18px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-6d45a6.webp" style="left:0.91px;top:0.45px;width:17.07px;height:17.07px;">
+   </div>
+   <b style="left:124.25px;top:470px;font-size:11px;color:var(--text-dim);">Military</b>
+   <div class="ally_pact" style="left:169px;top:468px;width:18px;height:18px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-15b762.webp" style="left:0.33px;top:0.45px;width:17.07px;height:17.07px;">
+   </div>
+   <b style="left:190.67px;top:470px;font-size:11px;color:var(--text-dim);">Victory</b>
+   <div class="ally_pact" style="left:233px;top:468px;width:18px;height:18px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-bafece.webp" style="left:0.32px;top:0.45px;width:17.07px;height:17.07px;">
+   </div>
+   <b style="left:254.66px;top:470px;font-size:11px;color:var(--text-dim);">Technology</b>
+   <div class="ally_pact" style="left:316px;top:468px;width:18px;height:18px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-73229a.webp" style="left:0.17px;top:0.45px;width:17.07px;height:17.07px;">
+   </div>
+   <b style="left:337.51px;top:470px;font-size:11px;color:var(--text-dim);">Intelligence</b>
+   <b style="left:0.85px;top:491px;font-size:11px;color:var(--text-faint);">The first column holds your pacts; the others, the pacts between the other races as last turn left them.</b>
+  </div>
+  <div class="mp_section" style="left:648px;top:74px;width:163px;height:13px">
+   <b class="f1" style="left:0.67px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">RELATIONSHIP WITH THE CHCH'T</b>
+  </div>
+  <div class="ally_face" style="left:648px;top:95px;width:63px;height:63px">
+   <i style="left:0.67px;top:0.57px;width:61.44px;height:61.44px;background:var(--well);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.67px;top:1.58px;width:61.44px;height:59.43px;">
+   <i style="left:0.67px;top:0.57px;width:61.44px;height:61.44px;border:1px solid var(--edge-hi);"></i>
+  </div>
+  <b class="f1" style="left:722.06px;top:104px;font-size:19px;color:#ffffff;">ChCh't</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:722.06px;top:131.41px;width:23.89px;height:17.07px;">
+  <b style="left:751.07px;top:132px;font-size:12px;color:var(--text-dim);">Neutral</b>
+  <i style="left:648.67px;top:174.08px;width:6.83px;height:6.83px;background:var(--green);border-radius:3.41px;"></i>
+  <b style="left:662.32px;top:169px;font-size:12px;color:var(--text);">Propose Non-aggression pact to the ChCh't</b>
+  <i style="left:648.67px;top:194.56px;width:6.83px;height:6.83px;background:var(--edge);border-radius:3.41px;"></i>
+  <b style="left:662.32px;top:190px;font-size:12px;color:var(--text-dim);">No Victory pact with the ChCh't</b>
+  <i style="left:648.67px;top:215.04px;width:6.83px;height:6.83px;background:var(--edge);border-radius:3.41px;"></i>
+  <b style="left:662.32px;top:210px;font-size:12px;color:var(--text-dim);">No Technology pact with the ChCh't</b>
+  <i style="left:648.67px;top:235.52px;width:6.83px;height:6.83px;background:var(--edge);border-radius:3.41px;"></i>
+  <b style="left:662.32px;top:231px;font-size:12px;color:var(--text-dim);">No Intelligence pact with the ChCh't</b>
+  <div class="mp_section" style="left:648px;top:265px;width:32px;height:13px">
+   <b class="f1" style="left:0.67px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">OFFER</b>
+  </div>
+  <i style="left:648.67px;top:285.01px;width:172.31px;height:73.39px;background:var(--steel-1);"></i>
+  <i style="left:648.67px;top:285.01px;width:172.31px;height:73.39px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/propose-non-aggresion-7d4525.webp" style="left:657.2px;top:293.55px;width:56.32px;height:56.32px;">
+  <div class="m_wrap" style="left:722px;top:299px;width:62px;height:31px">
+   <b class="f1" style="left:0.06px;top:0px;font-size:12px;color:var(--text);">Propose Non</b>
+   <b class="f1" style="left:0.06px;top:15px;font-size:12px;color:var(--text);">Aggresion</b>
+  </div>
+  <i style="left:827.8px;top:285.01px;width:172.31px;height:73.39px;background:var(--steel-1);"></i>
+  <i style="left:827.8px;top:285.01px;width:172.31px;height:73.39px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-alliance-pact-f39df8.webp" style="left:836.33px;top:293.55px;width:56.32px;height:56.32px;">
+  <div class="m_wrap" style="left:901px;top:299px;width:79px;height:16px">
+   <b class="f1" style="left:0.19px;top:0px;font-size:12px;color:var(--text);">No Alliance Pact</b>
+  </div>
+  <i style="left:648.67px;top:365.23px;width:172.31px;height:73.39px;background:var(--steel-1);"></i>
+  <i style="left:648.67px;top:365.23px;width:172.31px;height:73.39px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-technology-pact-00b114.webp" style="left:657.2px;top:373.76px;width:56.32px;height:56.32px;">
+  <div class="m_wrap" style="left:722px;top:379px;width:72px;height:31px">
+   <b class="f1" style="left:0.06px;top:0px;font-size:12px;color:var(--text);">No Technology</b>
+   <b class="f1" style="left:0.06px;top:15px;font-size:12px;color:var(--text);">Pact</b>
+  </div>
+  <i style="left:827.8px;top:365.23px;width:172.31px;height:73.39px;background:var(--steel-1);"></i>
+  <i style="left:827.8px;top:365.23px;width:172.31px;height:73.39px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-intelligence-pact-44b563.webp" style="left:836.33px;top:373.76px;width:56.32px;height:56.32px;">
+  <div class="m_wrap" style="left:901px;top:379px;width:73px;height:31px">
+   <b class="f1" style="left:0.19px;top:0px;font-size:12px;color:var(--text);">No Intelligence</b>
+   <b class="f1" style="left:0.19px;top:15px;font-size:12px;color:var(--text);">Pact</b>
+  </div>
+  <div class="m_button" style="left:898px;top:715px;width:103px;height:32px">
+   <i style="left:0.79px;top:0.95px;width:101.31px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+    <i style="left:0.79px;top:0.95px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.74px;top:9px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">SUBMIT OFFER</b>
+  </div>
+  <div class="m_button" style="left:766px;top:715px;width:126px;height:32px">
+   <i style="left:0.13px;top:0.95px;width:125.84px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:32px">
+    <i style="left:0.13px;top:0.95px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.07px;top:9px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">RESET SELECTIONS</b>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:972.8px;top:19.63px;width:30.72px;height:30.72px"></a>
+<a class="hit" title="Help" style="left:936.96px;top:19.63px;width:30.72px;height:30.72px"></a>
+<a class="hit" title="Uva Mosk" style="left:47.85px;top:211.63px;width:172.37px;height:121.17px"></a>
+<a class="hit" title="Cyth" style="left:47.85px;top:467.63px;width:172.37px;height:121.17px"></a>
+<a class="hit" title="Propose Non Aggresion" style="left:648.67px;top:285.01px;width:172.31px;height:73.39px"></a>
+<a class="hit" title="No Alliance Pact" style="left:827.8px;top:285.01px;width:172.31px;height:73.39px"></a>
+<a class="hit" title="No Technology Pact" style="left:648.67px;top:365.23px;width:172.31px;height:73.39px"></a>
+<a class="hit" title="No Intelligence Pact" style="left:827.8px;top:365.23px;width:172.31px;height:73.39px"></a>
+<a class="hit" href="../pactoffer/pactoffer.html" title="Submit Offer" style="left:898.79px;top:715.95px;width:101.31px;height:30.72px"></a>
+<a class="hit" title="Reset Selections" style="left:766.13px;top:715.95px;width:125.84px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-alliances-offer-36a8f6.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_ally" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="mp_full_window" style="left:0px;top:0px;width:810px;height:1080px">
+   <i style="left:0px;top:0px;width:810px;height:1080px;background:#040609;"></i>
+   <i style="left:14.4px;top:14.4px;width:781.2px;height:1051.2px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:14px;width:782px;height:1052px">
+    <i class="glass" style="left:0.4px;top:0.4px;width:781.2px;height:1051.2px;--a:1.05;"></i>
+   </div>
+   <div class="m_glow" style="left:38px;top:30px;width:132px;height:33px">
+    <b class="f1" style="left:0.4px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">ALLIANCES</b>
+    <b class="f1" style="left:0.4px;top:2px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">ALLIANCES</b>
+   </div>
+   <svg style="left:751.2px;top:40.8px;" width="16.8" height="16.8"><path d="M1.2 1.2L15.6 15.6M15.6 1.2L1.2 15.6" style="stroke:var(--text);stroke-width:2.4"/></svg>
+   <b class="f1" style="left:704.13px;top:34px;font-size:22px;color:var(--text);">?</b>
+   <i style="left:14.4px;top:84px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:14.4px;top:991.2px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:33px;top:103px;width:197px;height:18px">
+   <b class="f1" style="left:0.6px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">PACTS BETWEEN THE RACES</b>
+  </div>
+  <div class="draw_ally_grid" style="left:33px;top:365px;width:543px;height:358px">
+   <div class="ally_face" style="left:105px;top:0px;width:45px;height:45px">
+    <i style="left:0.21px;top:0.45px;width:44.18px;height:44.18px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-93a393.webp" style="left:0.21px;top:1.17px;width:44.18px;height:42.74px;">
+    <i style="left:0.21px;top:0.45px;width:44.18px;height:44.18px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:115.37px;top:51px;font-size:16px;color:#ffffff;">You</b>
+   <div class="ally_face" style="left:178px;top:0px;width:46px;height:45px">
+    <i style="left:0.85px;top:0.45px;width:44.18px;height:44.18px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-cdf51a.webp" style="left:0.85px;top:1.17px;width:44.18px;height:42.74px;">
+    <i style="left:0.85px;top:0.45px;width:44.18px;height:44.18px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:170.79px;top:51px;font-size:16px;color:var(--text);">Uva Mosk</b>
+   <div class="ally_face" style="left:252px;top:0px;width:45px;height:45px">
+    <i style="left:0.49px;top:0.45px;width:44.18px;height:44.18px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.49px;top:1.17px;width:44.18px;height:42.74px;">
+    <i style="left:0.49px;top:0.45px;width:44.18px;height:44.18px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:253.89px;top:51px;font-size:16px;color:var(--text);">ChCh't</b>
+   <i style="left:0.6px;top:75.83px;width:85.08px;height:64.04px;background:var(--steel-1);"></i>
+   <i style="left:0.6px;top:75.83px;width:85.08px;height:64.04px;border:1px solid var(--edge);"></i>
+   <div class="ally_face" style="left:34px;top:85px;width:45px;height:45px">
+    <i style="left:0.3px;top:0.76px;width:44.18px;height:44.18px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-cdf51a.webp" style="left:0.3px;top:1.48px;width:44.18px;height:42.74px;">
+    <i style="left:0.3px;top:0.76px;width:44.18px;height:44.18px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:12.6px;top:86px;font-size:18px;color:#ffffff;">U...</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:13.08px;top:109.05px;width:30.24px;height:21.6px;">
+   <b style="left:51px;top:110px;font-size:15px;color:var(--text-dim);">N...</b>
+   <i style="left:95.28px;top:75.83px;width:64.04px;height:64.04px;background:var(--well);"></i>
+   <i style="left:95.28px;top:75.83px;width:64.04px;height:64.04px;border:1px solid var(--edge-hi);"></i>
+   <i style="left:98.88px;top:79.43px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:129.1px;top:79.43px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:98.88px;top:109.65px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:129.1px;top:109.65px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:0.6px;top:149.47px;width:85.08px;height:64.04px;background:color-mix(in srgb,var(--blue) 20%,#0000);"></i>
+   <i style="left:0.6px;top:149.47px;width:85.08px;height:64.04px;border:1px solid var(--cyan);"></i>
+   <div class="ally_face" style="left:34px;top:159px;width:45px;height:45px">
+    <i style="left:0.3px;top:0.4px;width:44.18px;height:44.18px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.3px;top:1.12px;width:44.18px;height:42.74px;">
+    <i style="left:0.3px;top:0.4px;width:44.18px;height:44.18px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:12.6px;top:160px;font-size:18px;color:#ffffff;">C...</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:13.08px;top:182.69px;width:30.24px;height:21.6px;">
+   <b style="left:51px;top:184px;font-size:15px;color:var(--text-dim);">N...</b>
+   <i style="left:95.28px;top:149.47px;width:64.04px;height:64.04px;background:var(--well);"></i>
+   <i style="left:95.28px;top:149.47px;width:64.04px;height:64.04px;border:2px solid var(--cyan);"></i>
+   <i style="left:98.88px;top:153.07px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:129.1px;top:153.07px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:98.88px;top:183.29px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:129.1px;top:183.29px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:168.92px;top:149.47px;width:64.04px;height:64.04px;background:var(--well);"></i>
+   <i style="left:168.92px;top:149.47px;width:64.04px;height:64.04px;border:1px solid var(--edge);"></i>
+   <i style="left:172.52px;top:153.07px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:202.74px;top:153.07px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:172.52px;top:183.29px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:202.74px;top:183.29px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:0.6px;top:223.11px;width:85.08px;height:64.04px;background:var(--steel-1);"></i>
+   <i style="left:0.6px;top:223.11px;width:85.08px;height:64.04px;border:1px solid var(--edge);"></i>
+   <div class="ally_face" style="left:34px;top:233px;width:45px;height:45px">
+    <i style="left:0.3px;top:0.04px;width:44.18px;height:44.18px;background:var(--well);"></i>
+    <img class="px" loading="lazy" alt="" src="../../art/ui/cyth-750926.webp" style="left:0.3px;top:0.76px;width:44.18px;height:42.74px;">
+    <i style="left:0.3px;top:0.04px;width:44.18px;height:44.18px;border:1px solid var(--edge-hi);"></i>
+   </div>
+   <b class="f1" style="left:12.6px;top:233px;font-size:18px;color:#ffffff;">C...</b>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:13.08px;top:256.33px;width:30.24px;height:21.6px;">
+   <b style="left:51px;top:257px;font-size:15px;color:var(--text-dim);">N...</b>
+   <i style="left:95.28px;top:223.11px;width:64.04px;height:64.04px;background:var(--well);"></i>
+   <i style="left:95.28px;top:223.11px;width:64.04px;height:64.04px;border:1px solid var(--edge-hi);"></i>
+   <i style="left:98.88px;top:226.71px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:129.1px;top:226.71px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:98.88px;top:256.93px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:129.1px;top:256.93px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:168.92px;top:223.11px;width:64.04px;height:64.04px;background:var(--well);"></i>
+   <i style="left:168.92px;top:223.11px;width:64.04px;height:64.04px;border:1px solid var(--edge);"></i>
+   <i style="left:172.52px;top:226.71px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:202.74px;top:226.71px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:172.52px;top:256.93px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:202.74px;top:256.93px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:242.56px;top:223.11px;width:64.04px;height:64.04px;background:var(--well);"></i>
+   <i style="left:242.56px;top:223.11px;width:64.04px;height:64.04px;border:1px solid var(--edge);"></i>
+   <i style="left:246.16px;top:226.71px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:276.38px;top:226.71px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:246.16px;top:256.93px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <i style="left:276.38px;top:256.93px;width:26.62px;height:26.62px;background:var(--steel-1);"></i>
+   <div class="ally_pact" style="left:0px;top:306px;width:25px;height:25px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-4f2ea4.webp" style="left:0.6px;top:0.35px;width:24px;height:24px;">
+   </div>
+   <b style="left:30.6px;top:309px;font-size:15px;color:var(--text-dim);">Non-aggression</b>
+   <div class="ally_pact" style="left:144px;top:306px;width:25px;height:25px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-6d45a6.webp" style="left:0.12px;top:0.35px;width:24px;height:24px;">
+   </div>
+   <b style="left:174.12px;top:309px;font-size:15px;color:var(--text-dim);">Military</b>
+   <div class="ally_pact" style="left:237px;top:306px;width:25px;height:25px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-15b762.webp" style="left:0.53px;top:0.35px;width:24px;height:24px;">
+   </div>
+   <b style="left:267.53px;top:309px;font-size:15px;color:var(--text-dim);">Victory</b>
+   <div class="ally_pact" style="left:327px;top:306px;width:25px;height:25px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-bafece.webp" style="left:0.51px;top:0.35px;width:24px;height:24px;">
+   </div>
+   <b style="left:357.51px;top:309px;font-size:15px;color:var(--text-dim);">Technology</b>
+   <div class="ally_pact" style="left:444px;top:306px;width:25px;height:25px">
+    <img class="px" loading="lazy" alt="" src="../../art/ui/ally-pact-73229a.webp" style="left:0.02px;top:0.35px;width:24px;height:24px;">
+   </div>
+   <b style="left:474.02px;top:309px;font-size:15px;color:var(--text-dim);">Intelligence</b>
+   <b style="left:0.6px;top:338px;font-size:15px;color:var(--text-faint);">The first column holds your pacts; the others, the ...</b>
+  </div>
+  <div class="mp_section" style="left:368px;top:103px;width:227px;height:18px">
+   <b class="f1" style="left:0.4px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">RELATIONSHIP WITH THE CHCH'T</b>
+  </div>
+  <div class="ally_face" style="left:368px;top:134px;width:87px;height:87px">
+   <i style="left:0.4px;top:0.4px;width:86.4px;height:86.4px;background:var(--well);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/ally-face-14396a.webp" style="left:0.4px;top:1.82px;width:86.4px;height:83.57px;">
+   <i style="left:0.4px;top:0.4px;width:86.4px;height:86.4px;border:1px solid var(--edge-hi);"></i>
+  </div>
+  <b class="f1" style="left:471.6px;top:147px;font-size:26px;color:#ffffff;">ChCh't</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-74213a.webp" style="left:471.6px;top:184.8px;width:33.6px;height:24px;">
+  <b style="left:512.4px;top:186px;font-size:17px;color:var(--text-dim);">Neutral</b>
+  <i style="left:368.4px;top:244.8px;width:9.6px;height:9.6px;background:var(--green);border-radius:4.8px;"></i>
+  <b style="left:387.6px;top:237px;font-size:17px;color:var(--text);">Propose Non-aggression pact to the ChCh't</b>
+  <i style="left:368.4px;top:273.6px;width:9.6px;height:9.6px;background:var(--edge);border-radius:4.8px;"></i>
+  <b style="left:387.6px;top:266px;font-size:17px;color:var(--text-dim);">No Victory pact with the ChCh't</b>
+  <i style="left:368.4px;top:302.4px;width:9.6px;height:9.6px;background:var(--edge);border-radius:4.8px;"></i>
+  <b style="left:387.6px;top:295px;font-size:17px;color:var(--text-dim);">No Technology pact with the ChCh't</b>
+  <i style="left:368.4px;top:331.2px;width:9.6px;height:9.6px;background:var(--edge);border-radius:4.8px;"></i>
+  <b style="left:387.6px;top:324px;font-size:17px;color:var(--text-dim);">No Intelligence pact with the ChCh't</b>
+  <div class="mp_section" style="left:368px;top:372px;width:44px;height:18px">
+   <b class="f1" style="left:0.4px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">OFFER</b>
+  </div>
+  <i style="left:368.4px;top:400.8px;width:199.2px;height:103.2px;background:var(--steel-1);"></i>
+  <i style="left:368.4px;top:400.8px;width:199.2px;height:103.2px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/propose-non-aggresion-7d4525.webp" style="left:380.4px;top:412.8px;width:79.2px;height:79.2px;">
+  <div class="m_wrap" style="left:471px;top:420px;width:84px;height:42px">
+   <b class="f1" style="left:0.6px;top:0px;font-size:16px;color:var(--text);">Propose Non</b>
+   <b class="f1" style="left:0.6px;top:21px;font-size:16px;color:var(--text);">Aggresion</b>
+  </div>
+  <i style="left:577.2px;top:400.8px;width:199.2px;height:103.2px;background:var(--steel-1);"></i>
+  <i style="left:577.2px;top:400.8px;width:199.2px;height:103.2px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-alliance-pact-f39df8.webp" style="left:589.2px;top:412.8px;width:79.2px;height:79.2px;">
+  <div class="m_wrap" style="left:680px;top:420px;width:73px;height:42px">
+   <b class="f1" style="left:0.4px;top:0px;font-size:16px;color:var(--text);">No Alliance</b>
+   <b class="f1" style="left:0.4px;top:21px;font-size:16px;color:var(--text);">Pact</b>
+  </div>
+  <i style="left:368.4px;top:513.6px;width:199.2px;height:103.2px;background:var(--steel-1);"></i>
+  <i style="left:368.4px;top:513.6px;width:199.2px;height:103.2px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-technology-pact-00b114.webp" style="left:380.4px;top:525.6px;width:79.2px;height:79.2px;">
+  <div class="m_wrap" style="left:471px;top:533px;width:75px;height:64px">
+   <b class="f1" style="left:0.6px;top:0px;font-size:16px;color:var(--text);">No</b>
+   <b class="f1" style="left:0.6px;top:21px;font-size:16px;color:var(--text);">Technology</b>
+   <b class="f1" style="left:0.6px;top:43px;font-size:16px;color:var(--text);">Pact</b>
+  </div>
+  <i style="left:577.2px;top:513.6px;width:199.2px;height:103.2px;background:var(--steel-1);"></i>
+  <i style="left:577.2px;top:513.6px;width:199.2px;height:103.2px;border:1px solid var(--edge);"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/no-intelligence-pact-44b563.webp" style="left:589.2px;top:525.6px;width:79.2px;height:79.2px;">
+  <div class="m_wrap" style="left:680px;top:533px;width:77px;height:64px">
+   <b class="f1" style="left:0.4px;top:0px;font-size:16px;color:var(--text);">No</b>
+   <b class="f1" style="left:0.4px;top:21px;font-size:16px;color:var(--text);">Intelligence</b>
+   <b class="f1" style="left:0.4px;top:43px;font-size:16px;color:var(--text);">Pact</b>
+  </div>
+  <div class="m_button" style="left:633px;top:1006px;width:144px;height:44px">
+   <i style="left:0.93px;top:0.8px;width:142.47px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.93px;top:0.8px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:17.73px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">SUBMIT OFFER</b>
+  </div>
+  <div class="m_button" style="left:447px;top:1006px;width:178px;height:44px">
+   <i style="left:0.36px;top:0.8px;width:176.96px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.36px;top:0.8px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.16px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">RESET SELECTIONS</b>
+  </div>
+ </div>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:738px;top:27.6px;width:43.2px;height:43.2px"></a>
+<a class="hit" title="Help" style="left:687.6px;top:27.6px;width:43.2px;height:43.2px"></a>
+<a class="hit" title="Uva Mosk" style="left:33.6px;top:440.83px;width:85.08px;height:64.04px"></a>
+<a class="hit" title="Cyth" style="left:33.6px;top:588.11px;width:85.08px;height:64.04px"></a>
+<a class="hit" title="Propose Non Aggresion" style="left:368.4px;top:400.8px;width:199.2px;height:103.2px"></a>
+<a class="hit" title="No Alliance Pact" style="left:577.2px;top:400.8px;width:199.2px;height:103.2px"></a>
+<a class="hit" title="No Technology Pact" style="left:368.4px;top:513.6px;width:199.2px;height:103.2px"></a>
+<a class="hit" title="No Intelligence Pact" style="left:577.2px;top:513.6px;width:199.2px;height:103.2px"></a>
+<a class="hit" href="../pactoffer/pactoffer.html" title="Submit Offer" style="left:633.93px;top:1006.8px;width:142.47px;height:43.2px"></a>
+<a class="hit" title="Reset Selections" style="left:447.36px;top:1006.8px;width:176.96px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

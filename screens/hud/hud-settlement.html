@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settlement - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="hud/hud-settlement">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <div class="mh_draw" style="left:0px;top:0px;width:1602px;height:900px">
+  <div class="draw_hud" style="left:0px;top:0px;width:1602px;height:900px">
+   <i style="left:0px;top:0px;width:1600px;height:900px;background:#040609;"></i>
+   <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-settlement-d5f14a.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+   <div class="draw_top" style="left:10px;top:10px;width:1592px;height:49px">
+    <div class="mh_panel" style="left:0px;top:0px;width:882px;height:48px">
+     <i style="left:0px;top:0px;width:882px;height:48px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:882px;height:46px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:882px;height:48px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:882px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="mh_res_rows" style="left:10px;top:9px;width:837px;height:33px">
+     <b class="f1" style="left:0px;top:1px;font-size:11px;color:var(--text);">Global</b>
+     <b style="left:0px;top:18px;font-size:11px;color:var(--text-dim);">Colony</b>
+     <div class="fold_button" style="left:38px;top:3px;width:13px;height:24px">
+      <i style="left:0px;top:0px;width:13px;height:24px;background:color-mix(in srgb,var(--steel-2) 35%,#0000);"></i>
+      <i style="left:0px;top:0px;width:13px;height:24px;border:1px solid var(--edge);"></i>
+      <svg style="left:2.2px;top:9.2px;" width="8.6" height="5.6"><path d="M0.8 4.8L4.3 0.8M4.3 0.8L7.8 4.8" style="stroke:var(--text-dim);stroke-width:1.6"/></svg>
+     </div>
+     <i style="left:62px;top:3px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-683976.webp" style="left:0px;top:-0.56px;width:24px;height:25.6px"></i>
+     <div class="res_figures" style="left:90px;top:0px;width:29px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:17px;height:16px">
+       <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--text);">100</b>
+      </div>
+      <b style="left:20.6px;top:2px;font-size:10px;color:var(--red);">-5</b>
+     </div>
+     <div class="res_figures" style="left:90px;top:17px;width:29px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:17px;height:16px">
+       <b style="left:0px;top:0px;font-size:12px;color:var(--text-dim);">100</b>
+      </div>
+      <b style="left:20.14px;top:2px;font-size:10px;color:color-mix(in srgb,var(--red) 75%,#0000);">-4</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:142.6px;top:4.05px;width:24px;height:17px;">
+     <div class="res_figures" style="left:170px;top:0px;width:26px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:12px;height:16px">
+       <b class="f1" style="left:0.6px;top:0px;font-size:12px;color:var(--text);">75</b>
+      </div>
+      <b style="left:15.51px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:170px;top:17px;width:26px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:11px;height:16px">
+       <b style="left:0.6px;top:0px;font-size:12px;color:var(--text-dim);">75</b>
+      </div>
+      <b style="left:14.94px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:223.2px;top:3px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-9e7f71.webp" style="left:0px;top:-0.14px;width:24px;height:24.92px"></i>
+     <div class="res_figures" style="left:251px;top:0px;width:32px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:17px;height:16px">
+       <b class="f1" style="left:0.2px;top:0px;font-size:12px;color:var(--text);">100</b>
+      </div>
+      <b style="left:20.8px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:251px;top:17px;width:31px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:17px;height:16px">
+       <b style="left:0.2px;top:0px;font-size:12px;color:var(--text-dim);">100</b>
+      </div>
+      <b style="left:20.34px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:303.8px;top:3px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:0px;top:-0.17px;width:24px;height:25.14px"></i>
+     <div class="res_figures" style="left:331px;top:0px;width:32px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:18px;height:16px">
+       <b class="f1" style="left:0.8px;top:0px;font-size:12px;color:var(--text);">150</b>
+      </div>
+      <b style="left:21.02px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:331px;top:17px;width:31px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:17px;height:16px">
+       <b style="left:0.8px;top:0px;font-size:12px;color:var(--text-dim);">150</b>
+      </div>
+      <b style="left:20.56px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:384.4px;top:3px;width:24px;height:24px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-88a925.webp" style="left:0px;top:-0.17px;width:24px;height:25.14px"></i>
+     <div class="res_figures" style="left:412px;top:0px;width:22px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b class="f1" style="left:0.4px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.74px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:412px;top:17px;width:21px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b style="left:0.4px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.57px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:465px;top:3px;width:24px;height:24px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c42532.webp" style="left:0px;top:-0.14px;width:24px;height:24.92px"></i>
+     <div class="res_figures" style="left:493px;top:0px;width:21px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.34px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:493px;top:17px;width:21px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b style="left:0px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.17px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-3f8295.webp" style="left:545.6px;top:3.72px;width:24px;height:19.2px;opacity:0.4;">
+     <div class="res_figures" style="left:573px;top:0px;width:22px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b class="f1" style="left:0.6px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.94px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:573px;top:17px;width:22px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b style="left:0.6px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.77px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c65b4c.webp" style="left:626.2px;top:3.72px;width:24px;height:19.2px;opacity:0.4;">
+     <div class="res_figures" style="left:654px;top:0px;width:21px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b class="f1" style="left:0.2px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.54px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:654px;top:17px;width:21px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b style="left:0.2px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.37px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-4c1976.webp" style="left:706.8px;top:3.93px;width:24px;height:17.78px;opacity:0.4;">
+     <div class="res_figures" style="left:734px;top:0px;width:22px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:16px">
+       <b class="f1" style="left:0.8px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:11.14px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:734px;top:17px;width:22px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b style="left:0.8px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.97px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:787.4px;top:3px;width:24px;height:24px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-ab2a3f.webp" style="left:0px;top:-2.07px;width:24px;height:26.18px"></i>
+     <div class="res_figures" style="left:815px;top:0px;width:22px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b class="f1" style="left:0.4px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.74px;top:2px;font-size:10px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:815px;top:17px;width:21px;height:16px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:16px">
+       <b style="left:0.4px;top:0px;font-size:12px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:10.57px;top:2px;font-size:10px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+    </div>
+    <div class="mh_panel" style="left:890px;top:0px;width:176px;height:48px">
+     <i style="left:0px;top:0px;width:176px;height:48px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:176px;height:46px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:176px;height:48px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:176px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="pop_block" style="left:900px;top:3px;width:162px;height:46px">
+     <i style="left:122px;top:5px;width:1px;height:32px;background:var(--edge);"></i>
+     <b style="left:129px;top:0px;font-size:12px;color:var(--text-dim);">Morale</b>
+     <b class="f1" style="left:129px;top:14px;font-size:14px;color:var(--text);">100</b>
+     <b style="left:129px;top:30px;font-size:12px;color:var(--text-faint);">+0</b>
+     <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--text);">400 / 500</b>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/morale-change-0b67ea.webp" style="left:0px;top:16.72px;width:26px;height:24.56px;">
+     <b style="left:32px;top:17px;font-size:12px;color:var(--text-dim);">Happy</b>
+     <b class="f1" style="left:67.2px;top:16px;font-size:13px;color:var(--green);">4</b>
+     <b style="left:32px;top:30px;font-size:12px;color:var(--text-dim);">Sad</b>
+     <b class="f1" style="left:67.2px;top:29px;font-size:13px;color:var(--text);">0</b>
+    </div>
+    <div class="mh_panel" style="left:1074px;top:0px;width:120px;height:48px">
+     <i style="left:0px;top:0px;width:120px;height:48px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:120px;height:46px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:120px;height:48px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:120px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:1088px;top:3px;font-size:17px;color:var(--gold);">$</b>
+    <div class="mh_count_text" style="left:1104px;top:3px;width:27px;height:22px">
+     <b class="f1" style="left:0px;top:0px;font-size:17px;color:var(--gold);">500</b>
+    </div>
+    <b style="left:1104px;top:26px;font-size:12px;color:var(--green);">+28</b>
+    <div class="mh_panel" style="left:1202px;top:0px;width:230px;height:48px">
+     <i style="left:0px;top:0px;width:230px;height:48px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:230px;height:46px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:230px;height:48px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:230px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <i style="left:1202px;top:0px;width:230px;height:48px;border:2px solid color-mix(in srgb,var(--gold) 85%,#0000);"></i>
+    <b class="f1" style="left:1214px;top:7px;font-size:14px;color:var(--gold);">Nothing</b>
+    <i style="left:1214px;top:29px;width:206px;height:8px;background:#000000;"></i>
+    <div class="console_pixels" style="left:1214px;top:29px;width:206px;height:8px">
+     <div class="pixels_of" style="left:0px;top:0px;width:206px;height:8px">
+      <img class="px" loading="lazy" alt="" src="../../art/ui/research-ef6c7d.webp" style="left:0px;top:0px;width:206px;height:8px;">
+     </div>
+    </div>
+    <div class="mh_panel" style="left:1440px;top:0px;width:96px;height:48px">
+     <i style="left:0px;top:0px;width:96px;height:48px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:96px;height:46px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:96px;height:48px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:96px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <b style="left:1452px;top:16px;font-size:12px;color:var(--text-faint);">Turn</b>
+    <b class="f1" style="left:1488px;top:11px;font-size:18px;color:var(--text);">1</b>
+    <div class="mh_panel" style="left:1544px;top:0px;width:48px;height:48px">
+     <i style="left:0px;top:0px;width:48px;height:48px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:48px;height:46px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:48px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="mh_button" style="left:1547px;top:6px;width:42px;height:36px">
+     <div class="mh_button_as" style="left:0px;top:0px;width:42px;height:36px">
+      <img class="px" loading="lazy" alt="" src="../../art/ui/options-97d3ba.webp" style="left:0px;top:0.97px;width:42px;height:34.05px;">
+     </div>
+    </div>
+   </div>
+   <div class="mh_panel" style="left:10px;top:206px;width:54px;height:488px">
+    <i style="left:0px;top:0px;width:54px;height:488px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0px;top:0px;width:54px;height:487px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0px;top:0px;width:54px;height:488px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0px;top:0px;width:54px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <div class="mh_button" style="left:14px;top:210px;width:46px;height:46px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:46px;height:46px">
+     <i style="left:0px;top:0px;width:46px;height:46px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/world-map-12b150.webp" style="left:3px;top:7.32px;width:40px;height:31.35px;">
+    </div>
+   </div>
+   <i style="left:20px;top:261px;width:34px;height:1px;background:var(--edge);"></i>
+   <div class="mh_button" style="left:17px;top:273px;width:40px;height:32px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:32px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/build-26ff27.webp" style="left:0px;top:0.21px;width:40px;height:31.58px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:30px;top:318px;width:14px;height:31px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:14px;height:31px">
+     <b class="f1" style="left:0.78px;top:0px;font-size:24px;color:var(--gold);">$</b>
+    </div>
+   </div>
+   <div class="mh_button" style="left:17px;top:364px;width:40px;height:34px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:34px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/chat-8a6aef.webp" style="left:0px;top:0.78px;width:40px;height:32.43px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:17px;top:410px;width:40px;height:34px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:34px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/event-log-b29133.webp" style="left:0px;top:0.78px;width:40px;height:32.43px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:17px;top:456px;width:40px;height:34px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:34px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/scenario-status-c2a28f.webp" style="left:0px;top:0.78px;width:40px;height:32.43px;">
+    </div>
+   </div>
+   <i style="left:20px;top:501px;width:34px;height:1px;background:var(--edge);"></i>
+   <div class="mh_button" style="left:17px;top:517px;width:40px;height:24px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:24px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/colony-assistant-ab2229.webp" style="left:0px;top:0.52px;width:40px;height:22.96px;">
+    </div>
+   </div>
+   <div class="mh_research_button" style="left:17px;top:546px;width:49px;height:45px">
+    <div class="mh_button_as" style="left:0px;top:13px;width:40px;height:32px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/research-2714b9.webp" style="left:0px;top:0.21px;width:40px;height:31.58px;">
+    </div>
+    <div class="badge" style="left:29px;top:0px;width:20px;height:20px">
+     <i style="left:0px;top:0px;width:20px;height:20px;background:var(--tactical-glass-hi);border-radius:10px;"></i>
+     <i style="left:2px;top:2px;width:16px;height:16px;background:var(--gold);border-radius:8px;"></i>
+     <b class="f2" style="left:8.33px;top:0px;font-size:14px;color:var(--bg);">!</b>
+    </div>
+   </div>
+   <div class="mh_market_button" style="left:17px;top:601px;width:40px;height:40px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:40px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/black-market-cb7924.webp" style="left:0px;top:0px;width:40px;height:40px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:17px;top:651px;width:40px;height:32px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:40px;height:32px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/alliances-08b17f.webp" style="left:0px;top:0.21px;width:40px;height:31.58px;">
+    </div>
+   </div>
+   <div class="mh_panel" style="left:1348px;top:554px;width:242px;height:282px">
+    <i style="left:0px;top:0px;width:242px;height:282px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0px;top:0px;width:242px;height:280px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0px;top:0px;width:242px;height:282px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0px;top:0px;width:242px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <i style="left:1354px;top:560px;width:230px;height:230px;background:#000000;"></i>
+   <div class="console_pixels" style="left:1354px;top:560px;width:230px;height:230px">
+    <div class="pixels_of" style="left:0px;top:0px;width:230px;height:230px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/pixels-of-638fbd.webp" style="left:0px;top:0px;width:230px;height:230px;">
+    </div>
+   </div>
+   <div class="mh_satellite_tools" style="left:1357px;top:798px;width:30px;height:24px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:30px;height:24px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/change-resource-view-254b9b.webp" style="left:0px;top:0.24px;width:30px;height:23.51px;">
+    </div>
+   </div>
+   <i style="left:1348px;top:844px;width:242px;height:46px;background:color-mix(in srgb,var(--green) 24%,#0000);"></i>
+   <i style="left:1348px;top:844px;width:242px;height:46px;border:1px solid color-mix(in srgb,var(--green) 82.5%,#0000);"></i>
+   <i style="left:1345px;top:841px;width:248px;height:52px;border:1px solid color-mix(in srgb,var(--green) 12.5%,#0000);"></i>
+   <b class="f1" style="left:1439.48px;top:855px;font-size:17px;color:#ffffff;">End turn</b>
+   <div class="mh_panel" style="left:74px;top:826px;width:124px;height:64px">
+    <i style="left:0px;top:0px;width:124px;height:64px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0px;top:0px;width:124px;height:64px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0px;top:0px;width:124px;height:64px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0px;top:0px;width:124px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <div class="mh_button" style="left:81px;top:846px;width:50px;height:24px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:50px;height:24px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/view-armies-0f946d.webp" style="left:0px;top:0.5px;width:50px;height:23px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:141px;top:836px;width:50px;height:44px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:50px;height:44px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/destroy-009a27.webp" style="left:0px;top:0.47px;width:50px;height:43.06px;">
+    </div>
+   </div>
+  </div>
+ </div>
+<a class="hit map" href="../hud/hud-bpanel.html" title="The map" style="inset:0;width:100%;height:100%"></a>
+<a class="hit" title="Show Global resources only" style="left:10px;top:10px;width:64px;height:48px"></a>
+<a class="hit" href="../hud/hud-morale.html" title="Morale Change" style="left:900px;top:10px;width:176px;height:48px"></a>
+<a class="hit" href="../hud/hud-taxes.html" title="Taxes" style="left:1084px;top:10px;width:120px;height:48px"></a>
+<a class="hit" href="../research/frame-research2.html" title="Research" style="left:1212px;top:10px;width:230px;height:48px"></a>
+<a class="hit" href="../ingame/gamemenu.html" title="Options (F2)" style="left:1554px;top:10px;width:48px;height:48px"></a>
+<a class="hit" href="../hud/hud.html" title="World map (Home)" style="left:14px;top:210px;width:46px;height:46px"></a>
+<a class="hit" href="../hud/hud-build.html" title="Build (F4)" style="left:14px;top:266px;width:46px;height:46px"></a>
+<a class="hit" href="../hud/hud-taxes.html" title="Taxes (F9)" style="left:14px;top:312px;width:46px;height:46px"></a>
+<a class="hit" href="../small/small-chat.html" title="Chat (F8)" style="left:14px;top:358px;width:46px;height:46px"></a>
+<a class="hit" href="../elog/elog-drawer.html" title="Event Log (F6)" style="left:14px;top:404px;width:46px;height:46px"></a>
+<a class="hit" href="../small/small-status.html" title="Scenario Status (F3)" style="left:14px;top:450px;width:46px;height:46px"></a>
+<a class="hit" href="../research/frame-assistant.html" title="Colony Assistant (F12)" style="left:14px;top:506px;width:46px;height:46px"></a>
+<a class="hit" href="../research/frame-research2.html" title="Research (F7)" style="left:14px;top:552px;width:46px;height:46px"></a>
+<a class="hit" href="../market/market-page.html" title="Black Market (F11)" style="left:14px;top:598px;width:46px;height:46px"></a>
+<a class="hit" href="../alliances/alliances-offer.html" title="Alliances (F5)" style="left:14px;top:644px;width:46px;height:46px"></a>
+<a class="hit" title="Change Resource View" style="left:1354px;top:792px;width:36px;height:36px"></a>
+<a class="hit" href="../advisor/video.html" title="End turn" style="left:1348px;top:844px;width:242px;height:46px"></a>
+<a class="hit" href="../armies/armies-selected.html" title="View Armies (Shift+S)" style="left:78px;top:830px;width:56px;height:56px"></a>
+<a class="hit" title="Destroy (Delete)" style="left:138px;top:830px;width:56px;height:56px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <div class="mh_draw" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="draw_hud" style="left:0px;top:0px;width:1024px;height:768px">
+   <i style="left:0px;top:0px;width:1024px;height:768px;background:#040609;"></i>
+   <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-settlement-5d8237.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+   <div class="draw_top" style="left:8px;top:8px;width:1008px;height:91px">
+    <div class="mh_panel" style="left:0px;top:0px;width:1008px;height:42px">
+     <i style="left:0.53px;top:0.53px;width:1006.93px;height:40.96px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.53px;top:0.53px;width:1006.93px;height:40px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.53px;top:0.53px;width:1006.93px;height:40.96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.53px;top:0.53px;width:1006.93px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="mh_res_rows" style="left:9px;top:9px;width:943px;height:27px">
+     <b class="f1" style="left:0.07px;top:0px;font-size:9px;color:var(--text);">Global</b>
+     <b style="left:0.07px;top:15px;font-size:9px;color:var(--text-dim);">Colony</b>
+     <div class="fold_button" style="left:32px;top:1px;width:12px;height:22px">
+      <i style="left:0.49px;top:0.77px;width:11.09px;height:20.48px;background:color-mix(in srgb,var(--steel-2) 35%,#0000);"></i>
+      <i style="left:0.49px;top:0.77px;width:11.09px;height:20.48px;border:1px solid var(--edge);"></i>
+      <svg style="left:2.36px;top:8.62px;" width="7.35" height="4.78"><path d="M0.69 4.09L3.68 0.68M3.68 0.68L6.67 4.09" style="stroke:var(--text-dim);stroke-width:1.37"/></svg>
+     </div>
+     <i style="left:52.97px;top:1.77px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-683976.webp" style="left:0px;top:-0.48px;width:20.48px;height:21.85px"></i>
+     <div class="res_figures" style="left:76px;top:0px;width:26px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:15px;height:13px">
+       <b class="f1" style="left:0.87px;top:0px;font-size:10px;color:var(--text);">100</b>
+      </div>
+      <b style="left:18.11px;top:1px;font-size:9px;color:var(--red);">-5</b>
+     </div>
+     <div class="res_figures" style="left:76px;top:14px;width:26px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:15px;height:13px">
+       <b style="left:0.87px;top:0px;font-size:10px;color:var(--text-dim);">100</b>
+      </div>
+      <b style="left:17.73px;top:1px;font-size:9px;color:color-mix(in srgb,var(--red) 75%,#0000);">-4</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:147.18px;top:2.67px;width:20.48px;height:14.51px;">
+     <div class="res_figures" style="left:171px;top:0px;width:22px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:10px;height:13px">
+       <b class="f1" style="left:0.07px;top:0px;font-size:10px;color:var(--text);">75</b>
+      </div>
+      <b style="left:12.58px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:171px;top:14px;width:22px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:13px">
+       <b style="left:0.07px;top:0px;font-size:10px;color:var(--text-dim);">75</b>
+      </div>
+      <b style="left:12.11px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:241.39px;top:1.77px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-9e7f71.webp" style="left:0px;top:-0.12px;width:20.48px;height:21.27px"></i>
+     <div class="res_figures" style="left:265px;top:0px;width:27px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:15px;height:13px">
+       <b class="f1" style="left:0.28px;top:0px;font-size:10px;color:var(--text);">100</b>
+      </div>
+      <b style="left:17.53px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:265px;top:14px;width:27px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:14px;height:13px">
+       <b style="left:0.28px;top:0px;font-size:10px;color:var(--text-dim);">100</b>
+      </div>
+      <b style="left:17.15px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:335.6px;top:1.77px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:0px;top:-0.15px;width:20.48px;height:21.46px"></i>
+     <div class="res_figures" style="left:359px;top:0px;width:27px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:15px;height:13px">
+       <b class="f1" style="left:0.49px;top:0px;font-size:10px;color:var(--text);">150</b>
+      </div>
+      <b style="left:17.42px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:359px;top:14px;width:27px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:14px;height:13px">
+       <b style="left:0.49px;top:0px;font-size:10px;color:var(--text-dim);">150</b>
+      </div>
+      <b style="left:17.03px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:429.81px;top:1.77px;width:20.48px;height:20.48px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-88a925.webp" style="left:0px;top:-0.15px;width:20.48px;height:21.46px"></i>
+     <div class="res_figures" style="left:453px;top:0px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b class="f1" style="left:0.7px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.39px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:453px;top:14px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b style="left:0.7px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.25px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:524.01px;top:1.77px;width:20.48px;height:20.48px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c42532.webp" style="left:0px;top:-0.12px;width:20.48px;height:21.27px"></i>
+     <div class="res_figures" style="left:547px;top:0px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:13px">
+       <b class="f1" style="left:0.91px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.6px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:547px;top:14px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:13px">
+       <b style="left:0.91px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.46px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-3f8295.webp" style="left:618.22px;top:2.39px;width:20.48px;height:16.38px;opacity:0.4;">
+     <div class="res_figures" style="left:642px;top:0px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b class="f1" style="left:0.11px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:8.81px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:642px;top:14px;width:18px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b style="left:0.11px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:8.67px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c65b4c.webp" style="left:712.43px;top:2.39px;width:20.48px;height:16.38px;opacity:0.4;">
+     <div class="res_figures" style="left:736px;top:0px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b class="f1" style="left:0.32px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.02px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:736px;top:14px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b style="left:0.32px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:8.88px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-4c1976.webp" style="left:806.64px;top:2.57px;width:20.48px;height:15.17px;opacity:0.4;">
+     <div class="res_figures" style="left:830px;top:0px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b class="f1" style="left:0.53px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.22px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:830px;top:14px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b style="left:0.53px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.08px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:900.85px;top:1.77px;width:20.48px;height:20.48px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-ab2a3f.webp" style="left:0px;top:-1.77px;width:20.48px;height:22.34px"></i>
+     <div class="res_figures" style="left:924px;top:0px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:7px;height:13px">
+       <b class="f1" style="left:0.74px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.43px;top:1px;font-size:9px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:924px;top:14px;width:19px;height:13px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:6px;height:13px">
+       <b style="left:0.74px;top:0px;font-size:10px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:9.29px;top:1px;font-size:9px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+    </div>
+    <div class="mh_panel" style="left:0px;top:48px;width:151px;height:42px">
+     <i style="left:0.53px;top:0.32px;width:150.19px;height:40.96px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.53px;top:0.32px;width:150.19px;height:40px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.53px;top:0.32px;width:150.19px;height:40.96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.53px;top:0.32px;width:150.19px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="pop_block" style="left:9px;top:51px;width:138px;height:40px">
+     <i style="left:104.17px;top:4.15px;width:1px;height:27.31px;background:var(--edge);"></i>
+     <b style="left:110.15px;top:0px;font-size:10px;color:var(--text-dim);">Morale</b>
+     <b class="f1" style="left:110.15px;top:12px;font-size:12px;color:var(--text);">100</b>
+     <b style="left:110.15px;top:26px;font-size:10px;color:var(--text-faint);">+0</b>
+     <b class="f1" style="left:0.07px;top:0px;font-size:12px;color:var(--text);">400 / 500</b>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/morale-change-0b67ea.webp" style="left:0.07px;top:14.15px;width:22.19px;height:20.95px;">
+     <b style="left:27.37px;top:15px;font-size:10px;color:var(--text-dim);">Happy</b>
+     <b class="f1" style="left:57.41px;top:14px;font-size:11px;color:var(--green);">4</b>
+     <b style="left:27.37px;top:26px;font-size:10px;color:var(--text-dim);">Sad</b>
+     <b class="f1" style="left:57.41px;top:25px;font-size:11px;color:var(--text);">0</b>
+    </div>
+    <div class="mh_panel" style="left:157px;top:48px;width:103px;height:42px">
+     <i style="left:0.55px;top:0.32px;width:102.4px;height:40.96px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.55px;top:0.32px;width:102.4px;height:40px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.55px;top:0.32px;width:102.4px;height:40.96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.55px;top:0.32px;width:102.4px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:169.49px;top:51px;font-size:15px;color:var(--gold);">$</b>
+    <div class="mh_count_text" style="left:183px;top:51px;width:24px;height:20px">
+     <b class="f1" style="left:0.15px;top:0px;font-size:15px;color:var(--gold);">500</b>
+    </div>
+    <b style="left:183.15px;top:71px;font-size:10px;color:var(--green);">+28</b>
+    <div class="mh_panel" style="left:266px;top:48px;width:605px;height:42px">
+     <i style="left:0.77px;top:0.32px;width:604.16px;height:40.96px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.77px;top:0.32px;width:604.16px;height:40px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.77px;top:0.32px;width:604.16px;height:40.96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.77px;top:0.32px;width:604.16px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <i style="left:266.77px;top:48.32px;width:604.16px;height:40.96px;border:2px solid color-mix(in srgb,var(--gold) 85%,#0000);"></i>
+    <b class="f1" style="left:277.01px;top:54px;font-size:12px;color:var(--gold);">Nothing</b>
+    <i style="left:277.01px;top:73.07px;width:583.68px;height:6.83px;background:#000000;"></i>
+    <div class="console_pixels" style="left:277px;top:73px;width:584px;height:7px">
+     <div class="pixels_of" style="left:0px;top:0px;width:584px;height:7px">
+      <img class="px" loading="lazy" alt="" src="../../art/ui/research-ef6c7d.webp" style="left:0.01px;top:0.07px;width:583.68px;height:6.83px;">
+     </div>
+    </div>
+    <div class="mh_panel" style="left:877px;top:48px;width:83px;height:42px">
+     <i style="left:0.76px;top:0.32px;width:81.92px;height:40.96px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.76px;top:0.32px;width:81.92px;height:40px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.76px;top:0.32px;width:81.92px;height:40.96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.76px;top:0.32px;width:81.92px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <b style="left:888px;top:62px;font-size:10px;color:var(--text-faint);">Turn</b>
+    <b class="f1" style="left:918.72px;top:58px;font-size:15px;color:var(--text);">1</b>
+    <div class="mh_panel" style="left:966px;top:48px;width:42px;height:42px">
+     <i style="left:0.51px;top:0.32px;width:40.96px;height:40.96px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.51px;top:0.32px;width:40.96px;height:40px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.51px;top:0.32px;width:40.96px;height:40.96px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.51px;top:0.32px;width:40.96px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="mh_button" style="left:969px;top:54px;width:36px;height:30px">
+     <div class="mh_button_as" style="left:0px;top:0px;width:36px;height:30px">
+      <img class="px" loading="lazy" alt="" src="../../art/ui/options-97d3ba.webp" style="left:0.07px;top:0.27px;width:35.84px;height:29.06px;">
+     </div>
+    </div>
+   </div>
+   <div class="mh_panel" style="left:8px;top:175px;width:47px;height:418px">
+    <i style="left:0.53px;top:0.79px;width:46.08px;height:416.43px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0.53px;top:0.79px;width:46.08px;height:415px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0.53px;top:0.79px;width:46.08px;height:416.43px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.53px;top:0.79px;width:46.08px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <div class="mh_button" style="left:11px;top:179px;width:41px;height:40px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:41px;height:40px">
+     <i style="left:0.95px;top:0.2px;width:39.25px;height:39.25px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/world-map-12b150.webp" style="left:3.51px;top:6.45px;width:34.13px;height:26.75px;">
+    </div>
+   </div>
+   <i style="left:17.07px;top:222.72px;width:29.01px;height:1px;background:var(--edge);"></i>
+   <div class="mh_button" style="left:14px;top:233px;width:35px;height:28px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:28px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/build-26ff27.webp" style="left:0.51px;top:0.14px;width:34.13px;height:26.95px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:26px;top:271px;width:11px;height:26px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:11px;height:26px">
+     <b class="f1" style="left:0.27px;top:0px;font-size:20px;color:var(--gold);">$</b>
+    </div>
+   </div>
+   <div class="mh_button" style="left:14px;top:311px;width:35px;height:28px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:28px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/chat-8a6aef.webp" style="left:0.51px;top:0.28px;width:34.13px;height:27.68px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:14px;top:350px;width:35px;height:29px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:29px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/event-log-b29133.webp" style="left:0.51px;top:0.54px;width:34.13px;height:27.68px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:14px;top:389px;width:35px;height:29px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:29px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/scenario-status-c2a28f.webp" style="left:0.51px;top:0.79px;width:34.13px;height:27.68px;">
+    </div>
+   </div>
+   <i style="left:17.07px;top:427.52px;width:29.01px;height:1px;background:var(--edge);"></i>
+   <div class="mh_button" style="left:14px;top:441px;width:35px;height:21px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:21px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/colony-assistant-ab2229.webp" style="left:0.51px;top:0.62px;width:34.13px;height:19.6px;">
+    </div>
+   </div>
+   <div class="mh_research_button" style="left:14px;top:465px;width:43px;height:40px">
+    <div class="mh_button_as" style="left:0px;top:12px;width:35px;height:28px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/research-2714b9.webp" style="left:0.51px;top:0.19px;width:34.13px;height:26.95px;">
+    </div>
+    <div class="badge" style="left:24px;top:0px;width:19px;height:19px">
+     <i style="left:0.96px;top:0.63px;width:17.65px;height:17.65px;background:var(--tactical-glass-hi);border-radius:8.82px;"></i>
+     <i style="left:2.96px;top:2.63px;width:13.65px;height:13.65px;background:var(--gold);border-radius:6.83px;"></i>
+     <b class="f2" style="left:8.37px;top:1px;font-size:12px;color:var(--bg);">!</b>
+    </div>
+   </div>
+   <div class="mh_market_button" style="left:14px;top:512px;width:35px;height:35px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:35px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/black-market-cb7924.webp" style="left:0.51px;top:0.85px;width:34.13px;height:34.13px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:14px;top:555px;width:35px;height:28px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:35px;height:28px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/alliances-08b17f.webp" style="left:0.51px;top:0.7px;width:34.13px;height:26.95px;">
+    </div>
+   </div>
+   <div class="mh_panel" style="left:808px;top:472px;width:208px;height:242px">
+    <i style="left:0.96px;top:0.75px;width:206.51px;height:240.64px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0.96px;top:0.75px;width:206.51px;height:241px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0.96px;top:0.75px;width:206.51px;height:240.64px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.96px;top:0.75px;width:206.51px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <i style="left:814.08px;top:477.87px;width:196.27px;height:196.27px;background:#000000;"></i>
+   <div class="console_pixels" style="left:814px;top:477px;width:197px;height:198px">
+    <div class="pixels_of" style="left:0px;top:0px;width:197px;height:198px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/pixels-of-638fbd.webp" style="left:0.08px;top:0.87px;width:196.27px;height:196.27px;">
+    </div>
+   </div>
+   <div class="mh_satellite_tools" style="left:816px;top:681px;width:27px;height:21px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:27px;height:21px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/change-resource-view-254b9b.webp" style="left:0.64px;top:0.17px;width:25.6px;height:20.06px;">
+    </div>
+   </div>
+   <i style="left:808.96px;top:720.21px;width:206.51px;height:39.25px;background:color-mix(in srgb,var(--green) 24%,#0000);"></i>
+   <i style="left:808.96px;top:720.21px;width:206.51px;height:39.25px;border:1px solid color-mix(in srgb,var(--green) 82.5%,#0000);"></i>
+   <i style="left:806.4px;top:717.65px;width:211.63px;height:44.37px;border:1px solid color-mix(in srgb,var(--green) 12.5%,#0000);"></i>
+   <b class="f1" style="left:887.02px;top:729px;font-size:15px;color:#ffffff;">End turn</b>
+   <div class="mh_panel" style="left:63px;top:704px;width:106px;height:56px">
+    <i style="left:0.15px;top:0.85px;width:105.81px;height:54.61px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0.15px;top:0.85px;width:105.81px;height:55px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0.15px;top:0.85px;width:105.81px;height:54.61px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.15px;top:0.85px;width:105.81px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <div class="mh_button" style="left:69px;top:722px;width:43px;height:20px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:43px;height:20px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/view-armies-0f946d.webp" style="left:0.12px;top:0.35px;width:42.67px;height:19.63px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:120px;top:713px;width:43px;height:38px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:43px;height:38px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/destroy-009a27.webp" style="left:0.32px;top:0.79px;width:42.67px;height:36.74px;">
+    </div>
+   </div>
+  </div>
+ </div>
+<a class="hit map" href="../hud/hud-bpanel.html" title="The map" style="inset:0;width:100%;height:100%"></a>
+<a class="hit" title="Show Global resources only" style="left:8.53px;top:8.53px;width:54.61px;height:40.96px"></a>
+<a class="hit" href="../hud/hud-morale.html" title="Morale Change" style="left:8.53px;top:56.32px;width:150.19px;height:40.96px"></a>
+<a class="hit" href="../hud/hud-taxes.html" title="Taxes" style="left:165.55px;top:56.32px;width:102.4px;height:40.96px"></a>
+<a class="hit" href="../research/frame-research2.html" title="Research" style="left:274.77px;top:56.32px;width:604.16px;height:40.96px"></a>
+<a class="hit" href="../ingame/gamemenu.html" title="Options (F2)" style="left:974.51px;top:56.32px;width:40.96px;height:40.96px"></a>
+<a class="hit" href="../hud/hud.html" title="World map (Home)" style="left:11.95px;top:179.2px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../hud/hud-build.html" title="Build (F4)" style="left:11.95px;top:226.99px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../hud/hud-taxes.html" title="Taxes (F9)" style="left:11.95px;top:266.24px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../small/small-chat.html" title="Chat (F8)" style="left:11.95px;top:305.49px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../elog/elog-drawer.html" title="Event Log (F6)" style="left:11.95px;top:344.75px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../small/small-status.html" title="Scenario Status (F3)" style="left:11.95px;top:384px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../research/frame-assistant.html" title="Colony Assistant (F12)" style="left:11.95px;top:431.79px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../research/frame-research2.html" title="Research (F7)" style="left:11.95px;top:471.04px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../market/market-page.html" title="Black Market (F11)" style="left:11.95px;top:510.29px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../alliances/alliances-offer.html" title="Alliances (F5)" style="left:11.95px;top:549.55px;width:39.25px;height:39.25px"></a>
+<a class="hit" title="Change Resource View" style="left:814.08px;top:675.84px;width:30.72px;height:30.72px"></a>
+<a class="hit" href="../advisor/video.html" title="End turn" style="left:808.96px;top:720.21px;width:206.51px;height:39.25px"></a>
+<a class="hit" href="../armies/armies-selected.html" title="View Armies (Shift+S)" style="left:66.56px;top:708.27px;width:47.79px;height:47.79px"></a>
+<a class="hit" title="Destroy (Delete)" style="left:117.76px;top:708.27px;width:47.79px;height:47.79px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <div class="mh_draw" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="draw_hud" style="left:0px;top:0px;width:810px;height:1080px">
+   <i style="left:0px;top:0px;width:810px;height:1080px;background:#040609;"></i>
+   <img class="back" loading="lazy" alt="" src="../../art/ui/behind-hud-settlement-169dd5.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+   <div class="draw_top" style="left:12px;top:12px;width:786px;height:126px">
+    <div class="mh_panel" style="left:0px;top:0px;width:786px;height:58px">
+     <i style="left:0px;top:0px;width:786px;height:57.6px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0px;width:786px;height:58px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0px;width:786px;height:57.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0px;width:786px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="mh_res_rows" style="left:12px;top:11px;width:750px;height:38px">
+     <b class="f1" style="left:0px;top:1px;font-size:13px;color:var(--text);">Global</b>
+     <b style="left:0px;top:21px;font-size:13px;color:var(--text-dim);">Colony</b>
+     <div class="fold_button" style="left:45px;top:3px;width:17px;height:30px">
+      <i style="left:0.6px;top:0.4px;width:15.6px;height:28.8px;background:color-mix(in srgb,var(--steel-2) 35%,#0000);"></i>
+      <i style="left:0.6px;top:0.4px;width:15.6px;height:28.8px;border:1px solid var(--edge);"></i>
+      <svg style="left:3.24px;top:11.44px;" width="10.32" height="6.72"><path d="M0.96 5.76L5.16 0.96M5.16 0.96L9.36 5.76" style="stroke:var(--text-dim);stroke-width:1.92"/></svg>
+     </div>
+     <i style="left:74.4px;top:7.38px;width:20.84px;height:20.84px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-683976.webp" style="left:0px;top:-0.49px;width:20.84px;height:22.23px"></i>
+     <div class="res_figures" style="left:100px;top:0px;width:34px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:20px;height:18px">
+       <b class="f1" style="left:0.04px;top:0px;font-size:14px;color:var(--text);">100</b>
+      </div>
+      <b style="left:24.21px;top:2px;font-size:12px;color:var(--red);">-5</b>
+     </div>
+     <div class="res_figures" style="left:100px;top:20px;width:34px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:19px;height:18px">
+       <b style="left:0.04px;top:0px;font-size:14px;color:var(--text-dim);">100</b>
+      </div>
+      <b style="left:23.67px;top:2px;font-size:12px;color:color-mix(in srgb,var(--red) 75%,#0000);">-4</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:143.88px;top:8.29px;width:20.84px;height:14.76px;">
+     <div class="res_figures" style="left:169px;top:0px;width:31px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:14px;height:18px">
+       <b class="f1" style="left:0.52px;top:0px;font-size:14px;color:var(--text);">75</b>
+      </div>
+      <b style="left:18.05px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:169px;top:20px;width:30px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:13px;height:18px">
+       <b style="left:0.52px;top:0px;font-size:14px;color:var(--text-dim);">75</b>
+      </div>
+      <b style="left:17.39px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:213.36px;top:7.38px;width:20.84px;height:20.84px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-9e7f71.webp" style="left:0px;top:-0.12px;width:20.84px;height:21.64px"></i>
+     <div class="res_figures" style="left:239px;top:0px;width:37px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:20px;height:18px">
+       <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--text);">100</b>
+      </div>
+      <b style="left:24.17px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:239px;top:20px;width:37px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:19px;height:18px">
+       <b style="left:0px;top:0px;font-size:14px;color:var(--text-dim);">100</b>
+      </div>
+      <b style="left:23.63px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:282.84px;top:7.38px;width:20.84px;height:20.84px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:0px;top:-0.15px;width:20.84px;height:21.83px"></i>
+     <div class="res_figures" style="left:308px;top:0px;width:37px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:20px;height:18px">
+       <b class="f1" style="left:0.48px;top:0px;font-size:14px;color:var(--text);">150</b>
+      </div>
+      <b style="left:24.21px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:308px;top:20px;width:37px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:19px;height:18px">
+       <b style="left:0.48px;top:0px;font-size:14px;color:var(--text-dim);">150</b>
+      </div>
+      <b style="left:23.67px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:352.32px;top:7.38px;width:20.84px;height:20.84px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-88a925.webp" style="left:0px;top:-0.15px;width:20.84px;height:21.83px"></i>
+     <div class="res_figures" style="left:377px;top:0px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:18px">
+       <b class="f1" style="left:0.96px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:13.16px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:377px;top:20px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:18px">
+       <b style="left:0.96px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.96px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:421.8px;top:7.38px;width:20.84px;height:20.84px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c42532.webp" style="left:0px;top:-0.12px;width:20.84px;height:21.64px"></i>
+     <div class="res_figures" style="left:447px;top:0px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:18px">
+       <b class="f1" style="left:0.44px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.64px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:447px;top:20px;width:25px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:18px">
+       <b style="left:0.44px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.44px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-3f8295.webp" style="left:491.28px;top:8px;width:20.84px;height:16.68px;opacity:0.4;">
+     <div class="res_figures" style="left:516px;top:0px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:18px">
+       <b class="f1" style="left:0.92px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:13.12px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:516px;top:20px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:18px">
+       <b style="left:0.92px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.92px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c65b4c.webp" style="left:560.76px;top:8px;width:20.84px;height:16.68px;opacity:0.4;">
+     <div class="res_figures" style="left:586px;top:0px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:18px">
+       <b class="f1" style="left:0.4px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.6px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:586px;top:20px;width:25px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:18px">
+       <b style="left:0.4px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.4px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-4c1976.webp" style="left:630.24px;top:8.19px;width:20.84px;height:15.44px;opacity:0.4;">
+     <div class="res_figures" style="left:655px;top:0px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:18px">
+       <b class="f1" style="left:0.88px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:13.08px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:655px;top:20px;width:26px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:9px;height:18px">
+       <b style="left:0.88px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.88px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+     <i style="left:699.72px;top:7.38px;width:20.84px;height:20.84px;overflow:hidden;opacity:0.4;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-ab2a3f.webp" style="left:0px;top:-1.8px;width:20.84px;height:22.73px"></i>
+     <div class="res_figures" style="left:725px;top:0px;width:25px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:18px">
+       <b class="f1" style="left:0.36px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.56px;top:2px;font-size:12px;color:var(--text-faint);">+0</b>
+     </div>
+     <div class="res_figures" style="left:725px;top:20px;width:25px;height:18px">
+      <div class="mh_count_text" style="left:0px;top:0px;width:8px;height:18px">
+       <b style="left:0.36px;top:0px;font-size:14px;color:var(--text-faint);">0</b>
+      </div>
+      <b style="left:12.36px;top:2px;font-size:12px;color:color-mix(in srgb,var(--text-faint) 75%,#0000);">+0</b>
+     </div>
+    </div>
+    <div class="mh_panel" style="left:0px;top:67px;width:212px;height:59px">
+     <i style="left:0px;top:0.2px;width:211.2px;height:57.6px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0px;top:0.2px;width:211.2px;height:58px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0px;top:0.2px;width:211.2px;height:57.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0px;top:0.2px;width:211.2px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="pop_block" style="left:12px;top:71px;width:193px;height:55px">
+     <i style="left:146.4px;top:5.8px;width:1px;height:38.4px;background:var(--edge);"></i>
+     <b style="left:154.8px;top:0px;font-size:14px;color:var(--text-dim);">Morale</b>
+     <b class="f1" style="left:154.8px;top:16px;font-size:17px;color:var(--text);">100</b>
+     <b style="left:154.8px;top:36px;font-size:14px;color:var(--text-faint);">+0</b>
+     <b class="f1" style="left:0px;top:0px;font-size:17px;color:var(--text);">400 / 500</b>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/morale-change-0b67ea.webp" style="left:0px;top:19.87px;width:31.2px;height:29.47px;">
+     <b style="left:38.4px;top:20px;font-size:14px;color:var(--text-dim);">Happy</b>
+     <b class="f1" style="left:80.64px;top:19px;font-size:15px;color:var(--green);">4</b>
+     <b style="left:38.4px;top:36px;font-size:14px;color:var(--text-dim);">Sad</b>
+     <b class="f1" style="left:80.64px;top:35px;font-size:15px;color:var(--text);">0</b>
+    </div>
+    <div class="mh_panel" style="left:220px;top:67px;width:145px;height:59px">
+     <i style="left:0.8px;top:0.2px;width:144px;height:57.6px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.8px;top:0.2px;width:144px;height:58px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.8px;top:0.2px;width:144px;height:57.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.8px;top:0.2px;width:144px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <b class="f1" style="left:237.6px;top:70px;font-size:20px;color:var(--gold);">$</b>
+    <div class="mh_count_text" style="left:256px;top:70px;width:32px;height:26px">
+     <b class="f1" style="left:0.8px;top:0px;font-size:20px;color:var(--gold);">500</b>
+    </div>
+    <b style="left:256.8px;top:98px;font-size:14px;color:var(--green);">+28</b>
+    <div class="mh_panel" style="left:374px;top:67px;width:220px;height:59px">
+     <i style="left:0.4px;top:0.2px;width:219.6px;height:57.6px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.4px;top:0.2px;width:219.6px;height:58px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.4px;top:0.2px;width:219.6px;height:57.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.4px;top:0.2px;width:219.6px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <i style="left:374.4px;top:67.2px;width:219.6px;height:57.6px;border:2px solid color-mix(in srgb,var(--gold) 85%,#0000);"></i>
+    <b class="f1" style="left:388.8px;top:75px;font-size:17px;color:var(--gold);">Nothing</b>
+    <i style="left:388.8px;top:102px;width:190.8px;height:9.6px;background:#000000;"></i>
+    <div class="console_pixels" style="left:388px;top:102px;width:192px;height:10px">
+     <div class="pixels_of" style="left:0px;top:0px;width:192px;height:10px">
+      <img class="px" loading="lazy" alt="" src="../../art/ui/research-ef6c7d.webp" style="left:0.8px;top:0px;width:190.8px;height:9.6px;">
+     </div>
+    </div>
+    <div class="mh_panel" style="left:603px;top:67px;width:116px;height:59px">
+     <i style="left:0.6px;top:0.2px;width:115.2px;height:57.6px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.6px;top:0.2px;width:115.2px;height:58px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.6px;top:0.2px;width:115.2px;height:57.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.6px;top:0.2px;width:115.2px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <b style="left:618px;top:86px;font-size:14px;color:var(--text-faint);">Turn</b>
+    <b class="f1" style="left:661.2px;top:81px;font-size:22px;color:var(--text);">1</b>
+    <div class="mh_panel" style="left:728px;top:67px;width:58px;height:59px">
+     <i style="left:0.4px;top:0.2px;width:57.6px;height:57.6px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+     <i style="left:0.4px;top:0.2px;width:57.6px;height:58px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+     <i style="left:0.4px;top:0.2px;width:57.6px;height:57.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <i style="left:0.4px;top:0.2px;width:57.6px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+    </div>
+    <div class="mh_button" style="left:732px;top:75px;width:51px;height:42px">
+     <div class="mh_button_as" style="left:0px;top:0px;width:51px;height:42px">
+      <img class="px" loading="lazy" alt="" src="../../art/ui/options-97d3ba.webp" style="left:0px;top:0.57px;width:50.4px;height:40.86px;">
+     </div>
+    </div>
+   </div>
+   <div class="mh_panel" style="left:12px;top:1003px;width:617px;height:65px">
+    <i style="left:0px;top:0.2px;width:616.8px;height:64.8px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0px;top:0.2px;width:616.8px;height:64px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0px;top:0.2px;width:616.8px;height:64.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0px;top:0.2px;width:616.8px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <div class="mh_button" style="left:16px;top:1008px;width:56px;height:56px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:56px;height:56px">
+     <i style="left:0.8px;top:0px;width:55.2px;height:55.2px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+     <img class="px" loading="lazy" alt="" src="../../art/ui/world-map-12b150.webp" style="left:4.4px;top:8.79px;width:48px;height:37.62px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:75px;top:1016px;width:49px;height:39px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:39px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/build-26ff27.webp" style="left:0.6px;top:0.65px;width:48px;height:37.89px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:130px;top:1024px;width:49px;height:23px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:23px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/view-armies-0f946d.webp" style="left:0.8px;top:0.56px;width:48px;height:22.08px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:202px;top:1015px;width:16px;height:38px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:16px;height:38px">
+     <b class="f1" style="left:0.54px;top:0px;font-size:29px;color:var(--gold);">$</b>
+    </div>
+   </div>
+   <div class="mh_button" style="left:241px;top:1016px;width:49px;height:40px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:40px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/chat-8a6aef.webp" style="left:0.2px;top:0.14px;width:48px;height:38.92px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:296px;top:1016px;width:49px;height:40px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:40px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/event-log-b29133.webp" style="left:0.4px;top:0.14px;width:48px;height:38.92px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:351px;top:1016px;width:49px;height:40px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:40px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/scenario-status-c2a28f.webp" style="left:0.6px;top:0.14px;width:48px;height:38.92px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:406px;top:1021px;width:49px;height:29px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:29px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/colony-assistant-ab2229.webp" style="left:0.8px;top:0.82px;width:48px;height:27.56px;">
+    </div>
+   </div>
+   <div class="mh_research_button" style="left:462px;top:1001px;width:59px;height:54px">
+    <div class="mh_button_as" style="left:0px;top:15px;width:48px;height:39px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/research-2714b9.webp" style="left:0px;top:0.65px;width:48px;height:37.89px;">
+    </div>
+    <div class="badge" style="left:35px;top:0px;width:24px;height:24px">
+     <i style="left:0.2px;top:0.2px;width:23.2px;height:23.2px;background:var(--tactical-glass-hi);border-radius:11.6px;"></i>
+     <i style="left:2.2px;top:2.2px;width:19.2px;height:19.2px;background:var(--gold);border-radius:9.6px;"></i>
+     <b class="f2" style="left:9.8px;top:0px;font-size:17px;color:var(--bg);">!</b>
+    </div>
+   </div>
+   <div class="mh_market_button" style="left:517px;top:1011px;width:49px;height:49px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:49px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/black-market-cb7924.webp" style="left:0.2px;top:0.6px;width:48px;height:48px;">
+    </div>
+   </div>
+   <div class="mh_button" style="left:572px;top:1016px;width:49px;height:39px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:49px;height:39px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/alliances-08b17f.webp" style="left:0.4px;top:0.65px;width:48px;height:37.89px;">
+    </div>
+   </div>
+   <div class="mh_panel" style="left:567px;top:648px;width:231px;height:279px">
+    <i style="left:0.6px;top:0px;width:230.4px;height:278.4px;background:linear-gradient(color-mix(in srgb,var(--tactical-glass-hi) 90%,#0000),color-mix(in srgb,var(--tactical-glass-lo) 92%,#0000));"></i>
+    <i style="left:0.6px;top:0px;width:230.4px;height:277px;background:repeating-linear-gradient(color-mix(in srgb,var(--cyan) 3.5%,#0000) 0 1px,#0000 1px 3px);"></i>
+    <i style="left:0.6px;top:0px;width:230.4px;height:278.4px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+    <i style="left:0.6px;top:0px;width:230.4px;height:1px;background:color-mix(in srgb,var(--cyan) 45%,#0000);"></i>
+   </div>
+   <i style="left:574.8px;top:655.2px;width:216px;height:216px;background:#000000;"></i>
+   <div class="console_pixels" style="left:574px;top:655px;width:217px;height:217px">
+    <div class="pixels_of" style="left:0px;top:0px;width:217px;height:217px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/pixels-of-638fbd.webp" style="left:0.8px;top:0.2px;width:216px;height:216px;">
+    </div>
+   </div>
+   <div class="mh_satellite_tools" style="left:578px;top:881px;width:37px;height:29px">
+    <div class="mh_button_as" style="left:0px;top:0px;width:37px;height:29px">
+     <img class="px" loading="lazy" alt="" src="../../art/ui/change-resource-view-254b9b.webp" style="left:0.4px;top:0.09px;width:36px;height:28.22px;">
+    </div>
+   </div>
+   <i style="left:567.6px;top:936px;width:230.4px;height:55.2px;background:color-mix(in srgb,var(--green) 24%,#0000);"></i>
+   <i style="left:567.6px;top:936px;width:230.4px;height:55.2px;border:1px solid color-mix(in srgb,var(--green) 82.5%,#0000);"></i>
+   <i style="left:564px;top:932.4px;width:237.6px;height:62.4px;border:1px solid color-mix(in srgb,var(--green) 12.5%,#0000);"></i>
+   <b class="f1" style="left:647.38px;top:949px;font-size:20px;color:#ffffff;">End turn</b>
+  </div>
+ </div>
+<a class="hit map" href="../hud/hud-bpanel.html" title="The map" style="inset:0;width:100%;height:100%"></a>
+<a class="hit" title="Show Global resources only" style="left:12px;top:12px;width:76.8px;height:57.6px"></a>
+<a class="hit" href="../hud/hud-morale.html" title="Morale Change" style="left:12px;top:79.2px;width:211.2px;height:57.6px"></a>
+<a class="hit" href="../hud/hud-taxes.html" title="Taxes" style="left:232.8px;top:79.2px;width:144px;height:57.6px"></a>
+<a class="hit" href="../research/frame-research2.html" title="Research" style="left:386.4px;top:79.2px;width:219.6px;height:57.6px"></a>
+<a class="hit" href="../ingame/gamemenu.html" title="Options (F2)" style="left:740.4px;top:79.2px;width:57.6px;height:57.6px"></a>
+<a class="hit" href="../hud/hud.html" title="Settlement / Colony" style="left:16.8px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../hud/hud-build.html" title="Build (F4)" style="left:72px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../armies/armies-selected.html" title="View Armies (Shift+S)" style="left:127.2px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../hud/hud-taxes.html" title="Taxes (F9)" style="left:182.4px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../small/small-chat.html" title="Chat (F8)" style="left:237.6px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../elog/elog-drawer.html" title="Event Log (F6)" style="left:292.8px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../small/small-status.html" title="Scenario Status (F3)" style="left:348px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../research/frame-assistant.html" title="Colony Assistant (F12)" style="left:403.2px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../research/frame-research2.html" title="Research (F7)" style="left:458.4px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../market/market-page.html" title="Black Market (F11)" style="left:513.6px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../alliances/alliances-offer.html" title="Alliances (F5)" style="left:568.8px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" title="Change Resource View" style="left:574.8px;top:873.6px;width:43.2px;height:43.2px"></a>
+<a class="hit" href="../advisor/video.html" title="End turn" style="left:567.6px;top:936px;width:230.4px;height:55.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

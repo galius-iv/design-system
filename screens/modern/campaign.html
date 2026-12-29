@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="modern/campaign">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-9fe8ac.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_campaign" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:180px;top:90px;width:1240px;height:720px;background:#02080c;"></i>
+   <div class="m_glass" style="left:180px;top:90px;width:1240px;height:720px">
+    <i class="glass" style="left:0px;top:0px;width:1240px;height:720px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-840530.webp" style="left:194px;top:102px;width:30px;height:30px;">
+   <div class="m_glow" style="left:236px;top:102px;width:220px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CAMPAIGN SELECTION</b>
+   </div>
+   <div class="head_button" style="left:1385px;top:109px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <i style="left:180px;top:144px;width:1240px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="hero" style="left:198px;top:163px;width:330px;height:565px">
+   <i style="left:0px;top:0px;width:330px;height:565px;background:linear-gradient(#0b1118,#020304);"></i>
+   <i style="left:0px;top:0px;width:330px;height:565px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/hero-adaab7.webp" style="left:-0.97px;top:0px;width:331.94px;height:565px"></i>
+   <i style="left:0px;top:282.5px;width:330px;height:282.5px;background:linear-gradient(#0000,#000000e6);"></i>
+   <i style="left:0px;top:0px;width:330px;height:565px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:16px;top:493px;font-size:13px;color:var(--text-dim);">Campaign race</b>
+   <b class="f1" style="left:16px;top:511px;font-size:34px;color:#ffffff;">Maug</b>
+  </div>
+  <b style="left:546px;top:163px;font-size:18px;color:var(--green);">Choose a Campaign Race</b>
+  <div class="m_card_pic" style="left:546px;top:199px;width:116px;height:154px">
+   <i style="left:0px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1px;top:1px;width:113.43px;height:151.9px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/chch-t-f0139a.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0px;width:115.43px;height:153.9px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10px;top:129.9px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31px;top:127px;font-size:14px;color:var(--text);">ChCh-T</b>
+  </div>
+  <div class="cp_pips" style="left:554px;top:207px;width:100px;height:4px">
+   <i style="left:0px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.07px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:34.14px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:51.21px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:68.29px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:85.36px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:669px;top:199px;width:116px;height:154px">
+   <i style="left:0.43px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.43px;top:1px;width:113.43px;height:151.9px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/cyth-10c9b1.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1.43px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.43px;top:0px;width:115.43px;height:153.9px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.43px;top:129.9px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.43px;top:127px;font-size:14px;color:var(--text);">Cyth</b>
+  </div>
+  <div class="cp_pips" style="left:677px;top:207px;width:100px;height:4px">
+   <i style="left:0.43px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.5px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:34.57px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:51.64px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:68.71px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:85.79px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:792px;top:199px;width:117px;height:154px">
+   <i style="left:0.86px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.86px;top:1px;width:113.43px;height:151.9px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/human-7ef3a3.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1.86px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.86px;top:0px;width:115.43px;height:153.9px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.86px;top:129.9px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.86px;top:127px;font-size:14px;color:var(--text);">Human</b>
+  </div>
+  <div class="cp_pips" style="left:800px;top:207px;width:101px;height:4px">
+   <i style="left:0.86px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.93px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:35px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:52.07px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:69.14px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:86.21px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:916px;top:199px;width:116px;height:154px">
+   <i style="left:0.29px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 22%,#0000));"></i>
+   <i style="left:1.29px;top:1px;width:113.43px;height:151.9px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-24c099.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1.29px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.29px;top:0px;width:115.43px;height:153.9px;border:2px solid var(--cyan);"></i>
+   <i style="left:10.29px;top:129.9px;width:14px;height:14px;border:1.5px solid var(--cyan);"></i>
+   <i style="left:14.21px;top:133.82px;width:6.16px;height:6.16px;background:var(--cyan);"></i>
+   <b class="f1" style="left:31.29px;top:127px;font-size:14px;color:#ffffff;">Maug</b>
+  </div>
+  <div class="cp_pips" style="left:924px;top:207px;width:100px;height:4px">
+   <i style="left:0.29px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.36px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:34.43px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:51.5px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:68.57px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:85.64px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:1039px;top:199px;width:117px;height:154px">
+   <i style="left:0.71px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.71px;top:1px;width:113.43px;height:151.9px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/re-lu-9590ba.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1.71px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.71px;top:0px;width:115.43px;height:153.9px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.71px;top:129.9px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.71px;top:127px;font-size:14px;color:var(--text);">Re'Lu</b>
+  </div>
+  <div class="cp_pips" style="left:1047px;top:207px;width:101px;height:4px">
+   <i style="left:0.71px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.79px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:34.86px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:51.93px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:69px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:86.07px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:1163px;top:199px;width:116px;height:154px">
+   <i style="left:0.14px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.14px;top:1px;width:113.43px;height:151.9px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/tarth-110deb.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1.14px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.14px;top:0px;width:115.43px;height:153.9px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.14px;top:129.9px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.14px;top:127px;font-size:14px;color:var(--text);">Tarth</b>
+  </div>
+  <div class="cp_pips" style="left:1171px;top:207px;width:100px;height:4px">
+   <i style="left:0.14px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.21px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:34.29px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:51.36px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:68.43px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:85.5px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:1286px;top:199px;width:116px;height:154px">
+   <i style="left:0.57px;top:0px;width:115.43px;height:153.9px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.57px;top:1px;width:113.43px;height:151.9px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-e1c5b3.webp" style="left:-0.53px;top:-0.19px;width:114.49px;height:152.37px"></i>
+   <i style="left:1.57px;top:103.9px;width:113.43px;height:49px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.57px;top:0px;width:115.43px;height:153.9px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:10.57px;top:129.9px;width:14px;height:14px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:31.57px;top:127px;font-size:14px;color:var(--text);">Uva Mosk</b>
+  </div>
+  <div class="cp_pips" style="left:1294px;top:207px;width:100px;height:4px">
+   <i style="left:0.57px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:17.64px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:34.71px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:51.79px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:68.86px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:85.93px;top:0px;width:14.07px;height:4px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="cp_missions" style="left:546px;top:370px;width:856px;height:125px">
+   <i style="left:0px;top:0.9px;width:136px;height:124px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   <i style="left:0px;top:0.9px;width:136px;height:124px;border:2px solid var(--green);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mission-1-cb4769.webp" style="left:41px;top:8.9px;width:54px;height:54px;">
+   <div class="cp_title" style="left:29px;top:71px;width:78px;height:32px">
+    <b class="f1" style="left:0.21px;top:0px;font-size:13px;color:var(--text);">1. The Sickness</b>
+    <b class="f1" style="left:10.52px;top:15px;font-size:13px;color:var(--text);">of Too-Roo</b>
+   </div>
+   <i style="left:144px;top:0.9px;width:136px;height:124px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mission-1-cb4769.webp" style="left:185px;top:8.9px;width:54px;height:54px;opacity:0.35;">
+   <div class="cp_title" style="left:173px;top:71px;width:78px;height:32px">
+    <b class="f1" style="left:0.41px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">2. The Far Side</b>
+    <b class="f1" style="left:10.52px;top:15px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">of Too-Roo</b>
+   </div>
+   <i style="left:288px;top:0.9px;width:136px;height:124px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/volcanic-d4e2f7.webp" style="left:329px;top:8.9px;width:54px;height:54px;opacity:0.35;">
+   <div class="cp_title" style="left:318px;top:71px;width:76px;height:32px">
+    <b class="f1" style="left:0.95px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">3. Revenge on</b>
+    <b class="f1" style="left:8.14px;top:15px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">Phoryx One</b>
+   </div>
+   <i style="left:432px;top:0.9px;width:136px;height:124px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/martian-04673d.webp" style="left:473px;top:8.9px;width:54px;height:54px;opacity:0.35;">
+   <div class="cp_title" style="left:464px;top:71px;width:72px;height:32px">
+    <b class="f1" style="left:0.89px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">4. Last Stand</b>
+    <b class="f1" style="left:8.39px;top:15px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">on Vissoth</b>
+   </div>
+   <i style="left:576px;top:0.9px;width:136px;height:124px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/tropical-2d3747.webp" style="left:617px;top:8.9px;width:54px;height:54px;opacity:0.35;">
+   <div class="cp_title" style="left:592px;top:78px;width:104px;height:17px">
+    <b class="f1" style="left:0.23px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">5. The Island Shrine</b>
+   </div>
+   <i style="left:720px;top:0.9px;width:136px;height:124px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/alien-0ad380.webp" style="left:761px;top:8.9px;width:54px;height:54px;opacity:0.35;">
+   <div class="cp_title" style="left:748px;top:71px;width:80px;height:32px">
+    <b class="f1" style="left:7.78px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">6. Relatively</b>
+    <b class="f1" style="left:0.99px;top:15px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">Free from Pain</b>
+   </div>
+  </div>
+  <div class="mbr_panel" style="left:546px;top:510px;width:856px;height:218px">
+   <i style="left:0px;top:0.9px;width:856px;height:217.1px;background:color-mix(in srgb,var(--steel-1) 60%,#0000);border-radius:6px;"></i>
+   <i style="left:0px;top:0.9px;width:856px;height:217.1px;border:1px solid var(--edge);border-radius:6px;"></i>
+   <div class="m_wrap" style="left:14px;top:15px;width:202px;height:25px">
+    <b class="f1" style="left:0px;top:0px;font-size:19px;color:var(--text);">1. The Sickness of Too-Roo</b>
+   </div>
+   <div class="m_wrap" style="left:26px;top:47px;width:479px;height:104px">
+    <b style="left:0px;top:0px;font-size:15px;color:var(--green);">We are ready, Maug-chief, to begin our probe of the Dark Cloud!  Your robust</b>
+    <b style="left:0px;top:21px;font-size:15px;color:var(--green);">leadership should keep us well!  Unfortunately, we already have a terrible</b>
+    <b style="left:0px;top:42px;font-size:15px;color:var(--green);">complication, an experimental serum has made the colonists on Too-Roo</b>
+    <b style="left:0px;top:63px;font-size:15px;color:var(--green);">tragically ill.  They cannot reproduce!  This crisis must not deter us from our</b>
+    <b style="left:0px;top:84px;font-size:15px;color:var(--green);">primary mission.  You must capture Too-Roo's mighty shrine from the vile Cyth!</b>
+   </div>
+   <i style="left:14px;top:48.9px;width:2px;height:101px;background:var(--green-dim);"></i>
+   <div class="voice_bar" style="left:14px;top:161px;width:460px;height:39px">
+    <i style="left:0px;top:0.9px;width:460px;height:38px;background:#0a0e1499;border-radius:6px;"></i>
+    <i style="left:0px;top:0.9px;width:460px;height:38px;border:1px solid var(--edge);border-radius:6px;"></i>
+    <i style="left:6px;top:5.9px;width:28px;height:28px;background:var(--green-dim);border-radius:14px;"></i>
+    <i style="left:15.52px;top:15.42px;width:8.96px;height:8.96px;background:#08120c;"></i>
+    <b style="left:44px;top:11px;font-size:13px;color:var(--text);">Listen to the briefing</b>
+    <b style="left:399.29px;top:11px;font-size:12px;color:var(--text-dim);">0:00 / 0:27</b>
+    <i style="left:166.15px;top:17.9px;width:221.14px;height:4px;background:var(--track);border-radius:2px;"></i>
+    <i style="left:166.15px;top:17.9px;width:2.18px;height:4px;background:var(--green);border-radius:1.09px;"></i>
+   </div>
+   <b class="f1" style="left:532.68px;top:15px;font-size:11px;color:var(--text-faint);">VICTORY</b>
+   <div class="goal_lines" style="left:532px;top:35px;width:216px;height:18px">
+    <i style="left:0.68px;top:6.2px;width:5.88px;height:5.88px;background:var(--gold);border-radius:1px;"></i>
+    <div class="m_wrap" style="left:14px;top:0px;width:202px;height:18px">
+     <b class="f1" style="left:0.68px;top:0px;font-size:14px;color:var(--text);">Shrine Wars - 1 Shrines for 12 Turns</b>
+    </div>
+   </div>
+  </div>
+  <i style="left:180px;top:746px;width:1240px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:1334px;top:760px;width:68px;height:36px">
+   <i style="left:0.92px;top:0px;width:67.08px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.92px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.92px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">START</b>
+  </div>
+  <div class="m_button" style="left:198px;top:760px;width:149px;height:36px">
+   <i style="left:0px;top:0px;width:148.12px;height:36px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:36px">
+    <i style="left:0px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14px;top:9px;font-size:13px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.3px;">REPLAY CINEMATIC</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:1376px;top:100px;width:34px;height:34px"></a>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:1376px;top:100px;width:34px;height:34px"></a>
+<a class="hit" title="ChCh-T" style="left:546px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Cyth" style="left:669.43px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Human" style="left:792.86px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Maug" style="left:916.29px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Re&#x27;Lu" style="left:1039.71px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Tarth" style="left:1163.14px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Uva Mosk" style="left:1286.57px;top:199px;width:115.43px;height:153.9px"></a>
+<a class="hit" title="Mission 1" style="left:546px;top:370.9px;width:136px;height:124px"></a>
+<a class="hit" title="Stop the briefing" style="left:560px;top:671.9px;width:460px;height:38px"></a>
+<a class="hit" href="../hud/hud.html" title="Start" style="left:1334.92px;top:760px;width:67.08px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-6295d2.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_campaign" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:10.24px;top:76.8px;width:1003.52px;height:614.4px;background:#02080c;"></i>
+   <div class="m_glass" style="left:10px;top:76px;width:1004px;height:616px">
+    <i class="glass" style="left:0.24px;top:0.8px;width:1003.52px;height:614.4px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-840530.webp" style="left:22.19px;top:87.04px;width:25.6px;height:25.6px;">
+   <div class="m_glow" style="left:58px;top:87px;width:187px;height:22px">
+    <b class="f1" style="left:0.03px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CAMPAIGN SELECTION</b>
+   </div>
+   <div class="head_button" style="left:984px;top:93px;width:14px;height:14px">
+    <svg style="left:0.06px;top:0.19px;" width="13.31" height="13.31"><path d="M0.86 0.86L12.46 12.45M0.86 12.45L12.46 0.86" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <i style="left:10.24px;top:122.88px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="hero" style="left:25px;top:139px;width:206px;height:483px">
+   <i style="left:0.6px;top:0.24px;width:204.8px;height:481.99px;background:linear-gradient(#0b1118,#020304);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/hero-b1a7dd.webp" style="left:0.6px;top:0.24px;width:204.8px;height:481.99px;">
+   <i style="left:0.6px;top:241.23px;width:204.8px;height:240.99px;background:linear-gradient(#0000,#000000e6);"></i>
+   <i style="left:0.6px;top:0.24px;width:204.8px;height:481.99px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <b style="left:14.25px;top:421px;font-size:11px;color:var(--text-dim);">Campaign race</b>
+   <b class="f1" style="left:14.25px;top:436px;font-size:29px;color:#ffffff;">Maug</b>
+  </div>
+  <b style="left:245.76px;top:139px;font-size:15px;color:var(--green);">Choose a Campaign Race</b>
+  <div class="m_card_pic" style="left:245px;top:169px;width:103px;height:137px">
+   <i style="left:0.76px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.76px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/chch-t-f0139a.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.76px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.76px;top:0.96px;width:101.67px;height:135.56px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.29px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:27.21px;top:114px;font-size:12px;color:var(--text);">ChCh-T</b>
+  </div>
+  <div class="cp_pips" style="left:252px;top:176px;width:89px;height:5px">
+   <i style="left:0.59px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.68px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.78px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.87px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.97px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:76.07px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:354px;top:169px;width:102px;height:137px">
+   <i style="left:0.26px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.26px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/cyth-10c9b1.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.26px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.26px;top:0.96px;width:101.67px;height:135.56px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:8.79px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26.71px;top:114px;font-size:12px;color:var(--text);">Cyth</b>
+  </div>
+  <div class="cp_pips" style="left:361px;top:176px;width:89px;height:5px">
+   <i style="left:0.08px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.18px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.27px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.37px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.47px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:75.56px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:462px;top:169px;width:103px;height:137px">
+   <i style="left:0.75px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.75px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/human-7ef3a3.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.75px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.75px;top:0.96px;width:101.67px;height:135.56px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.28px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:27.2px;top:114px;font-size:12px;color:var(--text);">Human</b>
+  </div>
+  <div class="cp_pips" style="left:469px;top:176px;width:89px;height:5px">
+   <i style="left:0.58px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.67px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.77px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.86px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.96px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:76.06px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:571px;top:169px;width:102px;height:137px">
+   <i style="left:0.25px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 22%,#0000));"></i>
+   <i style="left:1.25px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-24c099.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.25px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.25px;top:0.96px;width:101.67px;height:135.56px;border:2px solid var(--cyan);"></i>
+   <i style="left:8.78px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid var(--cyan);"></i>
+   <i style="left:12.12px;top:119.38px;width:5.26px;height:5.26px;background:var(--cyan);"></i>
+   <b class="f1" style="left:26.7px;top:114px;font-size:12px;color:#ffffff;">Maug</b>
+  </div>
+  <div class="cp_pips" style="left:578px;top:176px;width:89px;height:5px">
+   <i style="left:0.07px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.17px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.26px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.36px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.46px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:75.55px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:679px;top:169px;width:103px;height:137px">
+   <i style="left:0.74px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.74px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/re-lu-9590ba.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.74px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.74px;top:0.96px;width:101.67px;height:135.56px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.27px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:27.19px;top:114px;font-size:12px;color:var(--text);">Re'Lu</b>
+  </div>
+  <div class="cp_pips" style="left:686px;top:176px;width:89px;height:5px">
+   <i style="left:0.57px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.66px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.76px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.86px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.95px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:76.05px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:788px;top:169px;width:102px;height:137px">
+   <i style="left:0.24px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.24px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/tarth-110deb.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.24px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.24px;top:0.96px;width:101.67px;height:135.56px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:8.77px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26.69px;top:114px;font-size:12px;color:var(--text);">Tarth</b>
+  </div>
+  <div class="cp_pips" style="left:795px;top:176px;width:89px;height:5px">
+   <i style="left:0.06px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.16px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.25px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.35px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.45px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:75.54px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:896px;top:169px;width:103px;height:137px">
+   <i style="left:0.73px;top:0.96px;width:101.67px;height:135.56px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.73px;top:1.96px;width:99.67px;height:133.56px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-e1c5b3.webp" style="left:-0.47px;top:-0.14px;width:100.6px;height:133.89px"></i>
+   <i style="left:1.73px;top:93.85px;width:99.67px;height:41.67px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.73px;top:0.96px;width:101.67px;height:135.56px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:9.26px;top:116.04px;width:11.95px;height:11.95px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:27.18px;top:114px;font-size:12px;color:var(--text);">Uva Mosk</b>
+  </div>
+  <div class="cp_pips" style="left:903px;top:176px;width:89px;height:5px">
+   <i style="left:0.56px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:15.65px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:30.75px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:45.85px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:60.94px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:76.04px;top:0.79px;width:12.54px;height:3.41px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="cp_missions" style="left:245px;top:320px;width:754px;height:107px">
+   <i style="left:0.76px;top:0.88px;width:119.75px;height:105.81px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   <i style="left:0.76px;top:0.88px;width:119.75px;height:105.81px;border:2px solid var(--green);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mission-1-cb4769.webp" style="left:37.6px;top:7.7px;width:46.08px;height:46.08px;">
+   <div class="cp_title" style="left:27px;top:61px;width:67px;height:28px">
+    <b class="f1" style="left:0.53px;top:0px;font-size:11px;color:var(--text);">1. The Sickness</b>
+    <b class="f1" style="left:9.34px;top:13px;font-size:11px;color:var(--text);">of Too-Roo</b>
+   </div>
+   <i style="left:127.34px;top:0.88px;width:119.75px;height:105.81px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mission-1-cb4769.webp" style="left:164.17px;top:7.7px;width:46.08px;height:46.08px;opacity:0.35;">
+   <div class="cp_title" style="left:154px;top:61px;width:66px;height:28px">
+    <b class="f1" style="left:0.28px;top:0px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">2. The Far Side</b>
+    <b class="f1" style="left:8.91px;top:13px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">of Too-Roo</b>
+   </div>
+   <i style="left:253.92px;top:0.88px;width:119.75px;height:105.81px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/volcanic-d4e2f7.webp" style="left:290.75px;top:7.7px;width:46.08px;height:46.08px;opacity:0.35;">
+   <div class="cp_title" style="left:282px;top:61px;width:63px;height:28px">
+    <b class="f1" style="left:0.18px;top:0px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">3. Revenge on</b>
+    <b class="f1" style="left:6.31px;top:13px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">Phoryx One</b>
+   </div>
+   <i style="left:380.49px;top:0.88px;width:119.75px;height:105.81px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/martian-04673d.webp" style="left:417.33px;top:7.7px;width:46.08px;height:46.08px;opacity:0.35;">
+   <div class="cp_title" style="left:410px;top:61px;width:60px;height:28px">
+    <b class="f1" style="left:0.41px;top:0px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">4. Last Stand</b>
+    <b class="f1" style="left:6.81px;top:13px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">on Vissoth</b>
+   </div>
+   <i style="left:507.07px;top:0.88px;width:119.75px;height:105.81px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/tropical-2d3747.webp" style="left:543.91px;top:7.7px;width:46.08px;height:46.08px;opacity:0.35;">
+   <div class="cp_title" style="left:522px;top:67px;width:89px;height:15px">
+    <b class="f1" style="left:0.77px;top:0px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">5. The Island Shrine</b>
+   </div>
+   <i style="left:633.65px;top:0.88px;width:119.75px;height:105.81px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/alien-0ad380.webp" style="left:670.48px;top:7.7px;width:46.08px;height:46.08px;opacity:0.35;">
+   <div class="cp_title" style="left:660px;top:61px;width:67px;height:28px">
+    <b class="f1" style="left:6.03px;top:0px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">6. Relatively</b>
+    <b class="f1" style="left:0.23px;top:13px;font-size:11px;color:color-mix(in srgb,var(--text) 40%,#0000);">Free from Pain</b>
+   </div>
+  </div>
+  <div class="mbr_panel" style="left:245px;top:440px;width:754px;height:182px">
+   <i style="left:0.76px;top:0.34px;width:752.64px;height:180.88px;background:color-mix(in srgb,var(--steel-1) 60%,#0000);border-radius:5.12px;"></i>
+   <i style="left:0.76px;top:0.34px;width:752.64px;height:180.88px;border:1px solid var(--edge);border-radius:5.12px;"></i>
+   <div class="m_wrap" style="left:12px;top:12px;width:171px;height:21px">
+    <b class="f1" style="left:0.71px;top:0px;font-size:16px;color:var(--text);">1. The Sickness of Too-Roo</b>
+   </div>
+   <div class="m_wrap" style="left:22px;top:40px;width:437px;height:88px">
+    <b style="left:0.95px;top:0px;font-size:13px;color:var(--green);">We are ready, Maug-chief, to begin our probe of the Dark Cloud!  Your robust</b>
+    <b style="left:0.95px;top:18px;font-size:13px;color:var(--green);">leadership should keep us well!  Unfortunately, we already have a terrible</b>
+    <b style="left:0.95px;top:36px;font-size:13px;color:var(--green);">complication, an experimental serum has made the colonists on Too-Roo tragically</b>
+    <b style="left:0.95px;top:53px;font-size:13px;color:var(--green);">ill.  They cannot reproduce!  This crisis must not deter us from our primary mission. </b>
+    <b style="left:0.95px;top:71px;font-size:13px;color:var(--green);">You must capture Too-Roo's mighty shrine from the vile Cyth!</b>
+   </div>
+   <i style="left:12.71px;top:41.3px;width:2px;height:86.19px;background:var(--green-dim);"></i>
+   <div class="voice_bar" style="left:12px;top:137px;width:394px;height:34px">
+    <i style="left:0.71px;top:0.73px;width:392.53px;height:32.43px;background:#0a0e1499;border-radius:5.12px;"></i>
+    <i style="left:0.71px;top:0.73px;width:392.53px;height:32.43px;border:1px solid var(--edge);border-radius:5.12px;"></i>
+    <i style="left:5.83px;top:5px;width:23.89px;height:23.89px;background:var(--green-dim);border-radius:11.95px;"></i>
+    <i style="left:13.95px;top:13.12px;width:7.65px;height:7.65px;background:#08120c;"></i>
+    <b style="left:38.25px;top:9px;font-size:11px;color:var(--text);">Listen to the briefing</b>
+    <b style="left:341.43px;top:10px;font-size:10px;color:var(--text-dim);">0:00 / 0:27</b>
+    <i style="left:141.7px;top:15.24px;width:189.5px;height:3.41px;background:var(--track);border-radius:1.71px;"></i>
+    <i style="left:141.7px;top:15.24px;width:3.96px;height:3.41px;background:var(--green);border-radius:1.71px;"></i>
+   </div>
+   <b class="f1" style="left:469.07px;top:13px;font-size:9px;color:var(--text-faint);">VICTORY</b>
+   <div class="goal_lines" style="left:469px;top:30px;width:185px;height:16px">
+    <i style="left:0.07px;top:4.73px;width:5.02px;height:5.02px;background:var(--gold);border-radius:1px;"></i>
+    <div class="m_wrap" style="left:12px;top:0px;width:173px;height:16px">
+     <b class="f1" style="left:0.02px;top:0px;font-size:12px;color:var(--text);">Shrine Wars - 1 Shrines for 12 Turns</b>
+    </div>
+   </div>
+  </div>
+  <i style="left:10.24px;top:636.59px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:941px;top:648px;width:58px;height:32px">
+   <i style="left:0.16px;top:0.53px;width:57.24px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.16px;top:0.53px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.11px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">START</b>
+  </div>
+  <div class="m_button" style="left:25px;top:648px;width:127px;height:32px">
+   <i style="left:0.6px;top:0.53px;width:126.4px;height:30.72px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.6px;top:0.53px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.55px;top:8px;font-size:11px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.11px;">REPLAY CINEMATIC</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:976.21px;top:85.33px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:976.21px;top:85.33px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="ChCh-T" style="left:245.76px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Cyth" style="left:354.26px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Human" style="left:462.75px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Maug" style="left:571.25px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Re&#x27;Lu" style="left:679.74px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Tarth" style="left:788.24px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Uva Mosk" style="left:896.73px;top:169.96px;width:101.67px;height:135.56px"></a>
+<a class="hit" title="Mission 1" style="left:245.76px;top:320.88px;width:119.75px;height:105.81px"></a>
+<a class="hit" title="Stop the briefing" style="left:257.71px;top:577.73px;width:392.53px;height:32.43px"></a>
+<a class="hit" href="../hud/hud.html" title="Start" style="left:941.16px;top:648.53px;width:57.24px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-ee4e4b.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_campaign" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:14.4px;top:48px;width:781.2px;height:984px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:48px;width:782px;height:984px">
+    <i class="glass" style="left:0.4px;top:0px;width:781.2px;height:984px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-840530.webp" style="left:31.2px;top:62.4px;width:36px;height:36px;">
+   <div class="m_glow" style="left:81px;top:61px;width:265px;height:34px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">CAMPAIGN SELECTION</b>
+    <b class="f1" style="left:0.6px;top:3px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CAMPAIGN SELECTION</b>
+   </div>
+   <div class="head_button" style="left:753px;top:71px;width:20px;height:19px">
+    <svg style="left:0.84px;top:0.04px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <i style="left:14.4px;top:112.8px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:36px;top:136px;font-size:22px;color:var(--green);">Choose a Campaign Race</b>
+  <div class="m_card_pic" style="left:36px;top:178px;width:178px;height:109px">
+   <i style="left:0px;top:0.6px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1px;top:1.6px;width:175.3px;height:106px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/chch-t-f0dc69.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1px;top:48.6px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0.6px;width:177.3px;height:108px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12px;top:79.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:37.2px;top:76px;font-size:17px;color:var(--text);">ChCh-T</b>
+  </div>
+  <div class="cp_pips" style="left:45px;top:188px;width:159px;height:5px">
+   <i style="left:0.6px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.55px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.5px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.45px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.4px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.35px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:222px;top:178px;width:179px;height:109px">
+   <i style="left:0.9px;top:0.6px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.9px;top:1.6px;width:175.3px;height:106px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/cyth-1732be.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1.9px;top:48.6px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.9px;top:0.6px;width:177.3px;height:108px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.9px;top:79.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:38.1px;top:76px;font-size:17px;color:var(--text);">Cyth</b>
+  </div>
+  <div class="cp_pips" style="left:232px;top:188px;width:159px;height:5px">
+   <i style="left:0.5px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.45px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.4px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.35px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.3px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.25px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:409px;top:178px;width:179px;height:109px">
+   <i style="left:0.8px;top:0.6px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.8px;top:1.6px;width:175.3px;height:106px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/human-2d5fec.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1.8px;top:48.6px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.8px;top:0.6px;width:177.3px;height:108px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.8px;top:79.8px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:38px;top:76px;font-size:17px;color:var(--text);">Human</b>
+  </div>
+  <div class="cp_pips" style="left:419px;top:188px;width:159px;height:5px">
+   <i style="left:0.4px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.35px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.3px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.25px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.2px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.15px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:596px;top:178px;width:178px;height:109px">
+   <i style="left:0.7px;top:0.6px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 22%,#0000));"></i>
+   <i style="left:1.7px;top:1.6px;width:175.3px;height:106px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-9e9ddd.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1.7px;top:48.6px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.7px;top:0.6px;width:177.3px;height:108px;border:2px solid var(--cyan);"></i>
+   <i style="left:12.7px;top:79.8px;width:16.8px;height:16.8px;border:1.8px solid var(--cyan);"></i>
+   <i style="left:17.4px;top:84.5px;width:7.39px;height:7.39px;background:var(--cyan);"></i>
+   <b class="f1" style="left:37.9px;top:76px;font-size:17px;color:#ffffff;">Maug</b>
+  </div>
+  <div class="cp_pips" style="left:606px;top:188px;width:159px;height:5px">
+   <i style="left:0.3px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.25px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.2px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.15px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.1px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.05px;top:0.2px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:36px;top:296px;width:178px;height:109px">
+   <i style="left:0px;top:0.2px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1px;top:1.2px;width:175.3px;height:106px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/re-lu-cad0e0.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1px;top:48.2px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0px;top:0.2px;width:177.3px;height:108px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12px;top:79.4px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:37.2px;top:76px;font-size:17px;color:var(--text);">Re'Lu</b>
+  </div>
+  <div class="cp_pips" style="left:45px;top:305px;width:159px;height:6px">
+   <i style="left:0.6px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.55px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.5px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.45px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.4px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.35px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:222px;top:296px;width:179px;height:109px">
+   <i style="left:0.9px;top:0.2px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.9px;top:1.2px;width:175.3px;height:106px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/tarth-0dc491.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1.9px;top:48.2px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.9px;top:0.2px;width:177.3px;height:108px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.9px;top:79.4px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:38.1px;top:76px;font-size:17px;color:var(--text);">Tarth</b>
+  </div>
+  <div class="cp_pips" style="left:232px;top:305px;width:159px;height:6px">
+   <i style="left:0.5px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.45px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.4px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.35px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.3px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.25px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <div class="m_card_pic" style="left:409px;top:296px;width:179px;height:109px">
+   <i style="left:0.8px;top:0.2px;width:177.3px;height:108px;background:linear-gradient(color-mix(in srgb,var(--tactical-card) 90%,#0000),color-mix(in srgb,var(--cyan) 8%,#0000));"></i>
+   <i style="left:1.8px;top:1.2px;width:175.3px;height:106px;overflow:hidden;opacity:0.85;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-581d9b.webp" style="left:-0.27px;top:-0.64px;width:175.85px;height:106.82px"></i>
+   <i style="left:1.8px;top:48.2px;width:175.3px;height:59px;background:linear-gradient(#0000,#000000eb);"></i>
+   <i style="left:0.8px;top:0.2px;width:177.3px;height:108px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   <i style="left:12.8px;top:79.4px;width:16.8px;height:16.8px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:38px;top:76px;font-size:17px;color:var(--text);">Uva Mosk</b>
+  </div>
+  <div class="cp_pips" style="left:419px;top:305px;width:159px;height:6px">
+   <i style="left:0.4px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:27.35px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:54.3px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:81.25px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:108.2px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+   <i style="left:135.15px;top:0.8px;width:23.35px;height:4.8px;background:color-mix(in srgb,var(--track) 90%,#0000);"></i>
+  </div>
+  <b class="f1" style="left:36px;top:435px;font-size:34px;color:#ffffff;">Maug</b>
+  <div class="cp_missions" style="left:36px;top:488px;width:738px;height:149px">
+   <i style="left:0px;top:0.2px;width:115px;height:148.8px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   <i style="left:0px;top:0.2px;width:115px;height:148.8px;border:2px solid var(--green);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mission-1-cb4769.webp" style="left:25.1px;top:9.8px;width:64.8px;height:64.8px;">
+   <div class="cp_title" style="left:10px;top:84px;width:97px;height:39px">
+    <b class="f1" style="left:0.95px;top:0px;font-size:16px;color:var(--text);">1. The Sickness</b>
+    <b class="f1" style="left:13.33px;top:18px;font-size:16px;color:var(--text);">of Too-Roo</b>
+   </div>
+   <i style="left:124.6px;top:0.2px;width:115px;height:148.8px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/mission-1-cb4769.webp" style="left:149.7px;top:9.8px;width:64.8px;height:64.8px;opacity:0.35;">
+   <div class="cp_title" style="left:135px;top:84px;width:96px;height:39px">
+    <b class="f1" style="left:0.79px;top:0px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">2. The Far Side</b>
+    <b class="f1" style="left:12.93px;top:18px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">of Too-Roo</b>
+   </div>
+   <i style="left:249.2px;top:0.2px;width:115px;height:148.8px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/volcanic-d4e2f7.webp" style="left:274.3px;top:9.8px;width:64.8px;height:64.8px;opacity:0.35;">
+   <div class="cp_title" style="left:262px;top:84px;width:92px;height:39px">
+    <b class="f1" style="left:0.24px;top:0px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">3. Revenge on</b>
+    <b class="f1" style="left:8.87px;top:18px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">Phoryx One</b>
+   </div>
+   <i style="left:373.8px;top:0.2px;width:115px;height:148.8px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/martian-04673d.webp" style="left:398.9px;top:9.8px;width:64.8px;height:64.8px;opacity:0.35;">
+   <div class="cp_title" style="left:389px;top:84px;width:87px;height:39px">
+    <b class="f1" style="left:0.16px;top:0px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">4. Last Stand</b>
+    <b class="f1" style="left:9.17px;top:18px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">on Vissoth</b>
+   </div>
+   <i style="left:498.4px;top:0.2px;width:115px;height:148.8px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/tropical-2d3747.webp" style="left:523.5px;top:9.8px;width:64.8px;height:64.8px;opacity:0.35;">
+   <div class="cp_title" style="left:516px;top:84px;width:82px;height:39px">
+    <b class="f1" style="left:0.24px;top:0px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">5. The Island</b>
+    <b class="f1" style="left:19.28px;top:18px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">Shrine</b>
+   </div>
+   <i style="left:623px;top:0.2px;width:115px;height:148.8px;background:color-mix(in srgb,var(--cyan) 3%,#0000);"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/alien-0ad380.webp" style="left:648.1px;top:9.8px;width:64.8px;height:64.8px;opacity:0.35;">
+   <div class="cp_title" style="left:633px;top:84px;width:97px;height:39px">
+    <b class="f1" style="left:8.84px;top:0px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">6. Relatively</b>
+    <b class="f1" style="left:0.68px;top:18px;font-size:16px;color:color-mix(in srgb,var(--text) 40%,#0000);">Free from Pain</b>
+   </div>
+  </div>
+  <div class="mbr_panel" style="left:36px;top:656px;width:738px;height:278px">
+   <i style="left:0px;top:0.2px;width:738px;height:277.4px;background:color-mix(in srgb,var(--steel-1) 60%,#0000);border-radius:7.2px;"></i>
+   <i style="left:0px;top:0.2px;width:738px;height:277.4px;border:1px solid var(--edge);border-radius:7.2px;"></i>
+   <div class="m_wrap" style="left:16px;top:17px;width:245px;height:30px">
+    <b class="f1" style="left:0.8px;top:0px;font-size:23px;color:var(--text);">1. The Sickness of Too-Roo</b>
+   </div>
+   <div class="m_wrap" style="left:31px;top:55px;width:690px;height:124px">
+    <b style="left:0.2px;top:0px;font-size:18px;color:var(--green);">We are ready, Maug-chief, to begin our probe of the Dark Cloud!  Your robust leadership should</b>
+    <b style="left:0.2px;top:25px;font-size:18px;color:var(--green);">keep us well!  Unfortunately, we already have a terrible complication, an experimental serum</b>
+    <b style="left:0.2px;top:51px;font-size:18px;color:var(--green);">has made the colonists on Too-Roo tragically ill.  They cannot reproduce!  This crisis must not</b>
+    <b style="left:0.2px;top:76px;font-size:18px;color:var(--green);">deter us from our primary mission.  You must capture Too-Roo's mighty shrine from the vile</b>
+    <b style="left:0.2px;top:101px;font-size:18px;color:var(--green);">Cyth!</b>
+   </div>
+   <i style="left:16.8px;top:57.8px;width:2px;height:121.2px;background:var(--green-dim);"></i>
+   <div class="voice_bar" style="left:16px;top:193px;width:553px;height:46px">
+    <i style="left:0.8px;top:0.4px;width:552px;height:45.6px;background:#0a0e1499;border-radius:7.2px;"></i>
+    <i style="left:0.8px;top:0.4px;width:552px;height:45.6px;border:1px solid var(--edge);border-radius:7.2px;"></i>
+    <i style="left:8px;top:6.4px;width:33.6px;height:33.6px;background:var(--green-dim);border-radius:16.8px;"></i>
+    <i style="left:19.42px;top:17.82px;width:10.75px;height:10.75px;background:#08120c;"></i>
+    <b style="left:53.6px;top:12px;font-size:16px;color:var(--text);">Listen to the briefing</b>
+    <b style="left:479.95px;top:13px;font-size:14px;color:var(--text-dim);">0:00 / 0:27</b>
+    <i style="left:203.57px;top:20.8px;width:261.98px;height:4.8px;background:var(--track);border-radius:2.4px;"></i>
+    <i style="left:203.57px;top:20.8px;width:8.36px;height:4.8px;background:var(--green);border-radius:2.4px;"></i>
+   </div>
+   <b class="f1" style="left:16.8px;top:251px;font-size:13px;color:var(--text-faint);">VICTORY</b>
+   <div class="goal_lines" style="left:33px;top:275px;width:245px;height:2px">
+    <div class="m_wrap" style="left:0px;top:0px;width:245px;height:2px">
+     <b class="f1" style="left:0.6px;top:0px;font-size:17px;color:var(--text);clip-path:inset(0px 0px 19.69px 0px);">Shrine Wars - 1 Shrines for 12 Turns</b>
+    </div>
+   </div>
+  </div>
+  <i style="left:14.4px;top:955.2px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:693px;top:972px;width:81px;height:44px">
+   <i style="left:0.51px;top:0px;width:80.49px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.51px;top:0px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:17.31px;top:10px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">START</b>
+  </div>
+  <div class="m_button" style="left:36px;top:972px;width:178px;height:44px">
+   <i style="left:0px;top:0px;width:177.74px;height:43.2px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0px;top:0px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:16.8px;top:10px;font-size:16px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.56px;">REPLAY CINEMATIC</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:742.8px;top:60px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:742.8px;top:60px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="ChCh-T" style="left:36px;top:178.6px;width:177.3px;height:108px"></a>
+<a class="hit" title="Cyth" style="left:222.9px;top:178.6px;width:177.3px;height:108px"></a>
+<a class="hit" title="Human" style="left:409.8px;top:178.6px;width:177.3px;height:108px"></a>
+<a class="hit" title="Maug" style="left:596.7px;top:178.6px;width:177.3px;height:108px"></a>
+<a class="hit" title="Re&#x27;Lu" style="left:36px;top:296.2px;width:177.3px;height:108px"></a>
+<a class="hit" title="Tarth" style="left:222.9px;top:296.2px;width:177.3px;height:108px"></a>
+<a class="hit" title="Uva Mosk" style="left:409.8px;top:296.2px;width:177.3px;height:108px"></a>
+<a class="hit" title="Mission 1" style="left:36px;top:488.2px;width:115px;height:148.8px"></a>
+<a class="hit" title="Stop the briefing" style="left:52.8px;top:849.4px;width:552px;height:45.6px"></a>
+<a class="hit" href="../hud/hud.html" title="Start" style="left:693.51px;top:972px;width:80.49px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* The docs page (index.html) alone: nothing here is the game's. */
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #02080c; color: var(--text); font: 400 17px/1.4 var(--font); }
+main, .bar > div, footer { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--cyan); text-decoration: none; } a:hover { text-decoration: underline; }
+.bar { position: sticky; top: 0; z-index: 9; background: #02080cf2; border-bottom: 1px solid color-mix(in srgb, var(--cyan) 28%, transparent); }
+.bar > div { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; min-height: 54px; }
+.bar b { margin-right: auto; font-weight: 600; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; }
+h1 { font-weight: 600; font-size: 44px; line-height: 1.1; margin: 48px 0 10px; }
+h2 { font-weight: 600; font-size: 30px; margin: 64px 0 6px; scroll-margin-top: 64px; }
+h3.group { margin: 34px 0 12px; font-weight: 600; font-size: 14px; letter-spacing: .115em; text-transform: uppercase; color: var(--cyan); }
+p { max-width: 76ch; margin: 0 0 14px; } .dim { color: var(--text-dim); }
+code, pre { font: 13px/1.5 var(--mono); } code { color: var(--tactical-text); }
+pre { margin: 0; padding: 14px 16px; overflow: auto; max-height: 320px; background: var(--tactical-field); border: 1px solid var(--edge); }
+.lead { font-size: 21px; color: var(--text-dim); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px 14px; }
+.shots a { color: var(--text); } .shots img { display: block; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--edge); margin-bottom: 5px; box-sizing: border-box; }
+.shots a:hover img { border-color: var(--cyan); }
+.shots small { color: var(--text-faint); font-size: 14px; } .shots small a { color: inherit; }
+.comp { padding: 18px 0 22px; border-top: 1px solid color-mix(in srgb, var(--cyan) 16%, transparent); scroll-margin-top: 60px; }
+.comp h4 { margin: 0; font-weight: 600; font-size: 21px; } .comp p { margin: 2px 0 12px; }
+.comp figure { margin: 0; }
+.comp .cut { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; }
+.comp .cut > figure { max-width: 100%; max-height: 340px; overflow: hidden; }
+.comp.surfaces .cut > figure { max-height: 150px; }
+.comp h5 { margin: 18px 0 8px; font-weight: 400; font-size: 14px; color: var(--text-faint); }
+.comp .ds { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 10px; }
+.comp .meta { font-size: 14px; color: var(--text-faint); margin: 14px 0 0; }
+.comp summary { cursor: pointer; font-size: 14px; color: var(--text-faint); margin: 10px 0 6px; }
+.sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px 18px; }
+.sw > div { display: grid; grid-template-columns: 44px 1fr; gap: 0 12px; font-size: 14px; line-height: 1.3; color: var(--text-dim); }
+.sw i { grid-row: span 3; width: 44px; height: 44px; border: 1px solid var(--edge); box-sizing: border-box; } .sw code { overflow-wrap: anywhere; }
+.rows > div { display: grid; grid-template-columns: 210px 130px 1fr; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--steel-2); align-items: baseline; }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; font-size: 14px; color: var(--text-dim); }
+.icons > div { display: flex; gap: 10px; align-items: center; min-width: 0; } .icons img { width: 40px; height: 32px; object-fit: contain; image-rendering: pixelated; flex: none; } .icons span { overflow-wrap: anywhere; }
+footer { padding: 40px 24px; margin-top: 60px; color: var(--text-faint); font-size: 14px; }
+.do::before { content: "Do"; color: var(--ok); margin-right: 14px; } .dont::before { content: "Don't"; color: var(--red); margin-right: 14px; }
+.do, .dont { margin: 8px 0; }
+@media (max-width: 640px) { .rows > div { grid-template-columns: 1fr; gap: 0; } h1 { font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

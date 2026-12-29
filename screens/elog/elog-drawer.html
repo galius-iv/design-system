@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Log - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="elog/elog-drawer">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-elog-drawer-ce0e62.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_elog" style="left:1070px;top:68px;width:520px;height:822px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:520px;height:822px">
+   <i style="left:0px;top:0px;width:520px;height:822px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:520px;height:822px">
+    <i class="glass" style="left:0px;top:0px;width:520px;height:822px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/event-log-b29133.webp" style="left:14px;top:15.22px;width:34px;height:27.57px;">
+   <div class="m_glow" style="left:58px;top:9px;width:102px;height:25px">
+    <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">EVENT LOG</b>
+   </div>
+   <b style="left:58px;top:33px;font-size:13px;color:var(--text-faint);">Turn:  2</b>
+   <svg style="left:486px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+   <b class="f1" style="left:451.01px;top:17px;font-size:17px;color:var(--text);">?</b>
+   <i style="left:0px;top:58px;width:520px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:16px;top:75px;width:158.67px;height:34px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:16px;top:75px;width:158.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:77.04px;top:83px;font-size:13px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Battles</b>
+  <i style="left:180.67px;top:75px;width:158.67px;height:34px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:180.67px;top:75px;width:158.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:223.1px;top:83px;font-size:13px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Special Events</b>
+  <i style="left:345.33px;top:75px;width:158.67px;height:34px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:345.33px;top:75px;width:158.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:400.51px;top:83px;font-size:13px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Warnings</b>
+  <i style="left:16px;top:115px;width:158.67px;height:34px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:16px;top:115px;width:158.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:50.56px;top:123px;font-size:13px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Builds Completed</b>
+  <i style="left:180.67px;top:115px;width:158.67px;height:34px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:180.67px;top:115px;width:158.67px;height:34px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:208.86px;top:123px;font-size:13px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Missions Completed</b>
+  <i style="left:345.33px;top:115px;width:158.67px;height:34px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:345.33px;top:115px;width:158.67px;height:34px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:393.72px;top:123px;font-size:13px;color:#ffffff;">Transported</b>
+  <i style="left:16px;top:163px;width:488px;height:33px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+  <div class="m_wrap" style="left:28px;top:170px;width:318px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:#ffffff;">We have paid 2 credits in maintenance costs for 1 tanks.</b>
+  </div>
+  <div class="m_portrait" style="left:16px;top:598px;width:150px;height:150px">
+   <i style="left:0px;top:0px;width:150px;height:150px;background:#000000;"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-portrait-c6ab44.webp" style="left:0px;top:0px;width:150px;height:150px;">
+   <i style="left:0px;top:0px;width:150px;height:150px;border:1px solid var(--edge);"></i>
+  </div>
+  <div class="mp_card" style="left:176px;top:598px;width:328px;height:150px">
+   <i style="left:0px;top:0px;width:328px;height:150px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0px;top:0px;width:328px;height:150px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="m_wrap" style="left:188px;top:608px;width:247px;height:17px">
+   <b style="left:0px;top:0px;font-size:13px;color:var(--text-faint);">Pick an event; double-click to go to its territory.</b>
+  </div>
+  <i style="left:0px;top:760px;width:520px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:16px;top:773px;width:146px;height:36px">
+   <i style="left:0px;top:0px;width:145.23px;height:36px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:36px">
+    <i style="left:0px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14px;top:9px;font-size:13px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.3px;">VIEW ALL BATTLES</b>
+  </div>
+  <div class="m_button" style="left:442px;top:773px;width:62px;height:36px">
+   <i style="left:0.59px;top:0px;width:61.41px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.59px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.59px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">DONE</b>
+  </div>
+ </div>
+<a class="hit" title="Event Log (F6)" style="left:14px;top:404px;width:46px;height:46px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1546px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:1508px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="Event" style="left:1086px;top:231px;width:488px;height:33px"></a>
+<a class="hit" href="../hud/hud.html" title="Done" style="left:1512.59px;top:841px;width:61.41px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-elog-drawer-7be402.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_elog" style="left:571px;top:105px;width:445px;height:655px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:445px;height:655px">
+   <i style="left:0.73px;top:0.81px;width:443.73px;height:653.65px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:445px;height:655px">
+    <i class="glass" style="left:0.73px;top:0.81px;width:443.73px;height:653.65px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/event-log-b29133.webp" style="left:12.68px;top:13.8px;width:29.01px;height:23.52px;">
+   <div class="m_glow" style="left:50px;top:8px;width:87px;height:21px">
+    <b class="f1" style="left:0.23px;top:0px;font-size:16px;color:#ffffff;letter-spacing:1.95px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">EVENT LOG</b>
+   </div>
+   <b style="left:50.23px;top:29px;font-size:11px;color:var(--text-faint);">Turn:  2</b>
+   <svg style="left:415.45px;top:19.58px;" width="11.95" height="11.95"><path d="M0.86 0.86L11.1 11.1M11.1 0.86L0.86 11.1" style="stroke:var(--text);stroke-width:1.71"/></svg>
+   <b class="f1" style="left:385.6px;top:15px;font-size:15px;color:var(--text);">?</b>
+   <i style="left:0.73px;top:50.31px;width:443.73px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:14.39px;top:64.96px;width:135.4px;height:29.01px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:14.39px;top:64.96px;width:135.4px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:66.47px;top:72px;font-size:11px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Battles</b>
+  <i style="left:154.9px;top:64.96px;width:135.4px;height:29.01px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:154.9px;top:64.96px;width:135.4px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:191.11px;top:72px;font-size:11px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Special Events</b>
+  <i style="left:295.42px;top:64.96px;width:135.4px;height:29.01px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:295.42px;top:64.96px;width:135.4px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:342.5px;top:72px;font-size:11px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Warnings</b>
+  <i style="left:14.39px;top:99.09px;width:135.4px;height:29.01px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:14.39px;top:99.09px;width:135.4px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:43.88px;top:106px;font-size:11px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Builds Completed</b>
+  <i style="left:154.9px;top:99.09px;width:135.4px;height:29.01px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:154.9px;top:99.09px;width:135.4px;height:29.01px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:178.96px;top:106px;font-size:11px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Missions Completed</b>
+  <i style="left:295.42px;top:99.09px;width:135.4px;height:29.01px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:295.42px;top:99.09px;width:135.4px;height:29.01px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:336.7px;top:106px;font-size:11px;color:#ffffff;">Transported</b>
+  <i style="left:14.39px;top:140.05px;width:416.43px;height:28.16px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+  <div class="m_wrap" style="left:24px;top:146px;width:273px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:#ffffff;">We have paid 2 credits in maintenance costs for 1 tanks.</b>
+  </div>
+  <div class="m_portrait" style="left:14px;top:463px;width:129px;height:129px">
+   <i style="left:0.39px;top:0.32px;width:128px;height:128px;background:#000000;"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-portrait-c6ab44.webp" style="left:0.39px;top:0.32px;width:128px;height:128px;">
+   <i style="left:0.39px;top:0.32px;width:128px;height:128px;border:1px solid var(--edge);"></i>
+  </div>
+  <div class="mp_card" style="left:150px;top:463px;width:281px;height:129px">
+   <i style="left:0.92px;top:0.32px;width:279.89px;height:128px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.92px;top:0.32px;width:279.89px;height:128px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="m_wrap" style="left:161px;top:472px;width:209px;height:15px">
+   <b style="left:0.16px;top:0px;font-size:11px;color:var(--text-faint);">Pick an event; double-click to go to its territory.</b>
+  </div>
+  <i style="left:0.73px;top:601.56px;width:443.73px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:14px;top:612px;width:125px;height:32px">
+   <i style="left:0.39px;top:0.65px;width:123.93px;height:30.72px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.39px;top:0.65px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.33px;top:8px;font-size:11px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.11px;">VIEW ALL BATTLES</b>
+  </div>
+  <div class="m_button" style="left:378px;top:612px;width:53px;height:32px">
+   <i style="left:0.41px;top:0.65px;width:52.4px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.41px;top:0.65px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.36px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">DONE</b>
+  </div>
+ </div>
+<a class="hit" title="Event Log (F6)" style="left:11.95px;top:344.75px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:977.92px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:945.49px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Event" style="left:585.39px;top:245.05px;width:416.43px;height:28.16px"></a>
+<a class="hit" href="../hud/hud.html" title="Done" style="left:949.41px;top:717.65px;width:52.4px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-elog-drawer-0a64ec.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_elog" style="left:174px;top:324px;width:624px;height:744px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:624px;height:744px">
+   <i style="left:0px;top:0px;width:624px;height:744px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:624px;height:744px">
+    <i class="glass" style="left:0px;top:0px;width:624px;height:744px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/event-log-b29133.webp" style="left:16.8px;top:18.26px;width:40.8px;height:33.08px;">
+   <div class="m_glow" style="left:69px;top:9px;width:124px;height:32px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:23px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.74px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 3px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">EVENT LOG</b>
+    <b class="f1" style="left:0.6px;top:2px;font-size:23px;color:#ffffff;letter-spacing:2.74px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">EVENT LOG</b>
+   </div>
+   <b style="left:69.6px;top:40px;font-size:15px;color:var(--text-faint);">Turn:  2</b>
+   <svg style="left:583.2px;top:26.4px;" width="16.8" height="16.8"><path d="M1.2 1.2L15.6 15.6M15.6 1.2L1.2 15.6" style="stroke:var(--text);stroke-width:2.4"/></svg>
+   <b class="f1" style="left:541.22px;top:20px;font-size:20px;color:var(--text);">?</b>
+   <i style="left:0px;top:69.6px;width:624px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:19.2px;top:89.8px;width:190.4px;height:40.8px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:19.2px;top:89.8px;width:190.4px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:92.45px;top:99px;font-size:15px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Battles</b>
+  <i style="left:216.8px;top:89.8px;width:190.4px;height:40.8px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:216.8px;top:89.8px;width:190.4px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:267.72px;top:99px;font-size:15px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Special Events</b>
+  <i style="left:414.4px;top:89.8px;width:190.4px;height:40.8px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:414.4px;top:89.8px;width:190.4px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:480.61px;top:99px;font-size:15px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Warnings</b>
+  <i style="left:19.2px;top:137.8px;width:190.4px;height:40.8px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:19.2px;top:137.8px;width:190.4px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:60.68px;top:147px;font-size:15px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Builds Completed</b>
+  <i style="left:216.8px;top:137.8px;width:190.4px;height:40.8px;background:color-mix(in srgb,var(--steel-1) 50%,#0000);"></i>
+  <i style="left:216.8px;top:137.8px;width:190.4px;height:40.8px;border:1px solid var(--edge);"></i>
+  <b class="f1" style="left:250.63px;top:147px;font-size:15px;color:color-mix(in srgb,var(--text-dim) 35%,#0000);">Missions Completed</b>
+  <i style="left:414.4px;top:137.8px;width:190.4px;height:40.8px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:414.4px;top:137.8px;width:190.4px;height:40.8px;border:1px solid var(--cyan);"></i>
+  <b class="f1" style="left:472.46px;top:147px;font-size:15px;color:#ffffff;">Transported</b>
+  <i style="left:19.2px;top:195.4px;width:585.6px;height:39.6px;background:color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+  <div class="m_wrap" style="left:33px;top:204px;width:386px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:#ffffff;">We have paid 2 credits in maintenance costs for 1 tanks.</b>
+  </div>
+  <div class="m_portrait" style="left:19px;top:475px;width:181px;height:181px">
+   <i style="left:0.2px;top:0.2px;width:180px;height:180px;background:#000000;"></i>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-portrait-c6ab44.webp" style="left:0.2px;top:0.2px;width:180px;height:180px;">
+   <i style="left:0.2px;top:0.2px;width:180px;height:180px;border:1px solid var(--edge);"></i>
+  </div>
+  <div class="mp_card" style="left:211px;top:475px;width:394px;height:181px">
+   <i style="left:0.2px;top:0.2px;width:393.6px;height:180px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.2px;top:0.2px;width:393.6px;height:180px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="m_wrap" style="left:225px;top:487px;width:305px;height:21px">
+   <b style="left:0.6px;top:0px;font-size:16px;color:var(--text-faint);">Pick an event; double-click to go to its territory.</b>
+  </div>
+  <i style="left:0px;top:669.6px;width:624px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:19px;top:685px;width:175px;height:44px">
+   <i style="left:0.2px;top:0.2px;width:174.28px;height:43.2px;background:color-mix(in srgb,var(--cyan) 4.8%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.2px;top:0.2px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 14%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17px;top:11px;font-size:16px;color:color-mix(in srgb,var(--tactical-text) 40%,#0000);letter-spacing:1.56px;">VIEW ALL BATTLES</b>
+  </div>
+  <div class="m_button" style="left:531px;top:685px;width:74px;height:44px">
+   <i style="left:0.11px;top:0.2px;width:73.69px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0.11px;top:0.2px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:16.91px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">DONE</b>
+  </div>
+ </div>
+<a class="hit" title="Event Log (F6)" style="left:292.8px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:745.2px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:699.6px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Event" style="left:193.2px;top:519.4px;width:585.6px;height:39.6px"></a>
+<a class="hit" href="../hud/hud.html" title="Done" style="left:705.11px;top:1009.2px;width:73.69px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

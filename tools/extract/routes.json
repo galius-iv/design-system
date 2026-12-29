@@ -1,0 +1,358 @@
+{
+ "sets": {
+  "rail": {
+   "Settlement / Colony (Home)": "hud/hud-settlement",
+   "World map (Home)": "hud/hud",
+   "Build (F4)": "hud/hud-build",
+   "Taxes (F9)": "hud/hud-taxes",
+   "Taxes": "hud/hud-taxes",
+   "Chat (F8)": "small/small-chat",
+   "Event Log (F6)": "elog/elog-drawer",
+   "Scenario Status (F3)": "small/small-status",
+   "Colony Assistant (F12)": "research/frame-assistant",
+   "Research (F7)": "research/frame-research2",
+   "Research": "research/frame-research2",
+   "Black Market (F11)": "market/market-page",
+   "Alliances (F5)": "alliances/alliances-offer",
+   "Options (F2)": "ingame/gamemenu",
+   "Morale Change": "hud/hud-morale",
+   "View Armies (Shift+S)": "armies/armies-selected"
+  },
+  "market": {
+   "Resources": "market/market-page",
+   "Units": "blackmarket/mk-units",
+   "Technologies": "blackmarket/mk-tech"
+  },
+  "lobby": {
+   "Planet details": "planettraits/planet-open",
+   "Climate": "lobby/climate-menu",
+   "Seat 2": "lobby/seat-menu",
+   "Seat 3": "lobby/seat-menu",
+   "Race 1": "lobby/race-screen",
+   "Race 2": "lobby/race-screen",
+   "Race 3": "lobby/race-screen",
+   "Start": "modern/landing",
+   "Next": "modern/landing",
+   "Back": "modern/single",
+   "Host": "modern/landing"
+  },
+  "score": {
+   "Score": "score/score-score",
+   "Economy": "score/score-eco",
+   "Military": "score/score-mil",
+   "High Scores": "modern/hiscore",
+   "Continue": "modern/menu"
+  },
+  "mp": {
+   "Online": "modern/multiplayer",
+   "TCP/IP": "modern/multiplayer",
+   "Hotseat": "modern/hotseat"
+  }
+ },
+ "screens": {
+  "modern/menu": {
+   "Campaign": "modern/campaign",
+   "Single Player": "modern/single",
+   "Multiplayer": "modern/multiplayer",
+   "Load Game": "modern/load",
+   "Tutorial": "pages/tutorial",
+   "Editor": "modern/editor",
+   "Settings": "modern/settings",
+   "High Scores": "modern/hiscore",
+   "Keys": "pages/keys"
+  },
+  "modern/single": {
+   "back": "modern/menu",
+   "Random world": "modern/options",
+   "Quick start": "modern/race",
+   "Select": "modern/options"
+  },
+  "modern/campaign": {
+   "back": "modern/menu",
+   "Start": "hud/hud"
+  },
+  "modern/race": {
+   "back": "modern/single",
+   "Next": "modern/landing"
+  },
+  "modern/multiplayer": {
+   "back": "modern/menu",
+   "use": [
+    "mp"
+   ],
+   "Host a game": "mphost/lobby",
+   "Load": "modern/load"
+  },
+  "modern/hotseat": {
+   "back": "modern/menu",
+   "use": [
+    "mp"
+   ],
+   "Continue": "lobby/hotseat"
+  },
+  "modern/load": {
+   "back": "modern/menu"
+  },
+  "modern/hiscore": {
+   "back": "modern/menu"
+  },
+  "modern/settings": {
+   "back": "modern/menu"
+  },
+  "pages/tutorial": {
+   "back": "modern/menu",
+   "Start": "hud/hud"
+  },
+  "pages/keys": {
+   "back": "modern/menu"
+  },
+  "modern/options": {
+   "back": "modern/single",
+   "use": [
+    "lobby"
+   ]
+  },
+  "lobby/hotseat": {
+   "back": "modern/hotseat",
+   "use": [
+    "lobby"
+   ]
+  },
+  "lobby/seat-menu": {
+   "back": "lobby/hotseat",
+   "Player": "lobby/hotseat",
+   "Computer": "lobby/hotseat",
+   "Closed": "lobby/hotseat",
+   "": "lobby/hotseat"
+  },
+  "lobby/climate-menu": {
+   "back": "lobby/hotseat",
+   "": "lobby/hotseat",
+   "Earthlike": "lobby/hotseat",
+   "Tropical": "lobby/hotseat",
+   "Martian": "lobby/hotseat",
+   "Icy": "lobby/hotseat",
+   "Dry": "lobby/hotseat",
+   "Volcanic": "lobby/hotseat",
+   "Alien": "lobby/hotseat",
+   "Random": "lobby/hotseat"
+  },
+  "planettraits/planet-open": {
+   "back": "modern/options",
+   "use": [
+    "lobby"
+   ],
+   "Planet details": "modern/options"
+  },
+  "lobby/race-screen": {
+   "back": "modern/options",
+   "Select": "modern/options"
+  },
+  "mphost/lobby": {
+   "back": "modern/multiplayer",
+   "use": [
+    "lobby"
+   ]
+  },
+  "modern/landing": {
+   "back": "modern/options",
+   "Accept": "hud/hud",
+   "Map": "hud/hud"
+  },
+  "hud/hud": {
+   "use": [
+    "rail"
+   ],
+   "End turn": "advisor/video",
+   "Settlement / Colony": "hud/hud-settlement"
+  },
+  "hud/hud-settlement": {
+   "use": [
+    "rail"
+   ],
+   "End turn": "advisor/video",
+   "map": "hud/hud-bpanel",
+   "Settlement / Colony": "hud/hud"
+  },
+  "armies/armies-selected": {
+   "back": "hud/hud",
+   "use": [
+    "rail"
+   ],
+   "map": "armies/armies-orders"
+  },
+  "siteyield/moved": {
+   "back": "hud/hud-settlement",
+   "use": [
+    "rail"
+   ],
+   "map": "hud/hud-settlement"
+  },
+  "advisor/video": {
+   "back": "hud/hud"
+  },
+  "handover/handover": {
+   "back": "hud/hud"
+  },
+  "hud/hud-build": {
+   "back": "hud/hud-settlement",
+   "Accept": "siteyield/moved"
+  },
+  "hud/hud-bpanel": {
+   "back": "hud/hud-settlement",
+   "Add": "bqueue/add"
+  },
+  "bqueue/add": {
+   "back": "hud/hud-bpanel"
+  },
+  "armies/armies-orders": {
+   "back": "armies/armies-selected"
+  },
+  "hud/hud-taxes": {
+   "back": "hud/hud"
+  },
+  "small/small-chat": {
+   "back": "hud/hud"
+  },
+  "elog/elog-drawer": {
+   "back": "hud/hud",
+   "View All Battles": "combat/combat-battles"
+  },
+  "combat/combat-battles": {
+   "back": "hud/hud",
+   "Special Events": "elog/elog-drawer"
+  },
+  "small/small-status": {
+   "back": "hud/hud"
+  },
+  "research/frame-assistant": {
+   "back": "hud/hud"
+  },
+  "research/frame-research2": {
+   "back": "hud/hud",
+   "Advanced Medicine": "research/frame-techdet",
+   "Metallurgy": "research/frame-techdet"
+  },
+  "research/frame-techdet": {
+   "back": "research/frame-research2"
+  },
+  "market/market-page": {
+   "back": "hud/hud",
+   "use": [
+    "market"
+   ]
+  },
+  "blackmarket/mk-units": {
+   "back": "hud/hud",
+   "use": [
+    "market"
+   ]
+  },
+  "blackmarket/mk-tech": {
+   "back": "hud/hud",
+   "use": [
+    "market"
+   ]
+  },
+  "alliances/alliances-offer": {
+   "back": "hud/hud",
+   "Submit Offer": "pactoffer/pactoffer"
+  },
+  "pactoffer/pactoffer": {
+   "back": "alliances/alliances-offer",
+   "Reject": "alliances/alliances-offer"
+  },
+  "combat/combat-over": {
+   "back": "combat/combat-battles",
+   "Minimize": "combat/combat-battles"
+  },
+  "ingame/gamemenu": {
+   "back": "hud/hud",
+   "Save": "ingame/save",
+   "Load": "modern/load",
+   "Play Settings": "ingame/playsettings",
+   "Settings": "modern/settings",
+   "Exit Scenario": "surrendermodern/panel"
+  },
+  "ingame/playsettings": {
+   "back": "ingame/gamemenu"
+  },
+  "ingame/save": {
+   "back": "ingame/gamemenu",
+   "Save": "hud/hud"
+  },
+  "ingame/exitbox": {
+   "back": "ingame/gamemenu",
+   "OK": "modern/menu"
+  },
+  "surrendermodern/panel": {
+   "back": "ingame/gamemenu",
+   "Surrender": "score/score-score",
+   "Quit Game": "ingame/exitbox"
+  },
+  "hud/hud-morale": {
+   "back": "hud/hud"
+  },
+  "survey/survey-sheet": {
+   "back": "hud/hud"
+  },
+  "trade/trade-offer": {
+   "back": "hud/hud"
+  },
+  "settlers/settlers-two": {
+   "back": "hud/hud"
+  },
+  "port/port-sheet": {
+   "back": "hud/hud"
+  },
+  "score/score-score": {
+   "use": [
+    "score"
+   ]
+  },
+  "score/score-eco": {
+   "use": [
+    "score"
+   ]
+  },
+  "score/score-mil": {
+   "use": [
+    "score"
+   ]
+  },
+  "modern/editor": {
+   "back": "modern/menu",
+   "New scenario": "editor/options",
+   "Select": "editor/options"
+  },
+  "editor/options": {
+   "back": "modern/editor",
+   "Next": "editor/view"
+  },
+  "editor/view": {
+   "Game Options": "ingame/gamemenu",
+   "Add Units": "editor/units",
+   "Edit Resource Values": "editor/resources",
+   "Rename Territory": "editor/rename",
+   "Options (F2)": "ingame/gamemenu",
+   "Build (F4)": "editor/terrain",
+   "Scenario Status (F3)": "small/small-status"
+  },
+  "editor/terrain": {
+   "back": "editor/view"
+  },
+  "editor/tile": {
+   "back": "editor/view"
+  },
+  "editor/units": {
+   "back": "editor/view"
+  },
+  "editor/resources": {
+   "back": "editor/view"
+  },
+  "editor/rename": {
+   "back": "editor/view",
+   "Rename": "editor/view"
+  }
+ }
+}

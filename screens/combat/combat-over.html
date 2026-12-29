@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A battle - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="combat/combat-over">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-combat-over-f2cf84.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_replay" style="left:0px;top:0px;width:1600px;height:900px">
+  <i style="left:0px;top:0px;width:1600px;height:900px;background:#000000;"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-46f362.webp" style="left:180.45px;top:0px;width:1239.1px;height:824px;">
+  <div class="draw_replay_log" style="left:190px;top:12px;width:345px;height:36px">
+   <i style="left:0.45px;top:0px;width:344.41px;height:36px;background:#05090d61;"></i>
+   <i style="left:8.45px;top:8px;width:3px;height:20px;background:var(--red);"></i>
+   <b class="f1" style="left:18.45px;top:4px;font-size:19px;color:var(--green);text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Human</b>
+   <b style="left:81.68px;top:4px;font-size:19px;color:#ffffff;text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Militia destroyed by Laser Squad</b>
+  </div>
+  <div class="replay_button" style="left:1546px;top:14px;width:40px;height:40px">
+   <i style="left:1px;top:1px;width:38px;height:38px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0px;top:0px;width:40px;height:40px;border:1px solid var(--edge);"></i>
+  </div>
+  <div class="draw_screen_icon" style="left:1557px;top:25px;width:18px;height:18px">
+   <svg style="left:0px;top:0px;" width="18" height="18"><path d="M7 7L1 7M7 7L7 1M11 7L17 7M11 7L11 1M7 11L1 11M7 11L7 17M11 11L17 11M11 11L11 17" style="stroke:var(--text);stroke-width:2"/></svg>
+  </div>
+  <b class="f2" style="left:1263.36px;top:21px;font-size:22px;color:#ffffff;text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Human Landing</b>
+  <i style="left:0px;top:896px;width:1600px;height:4px;background:color-mix(in srgb,var(--steel-1) 80%,#0000);"></i>
+  <i style="left:0px;top:896px;width:1600px;height:4px;background:var(--cyan);"></i>
+  <div class="replay_button" style="left:609px;top:834px;width:70px;height:48px">
+   <i style="left:1px;top:1px;width:68px;height:46px;background:color-mix(in srgb,var(--steel-1) 55%,#0000);"></i>
+   <i style="left:0px;top:0px;width:70px;height:48px;border:1px solid var(--edge);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-01f86e.webp" style="left:615px;top:841.32px;width:58px;height:33.37px;opacity:0.35;">
+  <div class="replay_button" style="left:687px;top:834px;width:70px;height:48px">
+   <i style="left:1px;top:1px;width:68px;height:46px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0px;top:0px;width:70px;height:48px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:693px;top:839px;width:58px;height:38px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/restart-70d53c.webp" style="left:0px;top:-0.34px;width:58px;height:38.67px"></i>
+  <div class="replay_button" style="left:765px;top:834px;width:70px;height:48px">
+   <i style="left:1px;top:1px;width:68px;height:46px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0px;top:0px;width:70px;height:48px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:771px;top:839px;width:58px;height:38px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/pause-f3c256.webp" style="left:0px;top:-0.72px;width:58px;height:39.44px"></i>
+  <div class="replay_button" style="left:843px;top:834px;width:70px;height:48px">
+   <i style="left:1px;top:1px;width:68px;height:46px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0px;top:0px;width:70px;height:48px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:849px;top:839px;width:58px;height:38px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/fast-forward-19b791.webp" style="left:0px;top:-0.34px;width:58px;height:38.67px"></i>
+  <div class="replay_button" style="left:921px;top:834px;width:70px;height:48px">
+   <i style="left:1px;top:1px;width:68px;height:46px;background:color-mix(in srgb,var(--steel-1) 55%,#0000);"></i>
+   <i style="left:0px;top:0px;width:70px;height:48px;border:1px solid var(--edge);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-e9e8d4.webp" style="left:927px;top:841.32px;width:58px;height:33.37px;opacity:0.35;">
+  <i style="left:1420.02px;top:840px;width:161.98px;height:36px;background:#05090ddb;"></i>
+  <i style="left:1420.02px;top:840px;width:161.98px;height:36px;border:1px solid color-mix(in srgb,var(--cyan) 80%,#0000);"></i>
+  <div class="mp_section" style="left:1436px;top:852px;width:121px;height:16px">
+   <b class="f1" style="left:0.02px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">THE BATTLE IS OVER</b>
+  </div>
+ </div>
+<a class="hit" href="../combat/combat-battles.html" title="Minimize" style="left:1546px;top:14px;width:40px;height:40px"></a>
+<a class="hit" title="Restart" style="left:687px;top:834px;width:70px;height:48px"></a>
+<a class="hit" title="Pause" style="left:765px;top:834px;width:70px;height:48px"></a>
+<a class="hit" title="Fast forward" style="left:843px;top:834px;width:70px;height:48px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-combat-over-8cbf5f.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_replay" style="left:0px;top:0px;width:1024px;height:768px">
+  <i style="left:0px;top:0px;width:1024px;height:768px;background:#000000;"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-46f362.webp" style="left:0px;top:11.09px;width:1024px;height:680.96px;">
+  <div class="draw_replay_log" style="left:8px;top:21px;width:295px;height:32px">
+   <i style="left:0.53px;top:0.33px;width:293.9px;height:30.72px;background:#05090d61;"></i>
+   <i style="left:7.36px;top:7.16px;width:2.56px;height:17.07px;background:var(--red);"></i>
+   <b class="f1" style="left:15.89px;top:4px;font-size:16px;color:var(--green);text-shadow:-1px -1px #000000cc,0px -1px #000000cc,1px -1px #000000cc,-1px 0px #000000cc,1px 0px #000000cc,-1px 1px #000000cc,0px 1px #000000cc,1px 1px #000000cc;">Human</b>
+   <b style="left:69.23px;top:4px;font-size:16px;color:#ffffff;text-shadow:-1px -1px #000000cc,0px -1px #000000cc,1px -1px #000000cc,-1px 0px #000000cc,1px 0px #000000cc,-1px 1px #000000cc,0px 1px #000000cc,1px 1px #000000cc;">Militia destroyed by Laser Squad</b>
+  </div>
+  <div class="replay_button" style="left:977px;top:11px;width:36px;height:36px">
+   <i style="left:1.92px;top:1.95px;width:32.13px;height:32.13px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.92px;top:0.95px;width:34.13px;height:34.13px;border:1px solid var(--edge);"></i>
+  </div>
+  <div class="draw_screen_icon" style="left:987px;top:21px;width:16px;height:16px">
+   <svg style="left:0.3px;top:0.34px;" width="15.36" height="15.36"><path d="M5.98 5.97L0.86 5.97M5.98 5.97L5.98 0.86M9.39 5.97L14.5 5.97M9.39 5.97L9.39 0.86M5.98 9.38L0.86 9.38M5.98 9.38L5.98 14.51M9.39 9.38L14.5 9.38M9.39 9.38L9.39 14.51" style="stroke:var(--text);stroke-width:1.71"/></svg>
+  </div>
+  <b class="f2" style="left:844.64px;top:17px;font-size:19px;color:#ffffff;text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Human Landing</b>
+  <i style="left:0px;top:764.59px;width:1024px;height:3.41px;background:color-mix(in srgb,var(--steel-1) 80%,#0000);"></i>
+  <i style="left:0px;top:764.59px;width:1024px;height:3.41px;background:var(--cyan);"></i>
+  <div class="replay_button" style="left:349px;top:711px;width:60px;height:42px">
+   <i style="left:1.01px;top:1.68px;width:57.73px;height:38.96px;background:color-mix(in srgb,var(--steel-1) 55%,#0000);"></i>
+   <i style="left:0.01px;top:0.68px;width:59.73px;height:40.96px;border:1px solid var(--edge);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-01f86e.webp" style="left:354.13px;top:717.92px;width:49.49px;height:28.48px;opacity:0.35;">
+  <div class="replay_button" style="left:415px;top:711px;width:61px;height:42px">
+   <i style="left:1.57px;top:1.68px;width:57.73px;height:38.96px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.57px;top:0.68px;width:59.73px;height:40.96px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:420.69px;top:715.95px;width:49.49px;height:32.43px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/restart-70d53c.webp" style="left:0px;top:-0.29px;width:49.49px;height:33px"></i>
+  <div class="replay_button" style="left:482px;top:711px;width:60px;height:42px">
+   <i style="left:1.13px;top:1.68px;width:57.73px;height:38.96px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.13px;top:0.68px;width:59.73px;height:40.96px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:487.25px;top:715.95px;width:49.49px;height:32.43px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/pause-f3c256.webp" style="left:0px;top:-0.61px;width:49.49px;height:33.66px"></i>
+  <div class="replay_button" style="left:548px;top:711px;width:61px;height:42px">
+   <i style="left:1.69px;top:1.68px;width:57.73px;height:38.96px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.69px;top:0.68px;width:59.73px;height:40.96px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:553.81px;top:715.95px;width:49.49px;height:32.43px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/fast-forward-19b791.webp" style="left:0px;top:-0.29px;width:49.49px;height:33px"></i>
+  <div class="replay_button" style="left:615px;top:711px;width:60px;height:42px">
+   <i style="left:1.25px;top:1.68px;width:57.73px;height:38.96px;background:color-mix(in srgb,var(--steel-1) 55%,#0000);"></i>
+   <i style="left:0.25px;top:0.68px;width:59.73px;height:40.96px;border:1px solid var(--edge);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-e9e8d4.webp" style="left:620.37px;top:717.92px;width:49.49px;height:28.48px;opacity:0.35;">
+  <i style="left:870.42px;top:716.8px;width:138.22px;height:30.72px;background:#05090ddb;"></i>
+  <i style="left:870.42px;top:716.8px;width:138.22px;height:30.72px;border:1px solid color-mix(in srgb,var(--cyan) 80%,#0000);"></i>
+  <div class="mp_section" style="left:884px;top:727px;width:102px;height:13px">
+   <b class="f1" style="left:0.07px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">THE BATTLE IS OVER</b>
+  </div>
+ </div>
+<a class="hit" href="../combat/combat-battles.html" title="Minimize" style="left:977.92px;top:11.95px;width:34.13px;height:34.13px"></a>
+<a class="hit" title="Restart" style="left:415.57px;top:711.68px;width:59.73px;height:40.96px"></a>
+<a class="hit" title="Pause" style="left:482.13px;top:711.68px;width:59.73px;height:40.96px"></a>
+<a class="hit" title="Fast forward" style="left:548.69px;top:711.68px;width:59.73px;height:40.96px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-combat-over-bbceb6.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_replay" style="left:0px;top:0px;width:810px;height:1080px">
+  <i style="left:0px;top:0px;width:810px;height:1080px;background:#000000;"></i>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-46f362.webp" style="left:0px;top:225.07px;width:810px;height:538.65px;">
+  <div class="draw_replay_log" style="left:12px;top:239px;width:381px;height:44px">
+   <i style="left:0px;top:0.47px;width:380.42px;height:43.2px;background:#05090d61;"></i>
+   <i style="left:9.6px;top:10.07px;width:3.6px;height:24px;background:var(--red);"></i>
+   <b class="f1" style="left:21.6px;top:6px;font-size:23px;color:var(--green);text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Human</b>
+   <b style="left:98.06px;top:6px;font-size:23px;color:#ffffff;text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Militia destroyed by Laser S...</b>
+  </div>
+  <div class="replay_button" style="left:745px;top:16px;width:49px;height:49px">
+   <i style="left:1.2px;top:1.8px;width:46px;height:46px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.2px;top:0.8px;width:48px;height:48px;border:1px solid var(--edge);"></i>
+  </div>
+  <div class="draw_screen_icon" style="left:758px;top:30px;width:22px;height:22px">
+   <svg style="left:0.4px;top:0px;" width="21.6" height="21.6"><path d="M8.4 8.4L1.2 8.4M8.4 8.4L8.4 1.2M13.2 8.4L20.4 8.4M13.2 8.4L13.2 1.2M8.4 13.2L1.2 13.2M8.4 13.2L8.4 20.4M13.2 13.2L20.4 13.2M13.2 13.2L13.2 20.4" style="stroke:var(--text);stroke-width:2.4"/></svg>
+  </div>
+  <b class="f2" style="left:557.78px;top:25px;font-size:26px;color:#ffffff;text-shadow:-2px -2px #000000cc,0px -2px #000000cc,2px -2px #000000cc,-2px 0px #000000cc,2px 0px #000000cc,-2px 2px #000000cc,0px 2px #000000cc,2px 2px #000000cc;">Human Landing</b>
+  <i style="left:0px;top:1075.2px;width:810px;height:4.8px;background:color-mix(in srgb,var(--steel-1) 80%,#0000);"></i>
+  <i style="left:0px;top:1075.2px;width:810px;height:4.8px;background:var(--cyan);"></i>
+  <div class="replay_button" style="left:175px;top:1000px;width:85px;height:59px">
+   <i style="left:1.8px;top:1.8px;width:82px;height:55.6px;background:color-mix(in srgb,var(--steel-1) 55%,#0000);"></i>
+   <i style="left:0.8px;top:0.8px;width:84px;height:57.6px;border:1px solid var(--edge);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-01f86e.webp" style="left:183px;top:1009.58px;width:69.6px;height:40.04px;opacity:0.35;">
+  <div class="replay_button" style="left:269px;top:1000px;width:85px;height:59px">
+   <i style="left:1.4px;top:1.8px;width:82px;height:55.6px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.4px;top:0.8px;width:84px;height:57.6px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:276.6px;top:1006.8px;width:69.6px;height:45.6px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/restart-70d53c.webp" style="left:0px;top:-0.4px;width:69.6px;height:46.41px"></i>
+  <div class="replay_button" style="left:363px;top:1000px;width:84px;height:59px">
+   <i style="left:1px;top:1.8px;width:82px;height:55.6px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0px;top:0.8px;width:84px;height:57.6px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:370.2px;top:1006.8px;width:69.6px;height:45.6px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/pause-f3c256.webp" style="left:0px;top:-0.86px;width:69.6px;height:47.33px"></i>
+  <div class="replay_button" style="left:456px;top:1000px;width:85px;height:59px">
+   <i style="left:1.6px;top:1.8px;width:82px;height:55.6px;background:color-mix(in srgb,var(--steel-1) 90%,#0000);"></i>
+   <i style="left:0.6px;top:0.8px;width:84px;height:57.6px;border:1px solid var(--edge);"></i>
+  </div>
+  <i style="left:463.8px;top:1006.8px;width:69.6px;height:45.6px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/fast-forward-19b791.webp" style="left:0px;top:-0.4px;width:69.6px;height:46.41px"></i>
+  <div class="replay_button" style="left:550px;top:1000px;width:85px;height:59px">
+   <i style="left:1.2px;top:1.8px;width:82px;height:55.6px;background:color-mix(in srgb,var(--steel-1) 55%,#0000);"></i>
+   <i style="left:0.2px;top:0.8px;width:84px;height:57.6px;border:1px solid var(--edge);"></i>
+  </div>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/draw-replay-e9e8d4.webp" style="left:557.4px;top:1009.58px;width:69.6px;height:40.04px;opacity:0.35;">
+  <i style="left:594.03px;top:945.6px;width:194.37px;height:43.2px;background:#05090ddb;"></i>
+  <i style="left:594.03px;top:945.6px;width:194.37px;height:43.2px;border:1px solid color-mix(in srgb,var(--cyan) 80%,#0000);"></i>
+  <div class="mp_section" style="left:613px;top:960px;width:142px;height:18px">
+   <b class="f1" style="left:0.23px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">THE BATTLE IS OVER</b>
+  </div>
+ </div>
+<a class="hit" href="../combat/combat-battles.html" title="Minimize" style="left:745.2px;top:16.8px;width:48px;height:48px"></a>
+<a class="hit" title="Restart" style="left:269.4px;top:1000.8px;width:84px;height:57.6px"></a>
+<a class="hit" title="Pause" style="left:363px;top:1000.8px;width:84px;height:57.6px"></a>
+<a class="hit" title="Fast forward" style="left:456.6px;top:1000.8px;width:84px;height:57.6px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

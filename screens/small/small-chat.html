@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="small/small-chat">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-small-chat-5e22ec.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_chat" style="left:1070px;top:68px;width:520px;height:822px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:520px;height:822px">
+   <i style="left:0px;top:0px;width:520px;height:822px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:520px;height:822px">
+    <i class="glass" style="left:0px;top:0px;width:520px;height:822px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/chat-8a6aef.webp" style="left:14px;top:15.22px;width:34px;height:27.57px;">
+   <div class="m_glow" style="left:58px;top:9px;width:49px;height:25px">
+    <b class="f1" style="left:0px;top:0px;font-size:19px;color:#ffffff;letter-spacing:2.28px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHAT</b>
+   </div>
+   <svg style="left:486px;top:22px;" width="14" height="14"><path d="M1 1L13 13M13 1L1 13" style="stroke:var(--text);stroke-width:2"/></svg>
+   <i style="left:0px;top:58px;width:520px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:16px;top:75px;width:111px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">SEND MESSAGE TO</b>
+  </div>
+  <i style="left:16px;top:97px;width:70.48px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:16px;top:97px;width:70.48px;height:32px;border:1px solid var(--cyan);"></i>
+  <i style="left:20px;top:101px;width:24px;height:24px;background:#000000;"></i>
+  <i style="left:20px;top:101px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-5e8129.webp" style="left:-0.09px;top:-0.24px;width:24.19px;height:24.47px"></i>
+  <b class="f1" style="left:50px;top:103px;font-size:14px;color:#ffffff;">Maug</b>
+  <i style="left:92.48px;top:97px;width:92.18px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:92.48px;top:97px;width:92.18px;height:32px;border:1px solid var(--cyan);"></i>
+  <i style="left:96.48px;top:101px;width:24px;height:24px;background:#000000;"></i>
+  <i style="left:96.48px;top:101px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-2f3dee.webp" style="left:-0.09px;top:-0.24px;width:24.19px;height:24.47px"></i>
+  <b class="f1" style="left:126.48px;top:103px;font-size:14px;color:#ffffff;">Uva Mosk</b>
+  <div class="mp_section" style="left:16px;top:147px;width:56px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">MESSAGE</b>
+  </div>
+  <i style="left:16px;top:169px;width:78px;height:32px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:38.55px;top:177px;font-size:12px;color:var(--text-dim);">Insults</b>
+  <i style="left:98px;top:169px;width:78px;height:32px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:118.54px;top:177px;font-size:12px;color:#ffffff;">Threats</b>
+  <i style="left:180px;top:169px;width:78px;height:32px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:204.91px;top:177px;font-size:12px;color:var(--text-dim);">Brags</b>
+  <i style="left:262px;top:169px;width:78px;height:32px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:273.22px;top:177px;font-size:12px;color:var(--text-dim);">Complaints</b>
+  <i style="left:344px;top:169px;width:78px;height:32px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:367.78px;top:177px;font-size:12px;color:var(--text-dim);">Praise</b>
+  <i style="left:426px;top:169px;width:78px;height:32px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:446.2px;top:177px;font-size:12px;color:var(--text-dim);">Custom</b>
+  <i style="left:16px;top:213px;width:488px;height:33px;background:color-mix(in srgb,var(--blue) 22%,#0000);"></i>
+  <i style="left:16px;top:213px;width:488px;height:33px;border:1px solid var(--blue);"></i>
+  <div class="m_wrap" style="left:28px;top:220px;width:202px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:#ffffff;">Us push your buildings into the dirt.</b>
+  </div>
+  <i style="left:16px;top:250px;width:488px;height:33px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:28px;top:257px;width:200px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--green);">Tarth grind skulls and break spines!</b>
+  </div>
+  <i style="left:16px;top:287px;width:488px;height:33px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:28px;top:294px;width:150px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--green);">This planet is Tarth planet.</b>
+  </div>
+  <i style="left:16px;top:324px;width:488px;height:33px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:28px;top:331px;width:34px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--green);">GRRR!</b>
+  </div>
+  <i style="left:16px;top:361px;width:488px;height:33px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:28px;top:368px;width:171px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--green);">Us take over your weak farms.</b>
+  </div>
+  <i style="left:16px;top:398px;width:488px;height:33px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:28px;top:405px;width:173px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--green);">World too small with you on it.</b>
+  </div>
+  <i style="left:16px;top:435px;width:488px;height:33px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:28px;top:442px;width:196px;height:18px">
+   <b style="left:0px;top:0px;font-size:14px;color:var(--green);">Tarth got guns.  You got problems.</b>
+  </div>
+  <i style="left:0px;top:760px;width:520px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:378px;top:773px;width:126px;height:36px">
+   <i style="left:0.94px;top:0px;width:125.06px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.94px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.94px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">SEND MESSAGE</b>
+  </div>
+ </div>
+<a class="hit" title="Chat (F8)" style="left:14px;top:358px;width:46px;height:46px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:1546px;top:80px;width:34px;height:34px"></a>
+<a class="hit" title="Maug" style="left:1086px;top:165px;width:70.48px;height:32px"></a>
+<a class="hit" title="Uva Mosk" style="left:1162.48px;top:165px;width:92.18px;height:32px"></a>
+<a class="hit" title="Insults" style="left:1086px;top:237px;width:78px;height:32px"></a>
+<a class="hit" title="Brags" style="left:1250px;top:237px;width:78px;height:32px"></a>
+<a class="hit" title="Complaints" style="left:1332px;top:237px;width:78px;height:32px"></a>
+<a class="hit" title="Praise" style="left:1414px;top:237px;width:78px;height:32px"></a>
+<a class="hit" title="Custom" style="left:1496px;top:237px;width:78px;height:32px"></a>
+<a class="hit" title="Line" style="left:1086px;top:281px;width:488px;height:33px"></a>
+<a class="hit" title="Line" style="left:1086px;top:318px;width:488px;height:33px"></a>
+<a class="hit" title="Line" style="left:1086px;top:355px;width:488px;height:33px"></a>
+<a class="hit" title="Line" style="left:1086px;top:392px;width:488px;height:33px"></a>
+<a class="hit" title="Line" style="left:1086px;top:429px;width:488px;height:33px"></a>
+<a class="hit" title="Line" style="left:1086px;top:466px;width:488px;height:33px"></a>
+<a class="hit" title="Line" style="left:1086px;top:503px;width:488px;height:33px"></a>
+<a class="hit" title="Send Message" style="left:1448.94px;top:841px;width:125.06px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-small-chat-ed4102.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_chat" style="left:571px;top:105px;width:445px;height:655px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:445px;height:655px">
+   <i style="left:0.73px;top:0.81px;width:443.73px;height:653.65px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:445px;height:655px">
+    <i class="glass" style="left:0.73px;top:0.81px;width:443.73px;height:653.65px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/chat-8a6aef.webp" style="left:12.68px;top:13.8px;width:29.01px;height:23.52px;">
+   <div class="m_glow" style="left:50px;top:8px;width:42px;height:21px">
+    <b class="f1" style="left:0.23px;top:0px;font-size:16px;color:#ffffff;letter-spacing:1.95px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHAT</b>
+   </div>
+   <svg style="left:415.45px;top:19.58px;" width="11.95" height="11.95"><path d="M0.86 0.86L11.1 11.1M11.1 0.86L0.86 11.1" style="stroke:var(--text);stroke-width:1.71"/></svg>
+   <i style="left:0.73px;top:50.31px;width:443.73px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:14px;top:65px;width:93px;height:13px">
+   <b class="f1" style="left:0.39px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">SEND MESSAGE TO</b>
+  </div>
+  <i style="left:14.39px;top:83.73px;width:60.15px;height:27.31px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:14.39px;top:83.73px;width:60.15px;height:27.31px;border:1px solid var(--cyan);"></i>
+  <i style="left:17.8px;top:87.15px;width:20.48px;height:20.48px;background:#000000;"></i>
+  <i style="left:17.8px;top:87.15px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-5e8129.webp" style="left:-0.08px;top:-0.21px;width:20.64px;height:20.88px"></i>
+  <b class="f1" style="left:43.4px;top:89px;font-size:12px;color:#ffffff;">Maug</b>
+  <i style="left:79.65px;top:83.73px;width:78.66px;height:27.31px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:79.65px;top:83.73px;width:78.66px;height:27.31px;border:1px solid var(--cyan);"></i>
+  <i style="left:83.07px;top:87.15px;width:20.48px;height:20.48px;background:#000000;"></i>
+  <i style="left:83.07px;top:87.15px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-2f3dee.webp" style="left:-0.08px;top:-0.21px;width:20.64px;height:20.88px"></i>
+  <b class="f1" style="left:108.67px;top:89px;font-size:12px;color:#ffffff;">Uva Mosk</b>
+  <div class="mp_section" style="left:14px;top:127px;width:48px;height:13px">
+   <b class="f1" style="left:0.39px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">MESSAGE</b>
+  </div>
+  <i style="left:14.39px;top:145.17px;width:66.56px;height:27.31px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:33.63px;top:152px;font-size:10px;color:var(--text-dim);">Insults</b>
+  <i style="left:84.36px;top:145.17px;width:66.56px;height:27.31px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:101.89px;top:152px;font-size:10px;color:#ffffff;">Threats</b>
+  <i style="left:154.33px;top:145.17px;width:66.56px;height:27.31px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:175.59px;top:152px;font-size:10px;color:var(--text-dim);">Brags</b>
+  <i style="left:224.31px;top:145.17px;width:66.56px;height:27.31px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:233.88px;top:152px;font-size:10px;color:var(--text-dim);">Complaints</b>
+  <i style="left:294.28px;top:145.17px;width:66.56px;height:27.31px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:314.58px;top:152px;font-size:10px;color:var(--text-dim);">Praise</b>
+  <i style="left:364.25px;top:145.17px;width:66.56px;height:27.31px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:381.49px;top:152px;font-size:10px;color:var(--text-dim);">Custom</b>
+  <i style="left:14.39px;top:182.72px;width:416.43px;height:28.16px;background:color-mix(in srgb,var(--blue) 22%,#0000);"></i>
+  <i style="left:14.39px;top:182.72px;width:416.43px;height:28.16px;border:1px solid var(--blue);"></i>
+  <div class="m_wrap" style="left:24px;top:189px;width:174px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:#ffffff;">Us push your buildings into the dirt.</b>
+  </div>
+  <i style="left:14.39px;top:214.29px;width:416.43px;height:28.16px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:24px;top:220px;width:172px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:var(--green);">Tarth grind skulls and break spines!</b>
+  </div>
+  <i style="left:14.39px;top:245.87px;width:416.43px;height:28.16px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:24px;top:252px;width:129px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:var(--green);">This planet is Tarth planet.</b>
+  </div>
+  <i style="left:14.39px;top:277.44px;width:416.43px;height:28.16px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:24px;top:284px;width:30px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:var(--green);">GRRR!</b>
+  </div>
+  <i style="left:14.39px;top:309.01px;width:416.43px;height:28.16px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:24px;top:315px;width:148px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:var(--green);">Us take over your weak farms.</b>
+  </div>
+  <i style="left:14.39px;top:340.58px;width:416.43px;height:28.16px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:24px;top:347px;width:149px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:var(--green);">World too small with you on it.</b>
+  </div>
+  <i style="left:14.39px;top:372.16px;width:416.43px;height:28.16px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:24px;top:378px;width:168px;height:16px">
+   <b style="left:0.63px;top:0px;font-size:12px;color:var(--green);">Tarth got guns.  You got problems.</b>
+  </div>
+  <i style="left:0.73px;top:601.56px;width:443.73px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:324px;top:612px;width:107px;height:32px">
+   <i style="left:0.1px;top:0.65px;width:106.72px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.1px;top:0.65px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.04px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">SEND MESSAGE</b>
+  </div>
+ </div>
+<a class="hit" title="Chat (F8)" style="left:11.95px;top:305.49px;width:39.25px;height:39.25px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:977.92px;top:116.05px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Maug" style="left:585.39px;top:188.73px;width:60.15px;height:27.31px"></a>
+<a class="hit" title="Uva Mosk" style="left:650.65px;top:188.73px;width:78.66px;height:27.31px"></a>
+<a class="hit" title="Insults" style="left:585.39px;top:250.17px;width:66.56px;height:27.31px"></a>
+<a class="hit" title="Brags" style="left:725.33px;top:250.17px;width:66.56px;height:27.31px"></a>
+<a class="hit" title="Complaints" style="left:795.31px;top:250.17px;width:66.56px;height:27.31px"></a>
+<a class="hit" title="Praise" style="left:865.28px;top:250.17px;width:66.56px;height:27.31px"></a>
+<a class="hit" title="Custom" style="left:935.25px;top:250.17px;width:66.56px;height:27.31px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:287.72px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:319.29px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:350.87px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:382.44px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:414.01px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:445.58px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Line" style="left:585.39px;top:477.16px;width:416.43px;height:28.16px"></a>
+<a class="hit" title="Send Message" style="left:895.1px;top:717.65px;width:106.72px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-small-chat-194d07.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_chat" style="left:174px;top:324px;width:624px;height:744px">
+  <div class="mp_drawer_box" style="left:0px;top:0px;width:624px;height:744px">
+   <i style="left:0px;top:0px;width:624px;height:744px;background:#02080cf5;"></i>
+   <div class="m_glass" style="left:0px;top:0px;width:624px;height:744px">
+    <i class="glass" style="left:0px;top:0px;width:624px;height:744px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/chat-8a6aef.webp" style="left:16.8px;top:18.26px;width:40.8px;height:33.08px;">
+   <div class="m_glow" style="left:69px;top:9px;width:60px;height:32px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:23px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.74px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 3px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHAT</b>
+    <b class="f1" style="left:0.6px;top:2px;font-size:23px;color:#ffffff;letter-spacing:2.74px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">CHAT</b>
+   </div>
+   <svg style="left:583.2px;top:26.4px;" width="16.8" height="16.8"><path d="M1.2 1.2L15.6 15.6M15.6 1.2L1.2 15.6" style="stroke:var(--text);stroke-width:2.4"/></svg>
+   <i style="left:0px;top:69.6px;width:624px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:19px;top:90px;width:130px;height:18px">
+   <b class="f1" style="left:0.2px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">SEND MESSAGE TO</b>
+  </div>
+  <i style="left:19.2px;top:116.2px;width:84.58px;height:38.4px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:19.2px;top:116.2px;width:84.58px;height:38.4px;border:1px solid var(--cyan);"></i>
+  <i style="left:24px;top:121px;width:28.8px;height:28.8px;background:#000000;"></i>
+  <i style="left:24px;top:121px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/maug-5e8129.webp" style="left:-0.11px;top:-0.29px;width:29.03px;height:29.36px"></i>
+  <b class="f1" style="left:60px;top:124px;font-size:16px;color:#ffffff;">Maug</b>
+  <i style="left:110.98px;top:116.2px;width:110.61px;height:38.4px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <i style="left:110.98px;top:116.2px;width:110.61px;height:38.4px;border:1px solid var(--cyan);"></i>
+  <i style="left:115.78px;top:121px;width:28.8px;height:28.8px;background:#000000;"></i>
+  <i style="left:115.78px;top:121px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/uva-mosk-2f3dee.webp" style="left:-0.11px;top:-0.29px;width:29.03px;height:29.36px"></i>
+  <b class="f1" style="left:151.78px;top:124px;font-size:16px;color:#ffffff;">Uva Mosk</b>
+  <div class="mp_section" style="left:19px;top:176px;width:66px;height:18px">
+   <b class="f1" style="left:0.2px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">MESSAGE</b>
+  </div>
+  <i style="left:19.2px;top:202.6px;width:93.6px;height:38.4px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:46.26px;top:212px;font-size:14px;color:var(--text-dim);">Insults</b>
+  <i style="left:117.6px;top:202.6px;width:93.6px;height:38.4px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <b class="f1" style="left:142.25px;top:212px;font-size:14px;color:#ffffff;">Threats</b>
+  <i style="left:216px;top:202.6px;width:93.6px;height:38.4px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:245.89px;top:212px;font-size:14px;color:var(--text-dim);">Brags</b>
+  <i style="left:314.4px;top:202.6px;width:93.6px;height:38.4px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:327.86px;top:212px;font-size:14px;color:var(--text-dim);">Complaints</b>
+  <i style="left:412.8px;top:202.6px;width:93.6px;height:38.4px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:441.34px;top:212px;font-size:14px;color:var(--text-dim);">Praise</b>
+  <i style="left:511.2px;top:202.6px;width:93.6px;height:38.4px;background:var(--steel-1);"></i>
+  <b class="f1" style="left:535.44px;top:212px;font-size:14px;color:var(--text-dim);">Custom</b>
+  <i style="left:19.2px;top:255.4px;width:585.6px;height:39.6px;background:color-mix(in srgb,var(--blue) 22%,#0000);"></i>
+  <i style="left:19.2px;top:255.4px;width:585.6px;height:39.6px;border:1px solid var(--blue);"></i>
+  <div class="m_wrap" style="left:33px;top:264px;width:245px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:#ffffff;">Us push your buildings into the dirt.</b>
+  </div>
+  <i style="left:19.2px;top:299.8px;width:585.6px;height:39.6px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:33px;top:308px;width:243px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:var(--green);">Tarth grind skulls and break spines!</b>
+  </div>
+  <i style="left:19.2px;top:344.2px;width:585.6px;height:39.6px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:33px;top:352px;width:183px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:var(--green);">This planet is Tarth planet.</b>
+  </div>
+  <i style="left:19.2px;top:388.6px;width:585.6px;height:39.6px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:33px;top:397px;width:42px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:var(--green);">GRRR!</b>
+  </div>
+  <i style="left:19.2px;top:433px;width:585.6px;height:39.6px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:33px;top:441px;width:208px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:var(--green);">Us take over your weak farms.</b>
+  </div>
+  <i style="left:19.2px;top:477.4px;width:585.6px;height:39.6px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:33px;top:486px;width:211px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:var(--green);">World too small with you on it.</b>
+  </div>
+  <i style="left:19.2px;top:521.8px;width:585.6px;height:39.6px;background:var(--steel-1);"></i>
+  <div class="m_wrap" style="left:33px;top:530px;width:238px;height:22px">
+   <b style="left:0.6px;top:0px;font-size:17px;color:var(--green);">Tarth got guns.  You got problems.</b>
+  </div>
+  <i style="left:0px;top:669.6px;width:624px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:454px;top:685px;width:151px;height:44px">
+   <i style="left:0.73px;top:0.2px;width:150.07px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.73px;top:0.2px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:17.53px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">SEND MESSAGE</b>
+  </div>
+ </div>
+<a class="hit" title="Chat (F8)" style="left:237.6px;top:1008px;width:55.2px;height:55.2px"></a>
+<a class="hit" href="../hud/hud.html" title="Close" style="left:745.2px;top:338.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Maug" style="left:193.2px;top:440.2px;width:84.58px;height:38.4px"></a>
+<a class="hit" title="Uva Mosk" style="left:284.98px;top:440.2px;width:110.61px;height:38.4px"></a>
+<a class="hit" title="Insults" style="left:193.2px;top:526.6px;width:93.6px;height:38.4px"></a>
+<a class="hit" title="Brags" style="left:390px;top:526.6px;width:93.6px;height:38.4px"></a>
+<a class="hit" title="Complaints" style="left:488.4px;top:526.6px;width:93.6px;height:38.4px"></a>
+<a class="hit" title="Praise" style="left:586.8px;top:526.6px;width:93.6px;height:38.4px"></a>
+<a class="hit" title="Custom" style="left:685.2px;top:526.6px;width:93.6px;height:38.4px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:579.4px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:623.8px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:668.2px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:712.6px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:757px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:801.4px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Line" style="left:193.2px;top:845.8px;width:585.6px;height:39.6px"></a>
+<a class="hit" title="Send Message" style="left:628.73px;top:1009.2px;width:150.07px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

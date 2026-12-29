@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network game - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="mphost/lobby">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-9fe8ac.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="ml_draw" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:170px;top:46.5px;width:1260px;height:807px;background:#02080c;"></i>
+   <div class="m_glass" style="left:170px;top:46px;width:1260px;height:808px">
+    <i class="glass" style="left:0px;top:0.5px;width:1260px;height:807px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-b1a03d.webp" style="left:184px;top:58.5px;width:30px;height:30px;">
+   <div class="m_glow" style="left:226px;top:59px;width:159px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NETWORK GAME</b>
+   </div>
+   <div class="head_button" style="left:1395px;top:65px;width:16px;height:17px">
+    <svg style="left:0.2px;top:0.7px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <div class="head_button" style="left:1361px;top:62px;width:8px;height:21px">
+    <b class="f1" style="left:0.25px;top:0px;font-size:16px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:170px;top:100.5px;width:1260px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="draw_players" style="left:190px;top:121px;width:732px;height:361px">
+   <div class="ml_card" style="left:0px;top:0px;width:732px;height:361px">
+    <i style="left:0px;top:0.5px;width:731.84px;height:360px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0px;top:0.5px;width:731.84px;height:360px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="ml_section" style="left:14px;top:15px;width:53px;height:16px">
+    <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">PLAYERS</b>
+   </div>
+   <b style="left:66px;top:39px;font-size:11px;color:var(--text-faint);letter-spacing:0.84px;">PLAYER</b>
+   <b style="left:449.84px;top:39px;font-size:11px;color:var(--text-faint);letter-spacing:0.84px;">TEAM</b>
+   <b style="left:519.84px;top:39px;font-size:11px;color:var(--text-faint);letter-spacing:0.84px;">SKILL LEVEL</b>
+   <div class="seat_row" style="left:14px;top:56px;width:704px;height:47px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:46px;background:var(--tactical-card);"></i>
+    <i style="left:0px;top:0.5px;width:703.84px;height:46px;border:1px solid var(--green-dim);"></i>
+    <div class="face" style="left:6px;top:4px;width:38px;height:39px">
+     <i style="left:0px;top:0.5px;width:38px;height:38px;background:var(--steel-2);"></i>
+     <b class="f1" style="left:14.99px;top:7px;font-size:17px;color:var(--text-faint);">?</b>
+     <i style="left:0px;top:0.5px;width:38px;height:38px;border:1px solid var(--edge);"></i>
+    </div>
+    <b class="f1" style="left:52px;top:13px;font-size:15px;color:var(--text);">New Player</b>
+    <div class="ml_dd" style="left:447px;top:8px;width:63px;height:31px">
+     <i style="left:0.84px;top:0.5px;width:62px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0.84px;top:0.5px;width:62px;height:30px;border:1px solid var(--edge);"></i>
+     <div class="arrow" style="left:46px;top:13px;width:10px;height:5px">
+      <svg style="left:0.64px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+    <div class="team_chip" style="left:464px;top:14px;width:5px;height:17px">
+     <b style="left:0.82px;top:0px;font-size:13px;color:var(--text-faint);">-</b>
+    </div>
+    <div class="ml_dd" style="left:517px;top:8px;width:151px;height:31px">
+     <i style="left:0.84px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0.84px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10.84px;top:6px;font-size:14px;color:var(--text);">Fair Fight</b>
+     <div class="arrow" style="left:134px;top:13px;width:10px;height:5px">
+      <svg style="left:0.64px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:14px;top:106px;width:704px;height:37px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:36px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:6px;top:5px;width:38px;height:27px">
+     <i style="left:0px;top:0.5px;width:38px;height:26px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:52px;top:3px;width:150px;height:31px">
+     <i style="left:0px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10px;top:6px;font-size:14px;color:var(--text);">Open</b>
+     <div class="arrow" style="left:133px;top:13px;width:10px;height:5px">
+      <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:14px;top:146px;width:704px;height:37px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:36px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:6px;top:5px;width:38px;height:27px">
+     <i style="left:0px;top:0.5px;width:38px;height:26px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:52px;top:3px;width:150px;height:31px">
+     <i style="left:0px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10px;top:6px;font-size:14px;color:var(--text);">Open</b>
+     <div class="arrow" style="left:133px;top:13px;width:10px;height:5px">
+      <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:14px;top:186px;width:704px;height:37px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:36px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:6px;top:5px;width:38px;height:27px">
+     <i style="left:0px;top:0.5px;width:38px;height:26px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:52px;top:3px;width:150px;height:31px">
+     <i style="left:0px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10px;top:6px;font-size:14px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:133px;top:13px;width:10px;height:5px">
+      <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:14px;top:226px;width:704px;height:37px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:36px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:6px;top:5px;width:38px;height:27px">
+     <i style="left:0px;top:0.5px;width:38px;height:26px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:52px;top:3px;width:150px;height:31px">
+     <i style="left:0px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10px;top:6px;font-size:14px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:133px;top:13px;width:10px;height:5px">
+      <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:14px;top:266px;width:704px;height:37px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:36px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:6px;top:5px;width:38px;height:27px">
+     <i style="left:0px;top:0.5px;width:38px;height:26px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:52px;top:3px;width:150px;height:31px">
+     <i style="left:0px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10px;top:6px;font-size:14px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:133px;top:13px;width:10px;height:5px">
+      <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:14px;top:306px;width:704px;height:37px">
+    <i style="left:0px;top:0.5px;width:703.84px;height:36px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:6px;top:5px;width:38px;height:27px">
+     <i style="left:0px;top:0.5px;width:38px;height:26px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:52px;top:3px;width:150px;height:31px">
+     <i style="left:0px;top:0.5px;width:150px;height:30px;background:var(--tactical-field);"></i>
+     <i style="left:0px;top:0.5px;width:150px;height:30px;border:1px solid var(--edge);"></i>
+     <b style="left:10px;top:6px;font-size:14px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:133px;top:13px;width:10px;height:5px">
+      <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="ml_draw_map" style="left:937px;top:121px;width:473px;height:275px">
+   <div class="ml_card" style="left:0px;top:0px;width:473px;height:275px">
+    <i style="left:0.84px;top:0.5px;width:472.16px;height:274px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.84px;top:0.5px;width:472.16px;height:274px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="ml_section" style="left:14px;top:15px;width:27px;height:16px">
+    <b class="f1" style="left:0.84px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">MAP</b>
+   </div>
+   <i style="left:14.84px;top:38.5px;width:146px;height:146px;background:#000000;"></i>
+   <b class="f1" style="left:78.46px;top:83px;font-size:40px;color:var(--text-dim);">?</b>
+   <i style="left:14.84px;top:38.5px;width:146px;height:146px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:174.84px;top:44px;font-size:16px;color:var(--text);">Random map</b>
+   <b style="left:174.84px;top:83px;font-size:13px;color:var(--text-dim);">Size</b>
+   <div class="ml_dd" style="left:238px;top:76px;width:221px;height:33px">
+    <i style="left:0.84px;top:0.5px;width:220.16px;height:32px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:220.16px;height:32px;border:1px solid var(--edge);"></i>
+    <b style="left:10.84px;top:7px;font-size:14px;color:var(--text);">Medium</b>
+    <div class="arrow" style="left:204px;top:14px;width:10px;height:5px">
+     <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+    </div>
+   </div>
+   <b style="left:174.84px;top:121px;font-size:13px;color:var(--text-dim);">Climate</b>
+   <div class="ml_dd" style="left:238px;top:114px;width:221px;height:33px">
+    <i style="left:0.84px;top:0.5px;width:220.16px;height:32px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:220.16px;height:32px;border:1px solid var(--edge);"></i>
+    <b style="left:10.84px;top:7px;font-size:14px;color:var(--text);">Random</b>
+    <div class="arrow" style="left:204px;top:14px;width:10px;height:5px">
+     <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+    </div>
+   </div>
+   <b style="left:174.84px;top:159px;font-size:13px;color:var(--text-dim);">Seed</b>
+   <div class="ml_field" style="left:238px;top:152px;width:168px;height:33px">
+    <i style="left:0.84px;top:0.5px;width:166.43px;height:32px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:166.43px;height:32px;border:1px solid var(--edge);"></i>
+    <b style="left:8.84px;top:7px;font-size:14px;color:var(--text-faint);">12345</b>
+   </div>
+   <i style="left:412.28px;top:153.5px;width:45.72px;height:30px;background:linear-gradient(color-mix(in srgb,var(--steel-2) 90%,#0000),color-mix(in srgb,var(--steel-1) 90%,#0000));"></i>
+   <i style="left:411.28px;top:152.5px;width:47.72px;height:32px;border:1px solid var(--edge);border-top-color:var(--edge-hi);"></i>
+   <b class="f1" style="left:423.65px;top:159px;font-size:13px;color:var(--text);">New</b>
+   <div class="preview_box" style="left:174px;top:196px;width:131px;height:21px">
+    <div class="check_box" style="left:0px;top:0px;width:131px;height:21px">
+     <i style="left:0.84px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+     <i style="left:0.84px;top:0.5px;width:20px;height:20px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+     <b style="left:30.84px;top:1px;font-size:13px;color:var(--text);">Show map preview</b>
+    </div>
+   </div>
+   <div class="terrain_rows" style="left:174px;top:234px;width:110px;height:21px">
+    <div class="check_box" style="left:0px;top:0px;width:110px;height:21px">
+     <i style="left:0.84px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+     <i style="left:0.84px;top:0.5px;width:20px;height:20px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+     <b style="left:30.84px;top:1px;font-size:13px;color:var(--text);">Custom terrain</b>
+    </div>
+   </div>
+   <div class="info_link" style="left:14px;top:193px;width:94px;height:20px">
+    <b style="left:0.84px;top:0px;font-size:13px;color:var(--cyan);">Planet details</b>
+    <i style="left:78.93px;top:1px;width:15px;height:15px;border:1px solid var(--cyan);"></i>
+    <b class="f1" style="left:83.85px;top:2px;font-size:11px;color:var(--cyan);">?</b>
+    <i style="left:0.84px;top:18.5px;width:72.09px;height:1px;background:color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   </div>
+  </div>
+  <div class="ml_card" style="left:937px;top:411px;width:473px;height:359px">
+   <i style="left:0.84px;top:0.5px;width:472.16px;height:358px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.84px;top:0.5px;width:472.16px;height:358px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:951.84px;top:432px;font-size:14px;color:var(--text-dim);">Victory</b>
+  <div class="ml_dd" style="left:1071px;top:425px;width:325px;height:33px">
+   <i style="left:0.84px;top:0.5px;width:324.16px;height:32px;background:var(--tactical-field);"></i>
+   <i style="left:0.84px;top:0.5px;width:324.16px;height:32px;border:1px solid var(--edge);"></i>
+   <b style="left:10.84px;top:7px;font-size:14px;color:var(--text);">Conquest</b>
+   <div class="arrow" style="left:308px;top:14px;width:10px;height:5px">
+    <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+   </div>
+  </div>
+  <b style="left:951.84px;top:470px;font-size:14px;color:var(--text-dim);">Racial Abilities</b>
+  <div class="ml_dd" style="left:1071px;top:463px;width:325px;height:33px">
+   <i style="left:0.84px;top:0.5px;width:324.16px;height:32px;background:var(--tactical-field);"></i>
+   <i style="left:0.84px;top:0.5px;width:324.16px;height:32px;border:1px solid var(--edge);"></i>
+   <b style="left:10.84px;top:7px;font-size:14px;color:var(--text);">Standard Racial</b>
+   <div class="arrow" style="left:308px;top:14px;width:10px;height:5px">
+    <svg style="left:0.8px;top:0.05px;" width="8.4" height="4.9"><path d="M0.7 0.7L4.2 4.2M4.2 4.2L7.7 0.7" style="stroke:var(--text-faint);stroke-width:1.4"/></svg>
+   </div>
+  </div>
+  <div class="mg_lobby_rules" style="left:951px;top:588px;width:437px;height:156px">
+   <div class="heading" style="left:0px;top:0px;width:94px;height:16px">
+    <b class="f1" style="left:0.84px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">RULES OPTIONS</b>
+   </div>
+   <div class="check_row" style="left:0px;top:26px;width:125px;height:21px">
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.64px;top:5.5px;" width="12.8" height="10.4"><path d="M1 5.6L4.8 9.4M4.8 9.4L11.8 1" style="stroke:var(--cyan);stroke-width:2"/></svg>
+    <b style="left:30.84px;top:0px;font-size:15px;color:var(--text);">Random Events</b>
+   </div>
+   <div class="check_row" style="left:228px;top:26px;width:120px;height:21px">
+    <i style="left:0.92px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+    <i style="left:0.92px;top:0.5px;width:20px;height:20px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.72px;top:5.5px;" width="12.8" height="10.4"><path d="M1 5.6L4.8 9.4M4.8 9.4L11.8 1" style="stroke:var(--cyan);stroke-width:2"/></svg>
+    <b style="left:30.92px;top:0px;font-size:15px;color:var(--text);">Allow Alliances</b>
+   </div>
+   <div class="check_row" style="left:0px;top:56px;width:126px;height:21px">
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.64px;top:5.5px;" width="12.8" height="10.4"><path d="M1 5.6L4.8 9.4M4.8 9.4L11.8 1" style="stroke:var(--cyan);stroke-width:2"/></svg>
+    <b style="left:30.84px;top:0px;font-size:15px;color:var(--text);">Fast Production</b>
+   </div>
+   <div class="check_row" style="left:228px;top:56px;width:209px;height:21px">
+    <i style="left:0.92px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+    <i style="left:0.92px;top:0.5px;width:20px;height:20px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.72px;top:5.5px;" width="12.8" height="10.4"><path d="M1 5.6L4.8 9.4M4.8 9.4L11.8 1" style="stroke:var(--cyan);stroke-width:2"/></svg>
+    <b style="left:30.92px;top:0px;font-size:15px;color:var(--text);">Use World Resource Amounts</b>
+   </div>
+   <div class="check_row" style="left:0px;top:94px;width:115px;height:21px">
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.64px;top:5.5px;" width="12.8" height="10.4"><path d="M1 5.6L4.8 9.4M4.8 9.4L11.8 1" style="stroke:var(--cyan);stroke-width:2"/></svg>
+    <b style="left:30.84px;top:0px;font-size:15px;color:var(--text);">Auto end turn</b>
+   </div>
+   <div class="game_field" style="left:124px;top:89px;width:59px;height:31px">
+    <i style="left:0.75px;top:0.5px;width:58px;height:30px;background:var(--tactical-field);"></i>
+    <i style="left:0.75px;top:0.5px;width:58px;height:30px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+    <b style="left:8.75px;top:6px;font-size:14px;color:var(--cyan);">300</b>
+   </div>
+   <b style="left:190.75px;top:95px;font-size:14px;color:var(--text-dim);">seconds</b>
+   <div class="check_row" style="left:0px;top:130px;width:124px;height:21px">
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.5px;width:20px;height:20px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <b style="left:30.84px;top:0px;font-size:15px;color:var(--text);">Last player has</b>
+   </div>
+   <div class="game_field" style="left:133px;top:125px;width:59px;height:31px">
+    <i style="left:0.62px;top:0.5px;width:58px;height:30px;background:var(--tactical-field);"></i>
+    <i style="left:0.62px;top:0.5px;width:58px;height:30px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+    <b style="left:8.62px;top:6px;font-size:14px;color:var(--cyan);">60</b>
+   </div>
+   <b style="left:199.62px;top:131px;font-size:14px;color:var(--text-dim);">seconds</b>
+  </div>
+  <i style="left:170px;top:789.5px;width:1260px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:1349px;top:803px;width:61px;height:37px">
+   <i style="left:0.4px;top:0.5px;width:60.6px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:37px">
+    <i style="left:0.4px;top:0.5px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.4px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">HOST</b>
+  </div>
+  <div class="m_button" style="left:1279px;top:803px;width:63px;height:37px">
+   <i style="left:0.75px;top:0.5px;width:61.64px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:37px">
+    <i style="left:0.75px;top:0.5px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.75px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">BACK</b>
+  </div>
+ </div>
+<a class="hit" title="Field" style="left:1084.62px;top:713.5px;width:58px;height:30px"></a>
+<a class="hit" title="Last player has" style="left:951.84px;top:713.5px;width:126.77px;height:30px"></a>
+<a class="hit" href="../lobby/race-screen.html" title="Race 1" style="left:210px;top:181.5px;width:38px;height:38px"></a>
+<a class="hit" title="Team 1" style="left:651.84px;top:185.5px;width:62px;height:30px"></a>
+<a class="hit" title="Level 1" style="left:721.84px;top:185.5px;width:150px;height:30px"></a>
+<a class="hit" href="../lobby/seat-menu.html" title="Seat 2" style="left:256px;top:230.5px;width:150px;height:30px"></a>
+<a class="hit" href="../lobby/seat-menu.html" title="Seat 3" style="left:256px;top:270.5px;width:150px;height:30px"></a>
+<a class="hit" title="Seat 4" style="left:256px;top:310.5px;width:150px;height:30px"></a>
+<a class="hit" title="Seat 5" style="left:256px;top:350.5px;width:150px;height:30px"></a>
+<a class="hit" title="Seat 6" style="left:256px;top:390.5px;width:150px;height:30px"></a>
+<a class="hit" title="Seat 7" style="left:256px;top:430.5px;width:150px;height:30px"></a>
+<a class="hit" title="Size" style="left:1175.84px;top:197.5px;width:220.16px;height:32px"></a>
+<a class="hit" href="../lobby/climate-menu.html" title="Climate" style="left:1175.84px;top:235.5px;width:220.16px;height:32px"></a>
+<a class="hit" title="Field" style="left:1175.84px;top:273.5px;width:166.43px;height:32px"></a>
+<a class="hit" title="New seed" style="left:1348.28px;top:273.5px;width:47.72px;height:32px"></a>
+<a class="hit" title="Show map preview" style="left:1111.84px;top:311.5px;width:135.67px;height:32px"></a>
+<a class="hit" title="Custom terrain" style="left:1111.84px;top:349.5px;width:114.56px;height:32px"></a>
+<a class="hit" href="../planettraits/planet-open.html" title="Planet details" style="left:951.84px;top:311.5px;width:93.09px;height:24px"></a>
+<a class="hit" title="Planet picture" style="left:951.84px;top:159.5px;width:146px;height:146px"></a>
+<a class="hit" title="Victory" style="left:1071.84px;top:425.5px;width:324.16px;height:32px"></a>
+<a class="hit" title="Racial Abilitie" style="left:1071.84px;top:463.5px;width:324.16px;height:32px"></a>
+<a class="hit" title="Random Events" style="left:951.84px;top:609.5px;width:216.08px;height:30px"></a>
+<a class="hit" title="Allow Alliances" style="left:1179.92px;top:609.5px;width:216.08px;height:30px"></a>
+<a class="hit" title="Fast Production" style="left:951.84px;top:639.5px;width:216.08px;height:30px"></a>
+<a class="hit" title="Use World Resource Amounts" style="left:1179.92px;top:639.5px;width:216.08px;height:30px"></a>
+<a class="hit" title="Auto end turn" style="left:951.84px;top:677.5px;width:117.91px;height:30px"></a>
+<a class="hit" title="Field" style="left:1075.75px;top:677.5px;width:58px;height:30px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="Close" style="left:1386px;top:56.5px;width:34px;height:34px"></a>
+<a class="hit" title="Help" style="left:1348px;top:56.5px;width:34px;height:34px"></a>
+<a class="hit" href="../modern/landing.html" title="Host" style="left:1349.4px;top:803.5px;width:60.6px;height:36px"></a>
+<a class="hit" href="../modern/single.html" title="Back" style="left:1279.75px;top:803.5px;width:61.64px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-6295d2.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="ml_draw" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:10.24px;top:42.17px;width:1003.52px;height:683.67px;background:#02080c;"></i>
+   <div class="m_glass" style="left:10px;top:42px;width:1004px;height:684px">
+    <i class="glass" style="left:0.24px;top:0.17px;width:1003.52px;height:683.67px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-b1a03d.webp" style="left:22.19px;top:52.41px;width:25.6px;height:25.6px;">
+   <div class="m_glow" style="left:58px;top:53px;width:135px;height:22px">
+    <b class="f1" style="left:0.03px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NETWORK GAME</b>
+   </div>
+   <div class="head_button" style="left:984px;top:58px;width:14px;height:14px">
+    <svg style="left:0.06px;top:0.55px;" width="13.31" height="13.32"><path d="M0.86 0.85L12.46 12.47M0.86 12.47L12.46 0.85" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <div class="head_button" style="left:955px;top:55px;width:7px;height:18px">
+    <b class="f1" style="left:0.09px;top:0px;font-size:14px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:10.24px;top:88.25px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="draw_players" style="left:27px;top:106px;width:582px;height:308px">
+   <div class="ml_card" style="left:0px;top:0px;width:582px;height:308px">
+    <i style="left:0.31px;top:0.31px;width:580.94px;height:307.2px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.31px;top:0.31px;width:580.94px;height:307.2px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="ml_section" style="left:12px;top:13px;width:45px;height:13px">
+    <b class="f1" style="left:0.25px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">PLAYERS</b>
+   </div>
+   <b style="left:51.51px;top:33px;font-size:9px;color:var(--text-faint);letter-spacing:0.72px;">PLAYER</b>
+   <b style="left:371.32px;top:33px;font-size:9px;color:var(--text-faint);letter-spacing:0.72px;">TEAM</b>
+   <b style="left:424.23px;top:33px;font-size:9px;color:var(--text-faint);letter-spacing:0.72px;">SKILL LEVEL</b>
+   <div class="seat_row" style="left:12px;top:48px;width:558px;height:40px">
+    <i style="left:0.25px;top:0.1px;width:557.04px;height:39.25px;background:var(--tactical-card);"></i>
+    <i style="left:0.25px;top:0.1px;width:557.04px;height:39.25px;border:1px solid var(--green-dim);"></i>
+    <div class="face" style="left:5px;top:5px;width:30px;height:30px">
+     <i style="left:0.37px;top:0.22px;width:29.01px;height:29.01px;background:var(--steel-2);"></i>
+     <b class="f1" style="left:11.82px;top:5px;font-size:13px;color:var(--text-faint);">?</b>
+     <i style="left:0.37px;top:0.22px;width:29.01px;height:29.01px;border:1px solid var(--edge);"></i>
+    </div>
+    <b class="f1" style="left:39.51px;top:11px;font-size:13px;color:var(--text);">New Player</b>
+    <div class="ml_dd" style="left:369px;top:6px;width:49px;height:27px">
+     <i style="left:0.56px;top:0.93px;width:47.79px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.56px;top:0.93px;width:47.79px;height:25.6px;border:1px solid var(--edge);"></i>
+     <div class="arrow" style="left:34px;top:11px;width:8px;height:5px">
+      <svg style="left:0.52px;top:0.63px;" width="7.18" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.58 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+    <div class="team_chip" style="left:384px;top:12px;width:4px;height:15px">
+     <b style="left:0.05px;top:0px;font-size:11px;color:var(--text-faint);">-</b>
+    </div>
+    <div class="ml_dd" style="left:422px;top:6px;width:107px;height:27px">
+     <i style="left:0.47px;top:0.93px;width:105.81px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.47px;top:0.93px;width:105.81px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9px;top:5px;font-size:12px;color:var(--text);">Fair Fight</b>
+     <div class="arrow" style="left:92px;top:11px;width:8px;height:5px">
+      <svg style="left:0.46px;top:0.63px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.58 3.59M3.58 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:12px;top:90px;width:558px;height:32px">
+    <i style="left:0.25px;top:0.77px;width:557.04px;height:30.72px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:5px;top:5px;width:30px;height:23px">
+     <i style="left:0.37px;top:0.03px;width:29.01px;height:22.19px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:39px;top:3px;width:129px;height:26px">
+     <i style="left:0.51px;top:0.33px;width:128px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.51px;top:0.33px;width:128px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9.04px;top:5px;font-size:12px;color:var(--text);">Open</b>
+     <div class="arrow" style="left:114px;top:11px;width:8px;height:5px">
+      <svg style="left:0.68px;top:0.03px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:12px;top:124px;width:558px;height:32px">
+    <i style="left:0.25px;top:0.9px;width:557.04px;height:30.72px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:5px;top:5px;width:30px;height:23px">
+     <i style="left:0.37px;top:0.17px;width:29.01px;height:22.19px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:39px;top:3px;width:129px;height:27px">
+     <i style="left:0.51px;top:0.46px;width:128px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.51px;top:0.46px;width:128px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9.04px;top:5px;font-size:12px;color:var(--text);">Open</b>
+     <div class="arrow" style="left:114px;top:11px;width:8px;height:5px">
+      <svg style="left:0.68px;top:0.17px;" width="7.17" height="4.18"><path d="M0.6 0.6L3.59 3.58M3.59 3.58L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:12px;top:159px;width:558px;height:31px">
+    <i style="left:0.25px;top:0.03px;width:557.04px;height:30.72px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:5px;top:4px;width:30px;height:23px">
+     <i style="left:0.37px;top:0.3px;width:29.01px;height:22.19px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:39px;top:2px;width:129px;height:27px">
+     <i style="left:0.51px;top:0.59px;width:128px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.51px;top:0.59px;width:128px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9.04px;top:5px;font-size:12px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:114px;top:11px;width:8px;height:5px">
+      <svg style="left:0.68px;top:0.3px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:12px;top:193px;width:558px;height:31px">
+    <i style="left:0.25px;top:0.17px;width:557.04px;height:30.72px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:5px;top:4px;width:30px;height:23px">
+     <i style="left:0.37px;top:0.43px;width:29.01px;height:22.19px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:39px;top:2px;width:129px;height:27px">
+     <i style="left:0.51px;top:0.73px;width:128px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.51px;top:0.73px;width:128px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9.04px;top:5px;font-size:12px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:114px;top:11px;width:8px;height:5px">
+      <svg style="left:0.68px;top:0.43px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:12px;top:227px;width:558px;height:32px">
+    <i style="left:0.25px;top:0.3px;width:557.04px;height:30.72px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:5px;top:4px;width:30px;height:23px">
+     <i style="left:0.37px;top:0.57px;width:29.01px;height:22.19px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:39px;top:2px;width:129px;height:27px">
+     <i style="left:0.51px;top:0.86px;width:128px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.51px;top:0.86px;width:128px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9.04px;top:5px;font-size:12px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:114px;top:11px;width:8px;height:5px">
+      <svg style="left:0.68px;top:0.57px;" width="7.17" height="4.18"><path d="M0.6 0.6L3.59 3.58M3.59 3.58L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:12px;top:261px;width:558px;height:32px">
+    <i style="left:0.25px;top:0.43px;width:557.04px;height:30.72px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:5px;top:4px;width:30px;height:23px">
+     <i style="left:0.37px;top:0.7px;width:29.01px;height:22.19px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:39px;top:2px;width:129px;height:27px">
+     <i style="left:0.51px;top:0.99px;width:128px;height:25.6px;background:var(--tactical-field);"></i>
+     <i style="left:0.51px;top:0.99px;width:128px;height:25.6px;border:1px solid var(--edge);"></i>
+     <b style="left:9.04px;top:5px;font-size:12px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:114px;top:11px;width:8px;height:5px">
+      <svg style="left:0.68px;top:0.7px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="ml_draw_map" style="left:621px;top:106px;width:376px;height:235px">
+   <div class="ml_card" style="left:0px;top:0px;width:376px;height:235px">
+    <i style="left:0.9px;top:0.31px;width:374.8px;height:233.81px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.9px;top:0.31px;width:374.8px;height:233.81px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="ml_section" style="left:12px;top:13px;width:23px;height:13px">
+    <b class="f1" style="left:0.84px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">MAP</b>
+   </div>
+   <i style="left:12.84px;top:32.74px;width:85.33px;height:85.33px;background:#000000;"></i>
+   <b class="f1" style="left:47.5px;top:51px;font-size:34px;color:var(--text-dim);">?</b>
+   <i style="left:12.84px;top:32.74px;width:85.33px;height:85.33px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:110.12px;top:38px;font-size:14px;color:var(--text);">Random map</b>
+   <b style="left:110.12px;top:71px;font-size:11px;color:var(--text-dim);">Size</b>
+   <div class="ml_dd" style="left:164px;top:65px;width:200px;height:28px">
+    <i style="left:0.74px;top:0.17px;width:199.01px;height:27.31px;background:var(--tactical-field);"></i>
+    <i style="left:0.74px;top:0.17px;width:199.01px;height:27.31px;border:1px solid var(--edge);"></i>
+    <b style="left:9.27px;top:5px;font-size:12px;color:var(--text);">Medium</b>
+    <div class="arrow" style="left:185px;top:11px;width:9px;height:5px">
+     <svg style="left:0.92px;top:0.73px;" width="7.17" height="4.18"><path d="M0.6 0.6L3.59 3.58M3.59 3.58L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+    </div>
+   </div>
+   <b style="left:110.12px;top:104px;font-size:11px;color:var(--text-dim);">Climate</b>
+   <div class="ml_dd" style="left:164px;top:97px;width:200px;height:28px">
+    <i style="left:0.74px;top:0.59px;width:199.01px;height:27.31px;background:var(--tactical-field);"></i>
+    <i style="left:0.74px;top:0.59px;width:199.01px;height:27.31px;border:1px solid var(--edge);"></i>
+    <b style="left:9.27px;top:6px;font-size:12px;color:var(--text);">Random</b>
+    <div class="arrow" style="left:185px;top:12px;width:9px;height:5px">
+     <svg style="left:0.92px;top:0.15px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+    </div>
+   </div>
+   <b style="left:110.12px;top:136px;font-size:11px;color:var(--text-dim);">Seed</b>
+   <div class="ml_field" style="left:164px;top:130px;width:154px;height:28px">
+    <i style="left:0.74px;top:0.02px;width:153.17px;height:27.31px;background:var(--tactical-field);"></i>
+    <i style="left:0.74px;top:0.02px;width:153.17px;height:27.31px;border:1px solid var(--edge);"></i>
+    <b style="left:7.56px;top:5px;font-size:12px;color:var(--text-faint);">12345</b>
+   </div>
+   <i style="left:324.02px;top:131.02px;width:38.72px;height:25.31px;background:linear-gradient(color-mix(in srgb,var(--steel-2) 90%,#0000),color-mix(in srgb,var(--steel-1) 90%,#0000));"></i>
+   <i style="left:323.02px;top:130.02px;width:40.72px;height:27.31px;border:1px solid var(--edge);border-top-color:var(--edge-hi);"></i>
+   <b class="f1" style="left:333.58px;top:136px;font-size:11px;color:var(--text);">New</b>
+   <div class="preview_box" style="left:110px;top:167px;width:111px;height:18px">
+    <div class="check_box" style="left:0px;top:0px;width:111px;height:18px">
+     <i style="left:0.12px;top:0.57px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+     <i style="left:0.12px;top:0.57px;width:17.07px;height:17.07px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+     <b style="left:25.72px;top:1px;font-size:11px;color:var(--text);">Show map preview</b>
+    </div>
+   </div>
+   <div class="terrain_rows" style="left:110px;top:199px;width:93px;height:19px">
+    <div class="check_box" style="left:0px;top:0px;width:93px;height:19px">
+     <i style="left:0.12px;top:0.99px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+     <i style="left:0.12px;top:0.99px;width:17.07px;height:17.07px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+     <b style="left:25.72px;top:2px;font-size:11px;color:var(--text);">Custom terrain</b>
+    </div>
+   </div>
+   <div class="info_link" style="left:12px;top:126px;width:81px;height:16px">
+    <b style="left:0.84px;top:0px;font-size:11px;color:var(--cyan);">Planet details</b>
+    <i style="left:67.48px;top:0.18px;width:12.8px;height:12.8px;border:1px solid var(--cyan);"></i>
+    <b class="f1" style="left:71.67px;top:1px;font-size:9px;color:var(--cyan);">?</b>
+    <i style="left:0.84px;top:15.11px;width:61.51px;height:0.85px;background:color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   </div>
+  </div>
+  <div class="ml_card" style="left:621px;top:353px;width:376px;height:302px">
+   <i style="left:0.9px;top:0.78px;width:374.8px;height:300.37px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+   <i style="left:0.9px;top:0.78px;width:374.8px;height:300.37px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <b style="left:633.84px;top:371px;font-size:12px;color:var(--text-dim);">Victory</b>
+  <div class="ml_dd" style="left:736px;top:365px;width:249px;height:29px">
+   <i style="left:0.24px;top:0.73px;width:248.5px;height:27.31px;background:var(--tactical-field);"></i>
+   <i style="left:0.24px;top:0.73px;width:248.5px;height:27.31px;border:1px solid var(--edge);"></i>
+   <b style="left:8.78px;top:6px;font-size:12px;color:var(--text);">Conquest</b>
+   <div class="arrow" style="left:234px;top:12px;width:9px;height:5px">
+    <svg style="left:0.92px;top:0.29px;" width="7.17" height="4.18"><path d="M0.6 0.6L3.59 3.58M3.59 3.58L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+   </div>
+  </div>
+  <b style="left:633.84px;top:404px;font-size:12px;color:var(--text-dim);">Racial Abilities</b>
+  <div class="ml_dd" style="left:736px;top:398px;width:249px;height:28px">
+   <i style="left:0.24px;top:0.15px;width:248.5px;height:27.31px;background:var(--tactical-field);"></i>
+   <i style="left:0.24px;top:0.15px;width:248.5px;height:27.31px;border:1px solid var(--edge);"></i>
+   <b style="left:8.78px;top:5px;font-size:12px;color:var(--text);">Standard Racial</b>
+   <div class="arrow" style="left:234px;top:11px;width:9px;height:5px">
+    <svg style="left:0.92px;top:0.71px;" width="7.17" height="4.19"><path d="M0.6 0.6L3.59 3.59M3.59 3.59L6.57 0.6" style="stroke:var(--text-faint);stroke-width:1.2"/></svg>
+   </div>
+  </div>
+  <div class="mg_lobby_rules" style="left:633px;top:504px;width:361px;height:134px">
+   <div class="heading" style="left:0px;top:0px;width:79px;height:13px">
+    <b class="f1" style="left:0.84px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">RULES OPTIONS</b>
+   </div>
+   <div class="check_row" style="left:0px;top:22px;width:108px;height:19px">
+    <i style="left:0.84px;top:1.01px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:1.01px;width:17.07px;height:17.07px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.09px;top:5.27px;" width="10.92" height="8.87"><path d="M0.86 4.77L4.09 8.01M4.09 8.01L10.06 0.86" style="stroke:var(--cyan);stroke-width:1.71"/></svg>
+    <b style="left:26.44px;top:0px;font-size:13px;color:var(--text);">Random Events</b>
+   </div>
+   <div class="check_row" style="left:181px;top:22px;width:103px;height:19px">
+    <i style="left:0.41px;top:1.01px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+    <i style="left:0.41px;top:1.01px;width:17.07px;height:17.07px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.65px;top:5.27px;" width="10.93" height="8.87"><path d="M0.86 4.77L4.1 8.01M4.1 8.01L10.08 0.86" style="stroke:var(--cyan);stroke-width:1.71"/></svg>
+    <b style="left:26.01px;top:0px;font-size:13px;color:var(--text);">Allow Alliances</b>
+   </div>
+   <div class="check_row" style="left:0px;top:48px;width:109px;height:18px">
+    <i style="left:0.84px;top:0.61px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.61px;width:17.07px;height:17.07px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.09px;top:4.88px;" width="10.92" height="8.87"><path d="M0.86 4.77L4.09 8.01M4.09 8.01L10.06 0.86" style="stroke:var(--cyan);stroke-width:1.71"/></svg>
+    <b style="left:26.44px;top:0px;font-size:13px;color:var(--text);">Fast Production</b>
+   </div>
+   <div class="check_row" style="left:181px;top:48px;width:180px;height:18px">
+    <i style="left:0.41px;top:0.61px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+    <i style="left:0.41px;top:0.61px;width:17.07px;height:17.07px;border:1px solid var(--cyan);"></i>
+    <svg style="left:3.65px;top:4.88px;" width="10.93" height="8.87"><path d="M0.86 4.77L4.1 8.01M4.1 8.01L10.08 0.86" style="stroke:var(--cyan);stroke-width:1.71"/></svg>
+    <b style="left:26.01px;top:0px;font-size:13px;color:var(--text);">Use World Resource Amounts</b>
+   </div>
+   <div class="check_row" style="left:0px;top:81px;width:100px;height:18px">
+    <i style="left:0.84px;top:0.03px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.03px;width:17.07px;height:17.07px;border:1px solid var(--cyan);"></i>
+    <svg style="left:4.09px;top:4.29px;" width="10.92" height="8.88"><path d="M0.86 4.79L4.09 8.03M4.09 8.03L10.06 0.86" style="stroke:var(--cyan);stroke-width:1.71"/></svg>
+    <b style="left:26.44px;top:0px;font-size:13px;color:var(--text);">Auto end turn</b>
+   </div>
+   <div class="game_field" style="left:106px;top:76px;width:51px;height:27px">
+    <i style="left:0.58px;top:0.77px;width:49.49px;height:25.6px;background:var(--tactical-field);"></i>
+    <i style="left:0.58px;top:0.77px;width:49.49px;height:25.6px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+    <b style="left:7.41px;top:5px;font-size:12px;color:var(--cyan);">300</b>
+   </div>
+   <b style="left:162.9px;top:81px;font-size:12px;color:var(--text-dim);">seconds</b>
+   <div class="check_row" style="left:0px;top:111px;width:107px;height:18px">
+    <i style="left:0.84px;top:0.75px;width:17.07px;height:17.07px;background:var(--tactical-field);"></i>
+    <i style="left:0.84px;top:0.75px;width:17.07px;height:17.07px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+    <b style="left:26.44px;top:0px;font-size:13px;color:var(--text);">Last player has</b>
+   </div>
+   <div class="game_field" style="left:114px;top:107px;width:50px;height:27px">
+    <i style="left:0.14px;top:0.49px;width:49.49px;height:25.6px;background:var(--tactical-field);"></i>
+    <i style="left:0.14px;top:0.49px;width:49.49px;height:25.6px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+    <b style="left:6.97px;top:5px;font-size:12px;color:var(--cyan);">60</b>
+   </div>
+   <b style="left:170.46px;top:112px;font-size:12px;color:var(--text-dim);">seconds</b>
+  </div>
+  <i style="left:10.24px;top:671.22px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:944px;top:683px;width:53px;height:31px">
+   <i style="left:0.98px;top:0.17px;width:51.72px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:31px">
+    <i style="left:0.98px;top:0.17px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.92px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">HOST</b>
+  </div>
+  <div class="m_button" style="left:885px;top:683px;width:54px;height:31px">
+   <i style="left:0.55px;top:0.17px;width:52.6px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:31px">
+    <i style="left:0.55px;top:0.17px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.5px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">BACK</b>
+  </div>
+ </div>
+<a class="hit" title="Field" style="left:747.14px;top:611.49px;width:49.49px;height:25.6px"></a>
+<a class="hit" title="Last player has" style="left:633.84px;top:611.49px;width:108.18px;height:25.6px"></a>
+<a class="hit" href="../lobby/race-screen.html" title="Race 1" style="left:44.37px;top:159.22px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Team 1" style="left:408.56px;top:160.93px;width:47.79px;height:25.6px"></a>
+<a class="hit" title="Level 1" style="left:461.47px;top:160.93px;width:105.81px;height:25.6px"></a>
+<a class="hit" href="../lobby/seat-menu.html" title="Seat 2" style="left:78.51px;top:199.33px;width:128px;height:25.6px"></a>
+<a class="hit" href="../lobby/seat-menu.html" title="Seat 3" style="left:78.51px;top:233.46px;width:128px;height:25.6px"></a>
+<a class="hit" title="Seat 4" style="left:78.51px;top:267.59px;width:128px;height:25.6px"></a>
+<a class="hit" title="Seat 5" style="left:78.51px;top:301.73px;width:128px;height:25.6px"></a>
+<a class="hit" title="Seat 6" style="left:78.51px;top:335.86px;width:128px;height:25.6px"></a>
+<a class="hit" title="Seat 7" style="left:78.51px;top:369.99px;width:128px;height:25.6px"></a>
+<a class="hit" title="Size" style="left:785.74px;top:171.17px;width:199.01px;height:27.31px"></a>
+<a class="hit" href="../lobby/climate-menu.html" title="Climate" style="left:785.74px;top:203.59px;width:199.01px;height:27.31px"></a>
+<a class="hit" title="Field" style="left:785.74px;top:236.02px;width:153.17px;height:27.31px"></a>
+<a class="hit" title="New seed" style="left:944.02px;top:236.02px;width:40.72px;height:27.31px"></a>
+<a class="hit" title="Show map preview" style="left:731.12px;top:268.45px;width:115.77px;height:27.31px"></a>
+<a class="hit" title="Custom terrain" style="left:731.12px;top:300.87px;width:97.76px;height:27.31px"></a>
+<a class="hit" href="../planettraits/planet-open.html" title="Planet details" style="left:633.84px;top:229.19px;width:79.43px;height:20.48px"></a>
+<a class="hit" title="Planet picture" style="left:633.84px;top:138.74px;width:85.33px;height:85.33px"></a>
+<a class="hit" title="Victory" style="left:736.24px;top:365.73px;width:248.5px;height:27.31px"></a>
+<a class="hit" title="Racial Abilitie" style="left:736.24px;top:398.15px;width:248.5px;height:27.31px"></a>
+<a class="hit" title="Random Events" style="left:633.84px;top:522.74px;width:170.33px;height:25.6px"></a>
+<a class="hit" title="Allow Alliances" style="left:814.41px;top:522.74px;width:170.33px;height:25.6px"></a>
+<a class="hit" title="Fast Production" style="left:633.84px;top:548.34px;width:170.33px;height:25.6px"></a>
+<a class="hit" title="Use World Resource Amounts" style="left:814.41px;top:548.34px;width:170.33px;height:25.6px"></a>
+<a class="hit" title="Auto end turn" style="left:633.84px;top:580.77px;width:100.62px;height:25.6px"></a>
+<a class="hit" title="Field" style="left:739.58px;top:580.77px;width:49.49px;height:25.6px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="Close" style="left:976.21px;top:50.7px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="Help" style="left:943.79px;top:50.7px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../modern/landing.html" title="Host" style="left:944.98px;top:683.17px;width:51.72px;height:30.72px"></a>
+<a class="hit" href="../modern/single.html" title="Back" style="left:885.55px;top:683.17px;width:52.6px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-ee4e4b.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="ml_draw" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:14.4px;top:14.4px;width:781.2px;height:1051.2px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:14px;width:782px;height:1052px">
+    <i class="glass" style="left:0.4px;top:0.4px;width:781.2px;height:1051.2px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-b1a03d.webp" style="left:31.2px;top:28.8px;width:36px;height:36px;">
+   <div class="m_glow" style="left:81px;top:30px;width:191px;height:31px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:-1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">NETWORK GAME</b>
+   </div>
+   <div class="head_button" style="left:753px;top:37px;width:20px;height:20px">
+    <svg style="left:0.84px;top:0.44px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <div class="head_button" style="left:713px;top:33px;width:10px;height:25px">
+    <b class="f1" style="left:0.1px;top:0px;font-size:19px;color:var(--tactical-text-dim);">?</b>
+   </div>
+   <i style="left:14.4px;top:79.2px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="draw_players" style="left:38px;top:104px;width:734px;height:433px">
+   <div class="ml_card" style="left:0px;top:0px;width:734px;height:433px">
+    <i style="left:0.4px;top:0.2px;width:733.2px;height:432px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.4px;top:0.2px;width:733.2px;height:432px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="ml_section" style="left:17px;top:17px;width:63px;height:18px">
+    <b class="f1" style="left:0.2px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">PLAYERS</b>
+   </div>
+   <b style="left:72.4px;top:46px;font-size:13px;color:var(--text-faint);letter-spacing:1.01px;">PLAYER</b>
+   <b style="left:438.4px;top:46px;font-size:13px;color:var(--text-faint);letter-spacing:1.01px;">TEAM</b>
+   <b style="left:512.8px;top:46px;font-size:13px;color:var(--text-faint);letter-spacing:1.01px;">SKILL LEVEL</b>
+   <div class="seat_row" style="left:17px;top:67px;width:700px;height:56px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:55.2px;background:var(--tactical-card);"></i>
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:55.2px;border:1px solid var(--green-dim);"></i>
+    <div class="face" style="left:7px;top:7px;width:42px;height:42px">
+     <i style="left:0.4px;top:0.6px;width:40.8px;height:40.8px;background:var(--steel-2);"></i>
+     <b class="f1" style="left:16.49px;top:8px;font-size:18px;color:var(--text-faint);">?</b>
+     <i style="left:0.4px;top:0.6px;width:40.8px;height:40.8px;border:1px solid var(--edge);"></i>
+    </div>
+    <b class="f1" style="left:55.4px;top:15px;font-size:18px;color:var(--text);">New Player</b>
+    <div class="ml_dd" style="left:435px;top:10px;width:68px;height:36px">
+     <i style="left:0.8px;top:0px;width:67.2px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.8px;top:0px;width:67.2px;height:36px;border:1px solid var(--edge);"></i>
+     <div class="arrow" style="left:48px;top:15px;width:11px;height:6px">
+      <svg style="left:0.56px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+    <div class="team_chip" style="left:456px;top:17px;width:6px;height:21px">
+     <b style="left:0.17px;top:0px;font-size:16px;color:var(--text-faint);">-</b>
+    </div>
+    <div class="ml_dd" style="left:510px;top:10px;width:149px;height:36px">
+     <i style="left:0.2px;top:0px;width:148.8px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.2px;top:0px;width:148.8px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.2px;top:6px;font-size:17px;color:var(--text);">Fair Fight</b>
+     <div class="arrow" style="left:129px;top:15px;width:11px;height:6px">
+      <svg style="left:0.56px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:17px;top:127px;width:700px;height:44px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:43.2px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:7px;top:6px;width:42px;height:32px">
+     <i style="left:0.4px;top:0.4px;width:40.8px;height:31.2px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:55px;top:4px;width:181px;height:36px">
+     <i style="left:0.4px;top:0px;width:180px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.4px;top:0px;width:180px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.4px;top:6px;font-size:17px;color:var(--text);">Open</b>
+     <div class="arrow" style="left:160px;top:15px;width:12px;height:6px">
+      <svg style="left:0.96px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:17px;top:175px;width:700px;height:44px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:43.2px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:7px;top:6px;width:42px;height:32px">
+     <i style="left:0.4px;top:0.4px;width:40.8px;height:31.2px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:55px;top:4px;width:181px;height:36px">
+     <i style="left:0.4px;top:0px;width:180px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.4px;top:0px;width:180px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.4px;top:6px;font-size:17px;color:var(--text);">Open</b>
+     <div class="arrow" style="left:160px;top:15px;width:12px;height:6px">
+      <svg style="left:0.96px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:17px;top:223px;width:700px;height:44px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:43.2px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:7px;top:6px;width:42px;height:32px">
+     <i style="left:0.4px;top:0.4px;width:40.8px;height:31.2px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:55px;top:4px;width:181px;height:36px">
+     <i style="left:0.4px;top:0px;width:180px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.4px;top:0px;width:180px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.4px;top:6px;font-size:17px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:160px;top:15px;width:12px;height:6px">
+      <svg style="left:0.96px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:17px;top:271px;width:700px;height:44px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:43.2px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:7px;top:6px;width:42px;height:32px">
+     <i style="left:0.4px;top:0.4px;width:40.8px;height:31.2px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:55px;top:4px;width:181px;height:36px">
+     <i style="left:0.4px;top:0px;width:180px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.4px;top:0px;width:180px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.4px;top:6px;font-size:17px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:160px;top:15px;width:12px;height:6px">
+      <svg style="left:0.96px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:17px;top:319px;width:700px;height:44px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:43.2px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:7px;top:6px;width:42px;height:32px">
+     <i style="left:0.4px;top:0.4px;width:40.8px;height:31.2px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:55px;top:4px;width:181px;height:36px">
+     <i style="left:0.4px;top:0px;width:180px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.4px;top:0px;width:180px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.4px;top:6px;font-size:17px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:160px;top:15px;width:12px;height:6px">
+      <svg style="left:0.96px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+   <div class="seat_row" style="left:17px;top:367px;width:700px;height:44px">
+    <i style="left:0.2px;top:0.4px;width:699.6px;height:43.2px;border:1px solid color-mix(in srgb,var(--edge) 80%,#0000);"></i>
+    <div class="face" style="left:7px;top:6px;width:42px;height:32px">
+     <i style="left:0.4px;top:0.4px;width:40.8px;height:31.2px;border:1px solid color-mix(in srgb,var(--edge) 70%,#0000);"></i>
+    </div>
+    <div class="ml_dd" style="left:55px;top:4px;width:181px;height:36px">
+     <i style="left:0.4px;top:0px;width:180px;height:36px;background:var(--tactical-field);"></i>
+     <i style="left:0.4px;top:0px;width:180px;height:36px;border:1px solid var(--edge);"></i>
+     <b style="left:12.4px;top:6px;font-size:17px;color:var(--text);">Closed</b>
+     <div class="arrow" style="left:160px;top:15px;width:12px;height:6px">
+      <svg style="left:0.96px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="ml_draw_map" style="left:38px;top:555px;width:734px;height:330px">
+   <div class="ml_card" style="left:0px;top:0px;width:734px;height:330px">
+    <i style="left:0.4px;top:0.4px;width:733.2px;height:328.8px;background:color-mix(in srgb,var(--cyan) 4%,#0000);"></i>
+    <i style="left:0.4px;top:0.4px;width:733.2px;height:328.8px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+   </div>
+   <div class="ml_section" style="left:17px;top:17px;width:31px;height:18px">
+    <b class="f1" style="left:0.2px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">MAP</b>
+   </div>
+   <i style="left:17.2px;top:46px;width:175.2px;height:175.2px;background:#000000;"></i>
+   <b class="f1" style="left:93.54px;top:99px;font-size:48px;color:var(--text-dim);">?</b>
+   <i style="left:17.2px;top:46px;width:175.2px;height:175.2px;border:1px solid var(--edge);"></i>
+   <b class="f1" style="left:209.2px;top:53px;font-size:19px;color:var(--text);">Random map</b>
+   <b style="left:209.2px;top:100px;font-size:16px;color:var(--text-dim);">Size</b>
+   <div class="ml_dd" style="left:286px;top:91px;width:431px;height:39px">
+    <i style="left:0px;top:0.6px;width:430.8px;height:38.4px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0.6px;width:430.8px;height:38.4px;border:1px solid var(--edge);"></i>
+    <b style="left:12px;top:8px;font-size:17px;color:var(--text);">Medium</b>
+    <div class="arrow" style="left:411px;top:16px;width:11px;height:7px">
+     <svg style="left:0.36px;top:0.86px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+    </div>
+   </div>
+   <b style="left:209.2px;top:145px;font-size:16px;color:var(--text-dim);">Climate</b>
+   <div class="ml_dd" style="left:286px;top:137px;width:431px;height:39px">
+    <i style="left:0px;top:0.2px;width:430.8px;height:38.4px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0.2px;width:430.8px;height:38.4px;border:1px solid var(--edge);"></i>
+    <b style="left:12px;top:7px;font-size:17px;color:var(--text);">Random</b>
+    <div class="arrow" style="left:411px;top:16px;width:11px;height:7px">
+     <svg style="left:0.36px;top:0.46px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+    </div>
+   </div>
+   <b style="left:209.2px;top:191px;font-size:16px;color:var(--text-dim);">Seed</b>
+   <div class="ml_field" style="left:286px;top:182px;width:367px;height:40px">
+    <i style="left:0px;top:0.8px;width:366.33px;height:38.4px;background:var(--tactical-field);"></i>
+    <i style="left:0px;top:0.8px;width:366.33px;height:38.4px;border:1px solid var(--edge);"></i>
+    <b style="left:9.6px;top:8px;font-size:17px;color:var(--text-faint);">12345</b>
+   </div>
+   <i style="left:660.53px;top:183.8px;width:55.27px;height:36.4px;background:linear-gradient(color-mix(in srgb,var(--steel-2) 90%,#0000),color-mix(in srgb,var(--steel-1) 90%,#0000));"></i>
+   <i style="left:659.53px;top:182.8px;width:57.27px;height:38.4px;border:1px solid var(--edge);border-top-color:var(--edge-hi);"></i>
+   <b class="f1" style="left:674.38px;top:191px;font-size:16px;color:var(--text);">New</b>
+   <div class="preview_box" style="left:209px;top:235px;width:159px;height:25px">
+    <div class="check_box" style="left:0px;top:0px;width:159px;height:25px">
+     <i style="left:0.2px;top:0.6px;width:24px;height:24px;background:var(--tactical-field);"></i>
+     <i style="left:0.2px;top:0.6px;width:24px;height:24px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+     <b style="left:36.2px;top:1px;font-size:16px;color:var(--text);">Show map preview</b>
+    </div>
+   </div>
+   <div class="terrain_rows" style="left:209px;top:281px;width:133px;height:25px">
+    <div class="check_box" style="left:0px;top:0px;width:133px;height:25px">
+     <i style="left:0.2px;top:0.2px;width:24px;height:24px;background:var(--tactical-field);"></i>
+     <i style="left:0.2px;top:0.2px;width:24px;height:24px;border:1px solid color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+     <b style="left:36.2px;top:1px;font-size:16px;color:var(--text);">Custom terrain</b>
+    </div>
+   </div>
+   <div class="info_link" style="left:17px;top:232px;width:112px;height:23px">
+    <b style="left:0.2px;top:0px;font-size:16px;color:var(--cyan);">Planet details</b>
+    <i style="left:93.9px;top:0.6px;width:18px;height:18px;border:1px solid var(--cyan);"></i>
+    <b class="f1" style="left:99.81px;top:2px;font-size:13px;color:var(--cyan);">?</b>
+    <i style="left:0.2px;top:21.6px;width:86.5px;height:1.2px;background:color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   </div>
+  </div>
+  <div class="ml_card" style="left:38px;top:903px;width:734px;height:85px">
+   <i style="left:0.4px;top:0.4px;width:733.2px;height:429.6px;background:color-mix(in srgb,var(--cyan) 4%,#0000);clip-path:inset(0px 0px 345px 0px);"></i>
+   <i style="left:0.4px;top:0.4px;width:733.2px;height:429.6px;border:1px solid color-mix(in srgb,var(--cyan) 28%,#0000);clip-path:inset(0px 0px 345px 0px);"></i>
+  </div>
+  <b style="left:55.2px;top:928px;font-size:16px;color:var(--text-dim);">Victory</b>
+  <div class="ml_dd" style="left:199px;top:920px;width:556px;height:39px">
+   <i style="left:0.2px;top:0.2px;width:555.6px;height:38.4px;background:var(--tactical-field);"></i>
+   <i style="left:0.2px;top:0.2px;width:555.6px;height:38.4px;border:1px solid var(--edge);"></i>
+   <b style="left:12.2px;top:7px;font-size:17px;color:var(--text);">Conquest</b>
+   <div class="arrow" style="left:536px;top:16px;width:11px;height:7px">
+    <svg style="left:0.36px;top:0.46px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+   </div>
+  </div>
+  <b style="left:55.2px;top:973px;font-size:16px;color:var(--text-dim);clip-path:inset(0px 0px 5.42px 0px);">Racial Abilities</b>
+  <div class="ml_dd" style="left:199px;top:965px;width:556px;height:23px">
+   <i style="left:0.2px;top:0.8px;width:555.6px;height:38.4px;background:var(--tactical-field);clip-path:inset(0px 0px 16.2px 0px);"></i>
+   <i style="left:0.2px;top:0.8px;width:555.6px;height:38.4px;border:1px solid var(--edge);clip-path:inset(0px 0px 16.2px 0px);"></i>
+   <b style="left:12.2px;top:8px;font-size:17px;color:var(--text);clip-path:inset(0px 0px 6.69px 0px);">Standard Racial</b>
+   <div class="arrow" style="left:536px;top:17px;width:11px;height:6px">
+    <svg style="left:0.36px;top:0.06px;" width="10.08" height="5.88"><path d="M0.84 0.84L5.04 5.04M5.04 5.04L9.24 0.84" style="stroke:var(--text-faint);stroke-width:1.68"/></svg>
+   </div>
+  </div>
+  <i style="left:789.6px;top:85px;width:3.6px;height:639.75px;background:color-mix(in srgb,var(--edge-hi) 80%,#0000);border-radius:1.8px;"></i>
+  <i style="left:14.4px;top:988.8px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:698px;top:1005px;width:74px;height:44px">
+   <i style="left:0.88px;top:0.6px;width:72.72px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:5px;height:44px">
+    <i style="left:0.88px;top:0.6px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:17.68px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">HOST</b>
+  </div>
+  <div class="m_button" style="left:615px;top:1005px;width:75px;height:44px">
+   <i style="left:0.3px;top:0.6px;width:73.97px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.3px;top:0.6px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.1px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">BACK</b>
+  </div>
+ </div>
+<a class="hit" title="Victory" style="left:199.2px;top:920.2px;width:555.6px;height:38.4px"></a>
+<a class="hit" title="Planet picture" style="left:55.2px;top:601px;width:175.2px;height:175.2px"></a>
+<a class="hit" href="../lobby/race-screen.html" title="Race 1" style="left:62.4px;top:178.6px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Team 1" style="left:490.8px;top:181px;width:67.2px;height:36px"></a>
+<a class="hit" title="Level 1" style="left:565.2px;top:181px;width:148.8px;height:36px"></a>
+<a class="hit" href="../lobby/seat-menu.html" title="Seat 2" style="left:110.4px;top:235px;width:180px;height:36px"></a>
+<a class="hit" href="../lobby/seat-menu.html" title="Seat 3" style="left:110.4px;top:283px;width:180px;height:36px"></a>
+<a class="hit" title="Seat 4" style="left:110.4px;top:331px;width:180px;height:36px"></a>
+<a class="hit" title="Seat 5" style="left:110.4px;top:379px;width:180px;height:36px"></a>
+<a class="hit" title="Seat 6" style="left:110.4px;top:427px;width:180px;height:36px"></a>
+<a class="hit" title="Seat 7" style="left:110.4px;top:475px;width:180px;height:36px"></a>
+<a class="hit" title="Size" style="left:324px;top:646.6px;width:430.8px;height:38.4px"></a>
+<a class="hit" href="../lobby/climate-menu.html" title="Climate" style="left:324px;top:692.2px;width:430.8px;height:38.4px"></a>
+<a class="hit" title="Field" style="left:324px;top:737.8px;width:366.33px;height:38.4px"></a>
+<a class="hit" title="New seed" style="left:697.53px;top:737.8px;width:57.27px;height:38.4px"></a>
+<a class="hit" title="Show map preview" style="left:247.2px;top:783.4px;width:162.81px;height:38.4px"></a>
+<a class="hit" title="Custom terrain" style="left:247.2px;top:829px;width:137.47px;height:38.4px"></a>
+<a class="hit" href="../planettraits/planet-open.html" title="Planet details" style="left:55.2px;top:783.4px;width:111.7px;height:28.8px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="Close" style="left:742.8px;top:26.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="Help" style="left:697.2px;top:26.4px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../modern/landing.html" title="Host" style="left:698.88px;top:1005.6px;width:72.72px;height:43.2px"></a>
+<a class="hit" href="../modern/single.html" title="Back" style="left:615.3px;top:1005.6px;width:73.97px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

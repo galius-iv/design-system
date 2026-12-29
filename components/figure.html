@@ -1,13 +1,25 @@
 <script type="application/json">
-{
-  "title": "Figure and its change",
-  "layer": "system",
-  "css": [".fig", ".delta", ".up", ".down"],
-  "native": ["platform/modern_motion.c:mo_count"],
-  "about": "A stock over its change a turn, always: red falling, green rising, faint at +0. A figure that changes counts to its new value (DS.countTo).",
-  "screens": ["hud/hud"]
-}
+{"title": "Key figure", "group": "Screens", "about": "A number that matters, large.", "native": ["platform/modern_scr_assistant.c:ca_kpi"], "screens": ["research/frame-assistant"]}
 </script>
-<span class="vstack" style="gap: 0"><b class="fig">1,246</b><small class="delta up">+38</small></span>
-<span class="vstack" style="gap: 0"><b class="fig">96</b><small class="delta down">-4</small></span>
-<span class="vstack" style="gap: 0"><b class="fig">22</b><small class="delta">+0</small></span>
+<figure data-screen="research/frame-assistant" data-size="wide"><div class="sample" style="width:60.13px;height:42px;--u:1px">
+<div class="ca_kpi" style="left:-0.1px;top:0px;width:61px;height:42px">
+ <i style="left:0.1px;top:0px;width:60.13px;height:42px;background:var(--steel-1);"></i>
+ <b style="left:10.1px;top:5px;font-size:10px;color:var(--text-faint);letter-spacing:1px;">MORALE</b>
+ <b class="f1" style="left:10.1px;top:19px;font-size:16px;color:var(--text);">100</b>
+</div>
+</div></figure>
+<figure data-screen="research/frame-assistant" data-size="wide"><div class="sample" style="width:41.19px;height:42px;--u:1px">
+<div class="ca_kpi" style="left:-0.91px;top:0px;width:43px;height:42px">
+ <i style="left:0.91px;top:0px;width:41.19px;height:42px;background:var(--steel-1);"></i>
+ <b style="left:10.91px;top:5px;font-size:10px;color:var(--text-faint);letter-spacing:1px;">IDLE</b>
+ <b class="f1" style="left:10.91px;top:19px;font-size:16px;color:var(--gold);">4</b>
+</div>
+</div></figure>
+<figure data-screen="research/frame-assistant" data-size="wide"><div class="sample" style="width:79.19px;height:42px;--u:1px">
+<div class="ca_kpi" style="left:-0.13px;top:0px;width:80px;height:42px">
+ <i style="left:0.13px;top:0px;width:79.19px;height:42px;background:var(--steel-1);"></i>
+ <b style="left:10.13px;top:5px;font-size:10px;color:var(--text-faint);letter-spacing:1px;">POPULATION</b>
+ <b class="f1" style="left:10.13px;top:19px;font-size:16px;color:var(--text);">400</b>
+ <b style="left:39.55px;top:22px;font-size:13px;color:var(--text-dim);">/ 500</b>
+</div>
+</div></figure>

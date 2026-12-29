@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="modern/multiplayer">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-9fe8ac.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_mp" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:180px;top:90px;width:1240px;height:720px;background:#02080c;"></i>
+   <div class="m_glass" style="left:180px;top:90px;width:1240px;height:720px">
+    <i class="glass" style="left:0px;top:0px;width:1240px;height:720px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-b1a03d.webp" style="left:194px;top:102px;width:30px;height:30px;">
+   <div class="m_glow" style="left:236px;top:102px;width:206px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">MULTIPLAYER SETUP</b>
+   </div>
+   <div class="head_button" style="left:1385px;top:109px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <i style="left:180px;top:144px;width:1240px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:196px;top:161px;width:300px;height:240px;background:color-mix(in srgb,var(--tactical-card) 60%,#0000);"></i>
+  <b class="f1" style="left:208px;top:173px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">CONNECTION</b>
+  <div class="draw_service_row" style="left:212px;top:204px;width:273px;height:20px">
+   <i style="left:0px;top:3px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:26px;top:0px;font-size:15px;color:var(--text);">Online</b>
+   <b style="left:144.5px;top:2px;font-size:13px;color:var(--text-faint);">by code, no port to open</b>
+  </div>
+  <div class="draw_service" style="left:202px;top:237px;width:288px;height:36px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:288px;height:36px">
+    <i style="left:0px;top:0px;width:288px;height:36px;background:color-mix(in srgb,var(--cyan) 16%,#0000);"></i>
+    <i style="left:10px;top:10px;width:16px;height:16px;border:1.5px solid var(--cyan);"></i>
+    <i style="left:14.48px;top:14.48px;width:7.04px;height:7.04px;background:var(--cyan);"></i>
+    <b class="f1" style="left:36px;top:7px;font-size:15px;color:var(--text);">TCP/IP</b>
+    <b style="left:186.59px;top:9px;font-size:13px;color:var(--text-faint);">LAN or by address</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:212px;top:284px;width:271px;height:20px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:271px;height:20px">
+    <i style="left:0px;top:3px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:26px;top:0px;font-size:15px;color:color-mix(in srgb,var(--text) 40%,#0000);">IPX</b>
+    <b style="left:203.44px;top:2px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 40%,#0000);">not available</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:212px;top:324px;width:273px;height:20px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:273px;height:20px">
+    <i style="left:0px;top:3px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+    <b class="f1" style="left:26px;top:0px;font-size:15px;color:var(--text);">Hotseat</b>
+    <b style="left:144.52px;top:2px;font-size:13px;color:var(--text-faint);">players at this computer</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:212px;top:364px;width:271px;height:20px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:271px;height:20px">
+    <i style="left:0px;top:3px;width:16px;height:16px;border:1.5px solid color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:26px;top:0px;font-size:15px;color:color-mix(in srgb,var(--text) 40%,#0000);">Serial</b>
+    <b style="left:203.44px;top:2px;font-size:13px;color:color-mix(in srgb,var(--text-faint) 40%,#0000);">not available</b>
+   </div>
+  </div>
+  <b class="f1" style="left:514px;top:161px;font-size:24px;color:var(--text);">Games</b>
+  <i style="left:1133.9px;top:174px;width:8px;height:8px;background:var(--ok);border-radius:4px;"></i>
+  <b style="left:1149.9px;top:169px;font-size:13px;color:var(--text-dim);">looking for games on the LAN and this computer</b>
+  <b style="left:514px;top:209px;font-size:15px;color:var(--text-faint);">No games found yet: they show here as they answer.</b>
+  <i style="left:514px;top:684px;width:890px;height:46px;background:color-mix(in srgb,var(--cyan) 5%,#0000);"></i>
+  <i style="left:514px;top:684px;width:890px;height:46px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+  <i style="left:526px;top:697px;width:22.78px;height:20px;border:1px solid var(--edge);"></i>
+  <b style="left:532px;top:699px;font-size:12px;color:var(--text-faint);">F2</b>
+  <i style="left:558.78px;top:691px;width:833.22px;height:32px;background:var(--tactical-field);"></i>
+  <b style="left:567.78px;top:697px;font-size:14px;color:var(--text-faint);">Host name or IP address</b>
+  <i style="left:180px;top:746px;width:1240px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:1291px;top:760px;width:113px;height:36px">
+   <i style="left:0.27px;top:0px;width:112.73px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.27px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.27px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">HOST A GAME</b>
+  </div>
+  <div class="m_button" style="left:196px;top:760px;width:122px;height:36px">
+   <i style="left:0px;top:0px;width:121.87px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:2px;height:36px">
+    <i style="left:0px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">SCENARIO FILE</b>
+  </div>
+  <div class="m_button" style="left:325px;top:760px;width:62px;height:36px">
+   <i style="left:0.87px;top:0px;width:60.56px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0.87px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.87px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">LOAD</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:1376px;top:100px;width:34px;height:34px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="Online" style="left:202px;top:197px;width:288px;height:36px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="TCP/IP" style="left:202px;top:237px;width:288px;height:36px"></a>
+<a class="hit" href="../modern/hotseat.html" title="Hotseat" style="left:202px;top:317px;width:288px;height:36px"></a>
+<a class="hit" title="Address" style="left:558.78px;top:691px;width:833.22px;height:32px"></a>
+<a class="hit" href="../mphost/lobby.html" title="Host a game" style="left:1291.27px;top:760px;width:112.73px;height:36px"></a>
+<a class="hit" title="Scenario file" style="left:196px;top:760px;width:121.87px;height:36px"></a>
+<a class="hit" href="../modern/load.html" title="Load" style="left:325.87px;top:760px;width:60.56px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-6295d2.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_mp" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:10.24px;top:76.8px;width:1003.52px;height:614.4px;background:#02080c;"></i>
+   <div class="m_glass" style="left:10px;top:76px;width:1004px;height:616px">
+    <i class="glass" style="left:0.24px;top:0.8px;width:1003.52px;height:614.4px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-b1a03d.webp" style="left:22.19px;top:87.04px;width:25.6px;height:25.6px;">
+   <div class="m_glow" style="left:58px;top:87px;width:176px;height:22px">
+    <b class="f1" style="left:0.03px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">MULTIPLAYER SETUP</b>
+   </div>
+   <div class="head_button" style="left:984px;top:93px;width:14px;height:14px">
+    <svg style="left:0.06px;top:0.19px;" width="13.31" height="13.31"><path d="M0.86 0.86L12.46 12.45M0.86 12.45L12.46 0.86" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <i style="left:10.24px;top:122.88px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:23.89px;top:137.53px;width:213.33px;height:204.8px;background:color-mix(in srgb,var(--tactical-card) 60%,#0000);"></i>
+  <b class="f1" style="left:34.13px;top:148px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">CONNECTION</b>
+  <div class="draw_service_row" style="left:37px;top:175px;width:190px;height:17px">
+   <i style="left:0.55px;top:1.79px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:22.73px;top:0px;font-size:13px;color:var(--text);">Online</b>
+   <b style="left:81.19px;top:1px;font-size:11px;color:var(--text-faint);">by code, no port to open</b>
+  </div>
+  <div class="draw_service" style="left:29px;top:202px;width:204px;height:32px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:204px;height:32px">
+    <i style="left:0.01px;top:0.39px;width:203.09px;height:30.72px;background:color-mix(in srgb,var(--cyan) 16%,#0000);"></i>
+    <i style="left:8.55px;top:8.92px;width:13.65px;height:13.65px;border:1.28px solid var(--cyan);"></i>
+    <i style="left:12.37px;top:12.74px;width:6.01px;height:6.01px;background:var(--cyan);"></i>
+    <b class="f1" style="left:30.73px;top:7px;font-size:13px;color:var(--text);">TCP/IP</b>
+    <b style="left:116.57px;top:8px;font-size:11px;color:var(--text-faint);">LAN or by address</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:37px;top:243px;width:189px;height:17px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:189px;height:17px">
+    <i style="left:0.55px;top:2.05px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:22.73px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">IPX</b>
+    <b style="left:131.48px;top:1px;font-size:11px;color:color-mix(in srgb,var(--text-faint) 40%,#0000);">not available</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:37px;top:277px;width:190px;height:17px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:190px;height:17px">
+    <i style="left:0.55px;top:2.19px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+    <b class="f1" style="left:22.73px;top:0px;font-size:13px;color:var(--text);">Hotseat</b>
+    <b style="left:81.21px;top:2px;font-size:11px;color:var(--text-faint);">players at this computer</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:37px;top:311px;width:189px;height:17px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:189px;height:17px">
+    <i style="left:0.55px;top:2.32px;width:13.65px;height:13.65px;border:1.28px solid color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:22.73px;top:0px;font-size:13px;color:color-mix(in srgb,var(--text) 40%,#0000);">Serial</b>
+    <b style="left:131.48px;top:2px;font-size:11px;color:color-mix(in srgb,var(--text-faint) 40%,#0000);">not available</b>
+   </div>
+  </div>
+  <b class="f1" style="left:252.59px;top:137px;font-size:20px;color:var(--text);">Games</b>
+  <i style="left:769.62px;top:148.63px;width:6.83px;height:6.83px;background:var(--ok);border-radius:3.41px;"></i>
+  <b style="left:783.28px;top:144px;font-size:11px;color:var(--text-dim);">looking for games on the LAN and this computer</b>
+  <b style="left:252.59px;top:179px;font-size:13px;color:var(--text-faint);">No games found yet: they show here as they answer.</b>
+  <i style="left:252.59px;top:583.68px;width:747.52px;height:39.25px;background:color-mix(in srgb,var(--cyan) 5%,#0000);"></i>
+  <i style="left:252.59px;top:583.68px;width:747.52px;height:39.25px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+  <i style="left:262.83px;top:594.77px;width:19.44px;height:17.07px;border:1px solid var(--edge);"></i>
+  <b style="left:267.95px;top:597px;font-size:10px;color:var(--text-faint);">F2</b>
+  <i style="left:290.8px;top:589.65px;width:699.07px;height:27.31px;background:var(--tactical-field);"></i>
+  <b style="left:298.48px;top:595px;font-size:12px;color:var(--text-faint);">Host name or IP address</b>
+  <i style="left:10.24px;top:636.59px;width:1003.52px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:903px;top:648px;width:98px;height:32px">
+   <i style="left:0.91px;top:0.53px;width:96.2px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+    <i style="left:0.91px;top:0.53px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.85px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">HOST A GAME</b>
+  </div>
+  <div class="m_button" style="left:23px;top:648px;width:105px;height:32px">
+   <i style="left:0.89px;top:0.53px;width:104px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.89px;top:0.53px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.84px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">SCENARIO FILE</b>
+  </div>
+  <div class="m_button" style="left:134px;top:648px;width:53px;height:32px">
+   <i style="left:0.72px;top:0.53px;width:51.68px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.72px;top:0.53px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.66px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">LOAD</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:976.21px;top:85.33px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="Online" style="left:29.01px;top:168.25px;width:203.09px;height:30.72px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="TCP/IP" style="left:29.01px;top:202.39px;width:203.09px;height:30.72px"></a>
+<a class="hit" href="../modern/hotseat.html" title="Hotseat" style="left:29.01px;top:270.65px;width:203.09px;height:30.72px"></a>
+<a class="hit" title="Address" style="left:290.8px;top:589.65px;width:699.07px;height:27.31px"></a>
+<a class="hit" href="../mphost/lobby.html" title="Host a game" style="left:903.91px;top:648.53px;width:96.2px;height:30.72px"></a>
+<a class="hit" title="Scenario file" style="left:23.89px;top:648.53px;width:104px;height:30.72px"></a>
+<a class="hit" href="../modern/load.html" title="Load" style="left:134.72px;top:648.53px;width:51.68px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-campaign-ee4e4b.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_mp" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:14.4px;top:108px;width:781.2px;height:864px;background:#02080c;"></i>
+   <div class="m_glass" style="left:14px;top:108px;width:782px;height:864px">
+    <i class="glass" style="left:0.4px;top:0px;width:781.2px;height:864px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/m-sheet-b1a03d.webp" style="left:31.2px;top:122.4px;width:36px;height:36px;">
+   <div class="m_glow" style="left:81px;top:121px;width:248px;height:34px">
+    <b class="f1" style="left:0.6px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 3px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">MULTIPLAYER SETUP</b>
+    <b class="f1" style="left:0.6px;top:3px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">MULTIPLAYER SETUP</b>
+   </div>
+   <div class="head_button" style="left:753px;top:131px;width:20px;height:19px">
+    <svg style="left:0.84px;top:0.04px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <i style="left:14.4px;top:172.8px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <i style="left:33.6px;top:193px;width:742.8px;height:288px;background:color-mix(in srgb,var(--tactical-card) 60%,#0000);"></i>
+  <b class="f1" style="left:48px;top:207px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">CONNECTION</b>
+  <div class="draw_service_row" style="left:52px;top:245px;width:706px;height:23px">
+   <i style="left:0.8px;top:3.2px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+   <b class="f1" style="left:32px;top:0px;font-size:18px;color:var(--text);">Online</b>
+   <b style="left:557px;top:2px;font-size:15px;color:var(--text-faint);">by code, no port to open</b>
+  </div>
+  <div class="draw_service" style="left:40px;top:284px;width:730px;height:44px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:730px;height:44px">
+    <i style="left:0.8px;top:0.2px;width:728.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 16%,#0000);"></i>
+    <i style="left:12.8px;top:12.2px;width:19.2px;height:19.2px;border:1.8px solid var(--cyan);"></i>
+    <i style="left:18.18px;top:17.58px;width:8.45px;height:8.45px;background:var(--cyan);"></i>
+    <b class="f1" style="left:44px;top:9px;font-size:18px;color:var(--text);">TCP/IP</b>
+    <b style="left:607.5px;top:11px;font-size:15px;color:var(--text-faint);">LAN or by address</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:52px;top:341px;width:706px;height:23px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:706px;height:23px">
+    <i style="left:0.8px;top:3.2px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:32px;top:0px;font-size:18px;color:color-mix(in srgb,var(--text) 40%,#0000);">IPX</b>
+    <b style="left:627.72px;top:2px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 40%,#0000);">not available</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:52px;top:389px;width:706px;height:23px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:706px;height:23px">
+    <i style="left:0.8px;top:3.2px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--cyan) 50%,#0000);"></i>
+    <b class="f1" style="left:32px;top:0px;font-size:18px;color:var(--text);">Hotseat</b>
+    <b style="left:557.03px;top:2px;font-size:15px;color:var(--text-faint);">players at this computer</b>
+   </div>
+  </div>
+  <div class="draw_service" style="left:52px;top:437px;width:706px;height:23px">
+   <div class="draw_service_row" style="left:0px;top:0px;width:706px;height:23px">
+    <i style="left:0.8px;top:3.2px;width:19.2px;height:19.2px;border:1.8px solid color-mix(in srgb,var(--cyan) 20%,#0000);"></i>
+    <b class="f1" style="left:32px;top:0px;font-size:18px;color:color-mix(in srgb,var(--text) 40%,#0000);">Serial</b>
+    <b style="left:627.72px;top:2px;font-size:15px;color:color-mix(in srgb,var(--text-faint) 40%,#0000);">not available</b>
+   </div>
+  </div>
+  <b class="f1" style="left:33.6px;top:502px;font-size:29px;color:var(--text);">Games</b>
+  <i style="left:452.28px;top:518.2px;width:9.6px;height:9.6px;background:var(--ok);border-radius:4.8px;"></i>
+  <b style="left:471.48px;top:512px;font-size:16px;color:var(--text-dim);">looking for games on the LAN and this computer</b>
+  <b style="left:33.6px;top:560px;font-size:18px;color:var(--text-faint);">No games found yet: they show here as they answer.</b>
+  <i style="left:33.6px;top:820.8px;width:742.8px;height:55.2px;background:color-mix(in srgb,var(--cyan) 5%,#0000);"></i>
+  <i style="left:33.6px;top:820.8px;width:742.8px;height:55.2px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);"></i>
+  <i style="left:48px;top:836.4px;width:27.33px;height:24px;border:1px solid var(--edge);"></i>
+  <b style="left:55.2px;top:839px;font-size:14px;color:var(--text-faint);">F2</b>
+  <i style="left:87.33px;top:829.2px;width:674.67px;height:38.4px;background:var(--tactical-field);"></i>
+  <b style="left:98.13px;top:836px;font-size:17px;color:var(--text-faint);">Host name or IP address</b>
+  <i style="left:14.4px;top:895.2px;width:781.2px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:641px;top:912px;width:136px;height:44px">
+   <i style="left:0.12px;top:0px;width:135.28px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0.12px;top:0px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:16.92px;top:10px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">HOST A GAME</b>
+  </div>
+  <div class="m_button" style="left:33px;top:912px;width:147px;height:44px">
+   <i style="left:0.6px;top:0px;width:146.25px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.6px;top:0px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.4px;top:10px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">SCENARIO FILE</b>
+  </div>
+  <div class="m_button" style="left:189px;top:912px;width:74px;height:44px">
+   <i style="left:0.45px;top:0px;width:72.68px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.45px;top:0px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.25px;top:10px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">LOAD</b>
+  </div>
+ </div>
+<a class="hit" href="../modern/menu.html" title="Close" style="left:742.8px;top:120px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="Online" style="left:40.8px;top:236.2px;width:728.4px;height:43.2px"></a>
+<a class="hit" href="../modern/multiplayer.html" title="TCP/IP" style="left:40.8px;top:284.2px;width:728.4px;height:43.2px"></a>
+<a class="hit" href="../modern/hotseat.html" title="Hotseat" style="left:40.8px;top:380.2px;width:728.4px;height:43.2px"></a>
+<a class="hit" title="Address" style="left:87.33px;top:829.2px;width:674.67px;height:38.4px"></a>
+<a class="hit" href="../mphost/lobby.html" title="Host a game" style="left:641.12px;top:912px;width:135.28px;height:43.2px"></a>
+<a class="hit" title="Scenario file" style="left:33.6px;top:912px;width:146.25px;height:43.2px"></a>
+<a class="hit" href="../modern/load.html" title="Load" style="left:189.45px;top:912px;width:72.68px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>

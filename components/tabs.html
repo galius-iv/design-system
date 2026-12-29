@@ -1,11 +1,37 @@
 <script type="application/json">
-{
-  "title": "Tabs",
-  "layer": "system",
-  "css": [".tabs", ".tab"],
-  "native": ["platform/modern_score.c:tabs"],
-  "about": "Pages of one window. A tab changes the page at once, with no fade: the window stays.",
-  "screens": ["market/market-page", "modern/load"]
-}
+{"title": "Tabs", "group": "Controls", "about": "A window's pages.", "native": ["platform/modern_score.c:tabs", "platform/modern_scr_market.c:market_tabs"], "screens": ["blackmarket/mk-tech", "blackmarket/mk-units", "market/market-page", "score/score-eco", "score/score-mil", "score/score-score"]}
 </script>
-<div class="tabs" style="width: 420px"><span class="tab on">Military</span><span class="tab">Colony</span><span class="tab">Science</span></div>
+<figure data-screen="score/score-score" data-size="wide"><div class="sample" style="width:197.42px;height:29px;--u:1px">
+<div class="tabs" style="left:0px;top:0px;width:198px;height:29px">
+ <b class="f1" style="left:6px;top:0px;font-size:15px;color:var(--text);">Score</b>
+ <i style="left:0px;top:26px;width:46.27px;height:3px;background:var(--cyan);"></i>
+ <b class="f1" style="left:68.27px;top:0px;font-size:15px;color:var(--text-dim);">Economy</b>
+ <b class="f1" style="left:151.23px;top:0px;font-size:15px;color:var(--text-dim);">Military</b>
+</div>
+</div></figure>
+<figure data-screen="score/score-eco" data-size="wide"><div class="sample" style="width:191.42px;height:29px;--u:1px">
+<div class="tabs" style="left:0px;top:0px;width:192px;height:29px">
+ <b class="f1" style="left:0px;top:0px;font-size:15px;color:var(--text-dim);">Score</b>
+ <b class="f1" style="left:62.27px;top:0px;font-size:15px;color:var(--text);">Economy</b>
+ <i style="left:56.27px;top:26px;width:66.96px;height:3px;background:var(--cyan);"></i>
+ <b class="f1" style="left:145.23px;top:0px;font-size:15px;color:var(--text-dim);">Military</b>
+</div>
+</div></figure>
+<figure data-screen="score/score-mil" data-size="wide"><div class="sample" style="width:197.41px;height:29px;--u:1px">
+<div class="tabs" style="left:0px;top:0px;width:198px;height:29px">
+ <b class="f1" style="left:0px;top:0px;font-size:15px;color:var(--text-dim);">Score</b>
+ <b class="f1" style="left:62.27px;top:0px;font-size:15px;color:var(--text-dim);">Economy</b>
+ <b class="f1" style="left:145.23px;top:0px;font-size:15px;color:var(--text);">Military</b>
+ <i style="left:139.23px;top:26px;width:58.18px;height:3px;background:var(--cyan);"></i>
+</div>
+</div></figure>
+<figure data-screen="market/market-page" data-size="wide"><div class="sample" style="width:339.35px;height:38px;--u:1px">
+<div class="market_tabs" style="left:0px;top:0px;width:340px;height:38px">
+ <i style="left:0px;top:0px;width:86.23px;height:38px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+ <i style="left:0px;top:36px;width:86.23px;height:2px;background:color-mix(in srgb,var(--cyan) 90%,#0000);"></i>
+ <b class="f1" style="left:14px;top:9px;font-size:14px;color:#ffffff;">Resources</b>
+ <b class="f1" style="left:104.23px;top:9px;font-size:14px;color:var(--text-dim);">Information</b>
+ <b class="f1" style="left:204.1px;top:9px;font-size:14px;color:color-mix(in srgb,var(--text-dim) 40%,#0000);">Technologies</b>
+ <b class="f1" style="left:310.05px;top:9px;font-size:14px;color:color-mix(in srgb,var(--text-dim) 40%,#0000);">Units</b>
+</div>
+</div></figure>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="tactical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A territory&#x27;s resources - OpenDeadlock</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/screen.css">
+<link rel="stylesheet" href="../../css/play.css">
+</head>
+<body data-screen="editor/resources">
+<section class="stage" data-size="wide" style="width:1600px;height:900px;--u:1px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-resources-3528a0.webp" style="left:0px;top:0px;width:1600px;height:900px;">
+ <div class="draw_edres" style="left:0px;top:0px;width:1600px;height:900px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1600px;height:900px">
+   <div class="m_dim" style="left:0px;top:0px;width:1600px;height:900px">
+    <i style="left:0px;top:0px;width:1600px;height:900px;background:#0406098c;"></i>
+   </div>
+   <i style="left:500px;top:194px;width:600px;height:512px;background:#02080c;"></i>
+   <div class="m_glass" style="left:500px;top:194px;width:600px;height:512px">
+    <i class="glass" style="left:0px;top:0px;width:600px;height:512px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/edit-resource-values-d5cc3e.webp" style="left:514px;top:209.16px;width:30px;height:23.68px;">
+   <div class="m_glow" style="left:556px;top:206px;width:166px;height:26px">
+    <b class="f1" style="left:0px;top:0px;font-size:20px;color:#ffffff;letter-spacing:2.4px;text-shadow:-1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),2px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHCH'T LANDING</b>
+   </div>
+   <div class="head_button" style="left:1065px;top:213px;width:16px;height:16px">
+    <svg style="left:0.2px;top:0.2px;" width="15.6" height="15.6"><path d="M1 1L14.6 14.6M1 14.6L14.6 1" style="stroke:var(--tactical-text-dim);stroke-width:2"/></svg>
+   </div>
+   <i style="left:500px;top:248px;width:600px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:520px;top:269px;width:70px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">RESOURCES</b>
+  </div>
+  <i style="left:520px;top:299px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-683976.webp" style="left:0px;top:-0.56px;width:24px;height:25.6px"></i>
+  <b style="left:552px;top:300px;font-size:15px;color:var(--text);">Food</b>
+  <i style="left:670px;top:295px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:295px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:759.26px;top:299px;font-size:15px;color:#ffffff;">100</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:520px;top:338.05px;width:24px;height:17px;">
+  <b style="left:552px;top:338px;font-size:15px;color:var(--text);">Wood</b>
+  <i style="left:670px;top:333px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:333px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:766.36px;top:337px;font-size:15px;color:#ffffff;">75</b>
+  <i style="left:520px;top:375px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-9e7f71.webp" style="left:0px;top:-0.14px;width:24px;height:24.92px"></i>
+  <b style="left:552px;top:376px;font-size:15px;color:var(--text);">Energy</b>
+  <i style="left:670px;top:371px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:371px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:759.26px;top:375px;font-size:15px;color:#ffffff;">100</b>
+  <i style="left:520px;top:413px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:0px;top:-0.17px;width:24px;height:25.14px"></i>
+  <b style="left:552px;top:414px;font-size:15px;color:var(--text);">Iron</b>
+  <i style="left:670px;top:409px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:409px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:759.72px;top:413px;font-size:15px;color:#ffffff;">150</b>
+  <i style="left:520px;top:451px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-88a925.webp" style="left:0px;top:-0.17px;width:24px;height:25.14px"></i>
+  <b style="left:552px;top:452px;font-size:15px;color:var(--text);">Endurium</b>
+  <i style="left:670px;top:447px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:447px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:772.08px;top:451px;font-size:15px;color:var(--text-faint);">0</b>
+  <i style="left:810px;top:299px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c42532.webp" style="left:0px;top:-0.14px;width:24px;height:24.92px"></i>
+  <b style="left:842px;top:300px;font-size:15px;color:var(--text);">Anti-matter</b>
+  <i style="left:960px;top:295px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:960px;top:295px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:1062.08px;top:299px;font-size:15px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-3f8295.webp" style="left:810px;top:337.72px;width:24px;height:19.2px;">
+  <b style="left:842px;top:338px;font-size:15px;color:var(--text);">Steel</b>
+  <i style="left:960px;top:333px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:960px;top:333px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:1062.08px;top:337px;font-size:15px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c65b4c.webp" style="left:810px;top:375.72px;width:24px;height:19.2px;">
+  <b style="left:842px;top:376px;font-size:15px;color:var(--text);">Triidium</b>
+  <i style="left:960px;top:371px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:960px;top:371px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:1062.08px;top:375px;font-size:15px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-4c1976.webp" style="left:810px;top:413.93px;width:24px;height:17.78px;">
+  <b style="left:842px;top:414px;font-size:15px;color:var(--text);">Electronics</b>
+  <i style="left:960px;top:409px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:960px;top:409px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:1062.08px;top:413px;font-size:15px;color:var(--text-faint);">0</b>
+  <i style="left:810px;top:451px;width:24px;height:24px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-ab2a3f.webp" style="left:0px;top:-2.07px;width:24px;height:26.18px"></i>
+  <b style="left:842px;top:452px;font-size:15px;color:var(--text);">Art</b>
+  <i style="left:960px;top:447px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:960px;top:447px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:1062.08px;top:451px;font-size:15px;color:var(--text-faint);">0</b>
+  <div class="mp_section" style="left:520px;top:485px;width:47px;height:16px">
+   <b class="f1" style="left:0px;top:0px;font-size:12px;color:var(--cyan);letter-spacing:1.38px;">COLONY</b>
+  </div>
+  <b style="left:552px;top:516px;font-size:15px;color:var(--text);">Population</b>
+  <i style="left:670px;top:511px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:511px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:756.16px;top:515px;font-size:15px;color:#ffffff;">400</b>
+  <b style="left:842px;top:516px;font-size:15px;color:var(--text);">Morale</b>
+  <i style="left:960px;top:511px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:960px;top:511px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:1049.26px;top:515px;font-size:15px;color:#ffffff;">100</b>
+  <b style="left:552px;top:554px;font-size:15px;color:var(--text);">Credits</b>
+  <i style="left:670px;top:549px;width:120px;height:30px;background:var(--tactical-field);"></i>
+  <i style="left:670px;top:549px;width:120px;height:30px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:756.71px;top:553px;font-size:15px;color:#ffffff;">500</b>
+  <i style="left:500px;top:644px;width:600px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:1035px;top:657px;width:45px;height:36px">
+   <i style="left:0.1px;top:0px;width:44.9px;height:36px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:36px">
+    <i style="left:0.1px;top:0px;width:3px;height:36px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:14.1px;top:9px;font-size:13px;color:#c9ffd6;letter-spacing:1.3px;">OK</b>
+  </div>
+  <div class="m_button" style="left:950px;top:657px;width:78px;height:36px">
+   <i style="left:0.47px;top:0px;width:76.63px;height:36px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:36px">
+    <i style="left:0.47px;top:0px;width:2px;height:36px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:14.47px;top:9px;font-size:13px;color:var(--tactical-text);letter-spacing:1.3px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../editor/view.html" title="Close" style="left:1056px;top:204px;width:34px;height:34px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:1056px;top:204px;width:34px;height:34px"></a>
+<a class="hit" title="0 to 100,000" style="left:670px;top:295px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:670px;top:333px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:670px;top:371px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:670px;top:409px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:670px;top:447px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:960px;top:295px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:960px;top:333px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:960px;top:371px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:960px;top:409px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100,000" style="left:960px;top:447px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 5,000, and no more than the territory hold" style="left:670px;top:511px;width:120px;height:30px"></a>
+<a class="hit" title="0 to 100" style="left:960px;top:511px;width:120px;height:30px"></a>
+<a class="hit" title="The race&#x27;s credits: 0 to 1,000,000" style="left:670px;top:549px;width:120px;height:30px"></a>
+<a class="hit" href="../editor/view.html" title="OK" style="left:1035.1px;top:657px;width:44.9px;height:36px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:950.47px;top:657px;width:76.63px;height:36px"></a>
+</section>
+<section class="stage" data-size="compact" style="width:1024px;height:768px;--u:0.85px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-resources-be52d0.webp" style="left:0px;top:0px;width:1024px;height:768px;">
+ <div class="draw_edres" style="left:0px;top:0px;width:1024px;height:768px">
+  <div class="m_sheet" style="left:0px;top:0px;width:1024px;height:768px">
+   <div class="m_dim" style="left:0px;top:0px;width:1024px;height:768px">
+    <i style="left:0px;top:0px;width:1024px;height:768px;background:#0406098c;"></i>
+   </div>
+   <i style="left:256px;top:165.55px;width:512px;height:436.91px;background:#02080c;"></i>
+   <div class="m_glass" style="left:256px;top:165px;width:512px;height:438px">
+    <i class="glass" style="left:0px;top:0.55px;width:512px;height:436.91px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/edit-resource-values-d5cc3e.webp" style="left:267.95px;top:178.48px;width:25.6px;height:20.21px;">
+   <div class="m_glow" style="left:303px;top:176px;width:142px;height:22px">
+    <b class="f1" style="left:0.79px;top:0px;font-size:17px;color:#ffffff;letter-spacing:2.05px;text-shadow:-0.86px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0.85px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),-1.71px 0px color-mix(in srgb,var(--cyan) 22%,#0000),1.7px 0px color-mix(in srgb,var(--cyan) 22%,#0000),0px -1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHCH'T LANDING</b>
+   </div>
+   <div class="head_button" style="left:738px;top:181px;width:14px;height:15px">
+    <svg style="left:0.3px;top:0.93px;" width="13.31" height="13.32"><path d="M0.86 0.85L12.46 12.46M0.86 12.46L12.46 0.85" style="stroke:var(--tactical-text-dim);stroke-width:1.71"/></svg>
+   </div>
+   <i style="left:256px;top:211.63px;width:512px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:273px;top:230px;width:59px;height:13px">
+   <b class="f1" style="left:0.07px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">RESOURCES</b>
+  </div>
+  <i style="left:273.07px;top:255.29px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-683976.webp" style="left:0px;top:-0.48px;width:20.48px;height:21.85px"></i>
+  <b style="left:300.37px;top:256px;font-size:13px;color:var(--text);">Food</b>
+  <i style="left:401.07px;top:251.88px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:251.88px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:477.23px;top:256px;font-size:13px;color:#ffffff;">100</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:273.07px;top:288.62px;width:20.48px;height:14.51px;">
+  <b style="left:300.37px;top:289px;font-size:13px;color:var(--text);">Wood</b>
+  <i style="left:401.07px;top:284.31px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:284.31px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:483.3px;top:288px;font-size:13px;color:#ffffff;">75</b>
+  <i style="left:273.07px;top:320.15px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-9e7f71.webp" style="left:0px;top:-0.12px;width:20.48px;height:21.27px"></i>
+  <b style="left:300.37px;top:321px;font-size:13px;color:var(--text);">Energy</b>
+  <i style="left:401.07px;top:316.73px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:316.73px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:477.23px;top:320px;font-size:13px;color:#ffffff;">100</b>
+  <i style="left:273.07px;top:352.57px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:0px;top:-0.15px;width:20.48px;height:21.46px"></i>
+  <b style="left:300.37px;top:354px;font-size:13px;color:var(--text);">Iron</b>
+  <i style="left:401.07px;top:349.16px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:349.16px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:477.63px;top:353px;font-size:13px;color:#ffffff;">150</b>
+  <i style="left:273.07px;top:385px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-88a925.webp" style="left:0px;top:-0.15px;width:20.48px;height:21.46px"></i>
+  <b style="left:300.37px;top:386px;font-size:13px;color:var(--text);">Endurium</b>
+  <i style="left:401.07px;top:381.59px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:381.59px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:488.17px;top:385px;font-size:13px;color:var(--text-faint);">0</b>
+  <i style="left:520.53px;top:255.29px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c42532.webp" style="left:0px;top:-0.12px;width:20.48px;height:21.27px"></i>
+  <b style="left:547.84px;top:256px;font-size:13px;color:var(--text);">Anti-matter</b>
+  <i style="left:648.53px;top:251.88px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:648.53px;top:251.88px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:735.64px;top:256px;font-size:13px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-3f8295.webp" style="left:520.53px;top:288.33px;width:20.48px;height:16.38px;">
+  <b style="left:547.84px;top:289px;font-size:13px;color:var(--text);">Steel</b>
+  <i style="left:648.53px;top:284.31px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:648.53px;top:284.31px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:735.64px;top:288px;font-size:13px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c65b4c.webp" style="left:520.53px;top:320.76px;width:20.48px;height:16.38px;">
+  <b style="left:547.84px;top:321px;font-size:13px;color:var(--text);">Triidium</b>
+  <i style="left:648.53px;top:316.73px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:648.53px;top:316.73px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:735.64px;top:320px;font-size:13px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-4c1976.webp" style="left:520.53px;top:353.37px;width:20.48px;height:15.17px;">
+  <b style="left:547.84px;top:354px;font-size:13px;color:var(--text);">Electronics</b>
+  <i style="left:648.53px;top:349.16px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:648.53px;top:349.16px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:735.64px;top:353px;font-size:13px;color:var(--text-faint);">0</b>
+  <i style="left:520.53px;top:385px;width:20.48px;height:20.48px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-ab2a3f.webp" style="left:0px;top:-1.77px;width:20.48px;height:22.34px"></i>
+  <b style="left:547.84px;top:386px;font-size:13px;color:var(--text);">Art</b>
+  <i style="left:648.53px;top:381.59px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:648.53px;top:381.59px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:735.64px;top:385px;font-size:13px;color:var(--text-faint);">0</b>
+  <div class="mp_section" style="left:273px;top:414px;width:39px;height:13px">
+   <b class="f1" style="left:0.07px;top:0px;font-size:10px;color:var(--cyan);letter-spacing:1.18px;">COLONY</b>
+  </div>
+  <b style="left:300.37px;top:441px;font-size:13px;color:var(--text);">Population</b>
+  <i style="left:401.07px;top:436.2px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:436.2px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:474.59px;top:440px;font-size:13px;color:#ffffff;">400</b>
+  <b style="left:547.84px;top:441px;font-size:13px;color:var(--text);">Morale</b>
+  <i style="left:648.53px;top:436.2px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:648.53px;top:436.2px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:724.7px;top:440px;font-size:13px;color:#ffffff;">100</b>
+  <b style="left:300.37px;top:473px;font-size:13px;color:var(--text);">Credits</b>
+  <i style="left:401.07px;top:468.63px;width:102.4px;height:25.6px;background:var(--tactical-field);"></i>
+  <i style="left:401.07px;top:468.63px;width:102.4px;height:25.6px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:475.05px;top:472px;font-size:13px;color:#ffffff;">500</b>
+  <i style="left:256px;top:549.55px;width:512px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:712px;top:560px;width:39px;height:32px">
+   <i style="left:0.62px;top:0.64px;width:38.31px;height:30.72px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:32px">
+    <i style="left:0.62px;top:0.64px;width:2.56px;height:30.72px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:12.57px;top:8px;font-size:11px;color:#c9ffd6;letter-spacing:1.11px;">OK</b>
+  </div>
+  <div class="m_button" style="left:640px;top:560px;width:66px;height:32px">
+   <i style="left:0.4px;top:0.64px;width:65.39px;height:30.72px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:32px">
+    <i style="left:0.4px;top:0.64px;width:1.71px;height:30.72px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:12.35px;top:8px;font-size:11px;color:var(--tactical-text);letter-spacing:1.11px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../editor/view.html" title="Close" style="left:730.45px;top:174.08px;width:29.01px;height:29.01px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:730.45px;top:174.08px;width:29.01px;height:29.01px"></a>
+<a class="hit" title="0 to 100,000" style="left:401.07px;top:251.88px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:401.07px;top:284.31px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:401.07px;top:316.73px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:401.07px;top:349.16px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:401.07px;top:381.59px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:648.53px;top:251.88px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:648.53px;top:284.31px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:648.53px;top:316.73px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:648.53px;top:349.16px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100,000" style="left:648.53px;top:381.59px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 5,000, and no more than the territory hold" style="left:401.07px;top:436.2px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="0 to 100" style="left:648.53px;top:436.2px;width:102.4px;height:25.6px"></a>
+<a class="hit" title="The race&#x27;s credits: 0 to 1,000,000" style="left:401.07px;top:468.63px;width:102.4px;height:25.6px"></a>
+<a class="hit" href="../editor/view.html" title="OK" style="left:712.62px;top:560.64px;width:38.31px;height:30.72px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:640.4px;top:560.64px;width:65.39px;height:30.72px"></a>
+</section>
+<section class="stage" data-size="portrait" style="width:810px;height:1080px;--u:1.2px">
+ <img class="back" loading="lazy" alt="" src="../../art/ui/behind-resources-92880f.webp" style="left:0px;top:0px;width:810px;height:1080px;">
+ <div class="draw_edres" style="left:0px;top:0px;width:810px;height:1080px">
+  <div class="m_sheet" style="left:0px;top:0px;width:810px;height:1080px">
+   <div class="m_dim" style="left:0px;top:0px;width:810px;height:1080px">
+    <i style="left:0px;top:0px;width:810px;height:1080px;background:#0406098c;"></i>
+   </div>
+   <i style="left:45px;top:118.8px;width:720px;height:842.4px;background:#02080c;"></i>
+   <div class="m_glass" style="left:45px;top:118px;width:720px;height:844px">
+    <i class="glass" style="left:0px;top:0.8px;width:720px;height:842.4px;--a:1.05;"></i>
+   </div>
+   <img class="px" loading="lazy" alt="" src="../../art/ui/edit-resource-values-d5cc3e.webp" style="left:61.8px;top:136.99px;width:36px;height:28.42px;">
+   <div class="m_glow" style="left:112px;top:132px;width:199px;height:33px">
+    <b class="f1" style="left:0.2px;top:0px;font-size:24px;color:color-mix(in srgb,var(--cyan) 22%,#0000);letter-spacing:2.88px;text-shadow:-1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),1.2px 2px color-mix(in srgb,var(--cyan) 22%,#0000),0px 1px color-mix(in srgb,var(--cyan) 22%,#0000),0px 4px color-mix(in srgb,var(--cyan) 22%,#0000),-2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000),2.4px 2px color-mix(in srgb,var(--cyan) 22%,#0000);">CHCH'T LANDING</b>
+    <b class="f1" style="left:0.2px;top:2px;font-size:24px;color:#ffffff;letter-spacing:2.88px;text-shadow:0px 3px color-mix(in srgb,var(--cyan) 22%,#0000);">CHCH'T LANDING</b>
+   </div>
+   <div class="head_button" style="left:723px;top:141px;width:19px;height:20px">
+    <svg style="left:0.24px;top:0.84px;" width="18.72" height="18.72"><path d="M1.2 1.2L17.52 17.52M1.2 17.52L17.52 1.2" style="stroke:var(--tactical-text-dim);stroke-width:2.4"/></svg>
+   </div>
+   <i style="left:45px;top:183.6px;width:720px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  </div>
+  <div class="mp_section" style="left:69px;top:209px;width:82px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">RESOURCES</b>
+  </div>
+  <i style="left:69px;top:244.6px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-683976.webp" style="left:0px;top:-0.67px;width:28.8px;height:30.72px"></i>
+  <b style="left:107.4px;top:246px;font-size:18px;color:var(--text);">Food</b>
+  <i style="left:597px;top:239.8px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:239.8px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:704.11px;top:245px;font-size:18px;color:#ffffff;">100</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/colonizer-e79ed6.webp" style="left:69px;top:291.46px;width:28.8px;height:20.4px;">
+  <b style="left:107.4px;top:291px;font-size:18px;color:var(--text);">Wood</b>
+  <i style="left:597px;top:285.4px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:285.4px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:712.64px;top:290px;font-size:18px;color:#ffffff;">75</b>
+  <i style="left:69px;top:335.8px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-9e7f71.webp" style="left:0px;top:-0.17px;width:28.8px;height:29.91px"></i>
+  <b style="left:107.4px;top:337px;font-size:18px;color:var(--text);">Energy</b>
+  <i style="left:597px;top:331px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:331px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:704.11px;top:336px;font-size:18px;color:#ffffff;">100</b>
+  <i style="left:69px;top:381.4px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-941549.webp" style="left:0px;top:-0.21px;width:28.8px;height:30.17px"></i>
+  <b style="left:107.4px;top:383px;font-size:18px;color:var(--text);">Iron</b>
+  <i style="left:597px;top:376.6px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:376.6px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:704.66px;top:381px;font-size:18px;color:#ffffff;">150</b>
+  <i style="left:69px;top:427px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-88a925.webp" style="left:0px;top:-0.21px;width:28.8px;height:30.17px"></i>
+  <b style="left:107.4px;top:428px;font-size:18px;color:var(--text);">Endurium</b>
+  <i style="left:597px;top:422.2px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:422.2px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:719.5px;top:427px;font-size:18px;color:var(--text-faint);">0</b>
+  <i style="left:69px;top:472.6px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c42532.webp" style="left:0px;top:-0.17px;width:28.8px;height:29.91px"></i>
+  <b style="left:107.4px;top:474px;font-size:18px;color:var(--text);">Anti-matter</b>
+  <i style="left:597px;top:467.8px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:467.8px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:719.5px;top:473px;font-size:18px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-3f8295.webp" style="left:69px;top:519.06px;width:28.8px;height:23.04px;">
+  <b style="left:107.4px;top:519px;font-size:18px;color:var(--text);">Steel</b>
+  <i style="left:597px;top:513.4px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:513.4px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:719.5px;top:518px;font-size:18px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-c65b4c.webp" style="left:69px;top:564.66px;width:28.8px;height:23.04px;">
+  <b style="left:107.4px;top:565px;font-size:18px;color:var(--text);">Triidium</b>
+  <i style="left:597px;top:559px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:559px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:719.5px;top:564px;font-size:18px;color:var(--text-faint);">0</b>
+  <img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-4c1976.webp" style="left:69px;top:610.52px;width:28.8px;height:21.33px;">
+  <b style="left:107.4px;top:611px;font-size:18px;color:var(--text);">Electronics</b>
+  <i style="left:597px;top:604.6px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:604.6px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:719.5px;top:609px;font-size:18px;color:var(--text-faint);">0</b>
+  <i style="left:69px;top:655px;width:28.8px;height:28.8px;overflow:hidden;"><img class="px" loading="lazy" alt="" src="../../art/ui/mh-res-rows-ab2a3f.webp" style="left:0px;top:-2.49px;width:28.8px;height:31.42px"></i>
+  <b style="left:107.4px;top:656px;font-size:18px;color:var(--text);">Art</b>
+  <i style="left:597px;top:650.2px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:650.2px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:719.5px;top:655px;font-size:18px;color:var(--text-faint);">0</b>
+  <div class="mp_section" style="left:69px;top:696px;width:55px;height:18px">
+   <b class="f1" style="left:0px;top:0px;font-size:14px;color:var(--cyan);letter-spacing:1.66px;">COLONY</b>
+  </div>
+  <b style="left:107.4px;top:733px;font-size:18px;color:var(--text);">Population</b>
+  <i style="left:597px;top:727px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:727px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:700.4px;top:732px;font-size:18px;color:#ffffff;">400</b>
+  <b style="left:107.4px;top:779px;font-size:18px;color:var(--text);">Morale</b>
+  <i style="left:597px;top:772.6px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:772.6px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:704.11px;top:777px;font-size:18px;color:#ffffff;">100</b>
+  <b style="left:107.4px;top:824px;font-size:18px;color:var(--text);">Credits</b>
+  <i style="left:597px;top:818.2px;width:144px;height:36px;background:var(--tactical-field);"></i>
+  <i style="left:597px;top:818.2px;width:144px;height:36px;border:1px solid var(--edge-hi);"></i>
+  <b class="f1" style="left:701.05px;top:823px;font-size:18px;color:#ffffff;">500</b>
+  <i style="left:45px;top:886.8px;width:720px;height:1px;background:color-mix(in srgb,var(--cyan) 28%,#0000);"></i>
+  <div class="m_button" style="left:687px;top:902px;width:54px;height:44px">
+   <i style="left:0.12px;top:0.4px;width:53.88px;height:43.2px;background:color-mix(in srgb,var(--green) 18%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:4px;height:44px">
+    <i style="left:0.12px;top:0.4px;width:3.6px;height:43.2px;background:var(--green);"></i>
+   </div>
+   <b class="f1" style="left:16.92px;top:11px;font-size:16px;color:#c9ffd6;letter-spacing:1.56px;">OK</b>
+  </div>
+  <div class="m_button" style="left:585px;top:902px;width:93px;height:44px">
+   <i style="left:0.56px;top:0.4px;width:91.96px;height:43.2px;background:color-mix(in srgb,var(--cyan) 12%,#0000);"></i>
+   <div class="m_lbar" style="left:0px;top:0px;width:3px;height:44px">
+    <i style="left:0.56px;top:0.4px;width:2.4px;height:43.2px;background:color-mix(in srgb,var(--cyan) 35%,#0000);"></i>
+   </div>
+   <b class="f1" style="left:17.36px;top:11px;font-size:16px;color:var(--tactical-text);letter-spacing:1.56px;">CANCEL</b>
+  </div>
+ </div>
+<a class="hit" href="../editor/view.html" title="Close" style="left:712.2px;top:130.8px;width:40.8px;height:40.8px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:712.2px;top:130.8px;width:40.8px;height:40.8px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:239.8px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:285.4px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:331px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:376.6px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:422.2px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:467.8px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:513.4px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:559px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:604.6px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100,000" style="left:597px;top:650.2px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 5,000, and no more than the territory hold" style="left:597px;top:727px;width:144px;height:36px"></a>
+<a class="hit" title="0 to 100" style="left:597px;top:772.6px;width:144px;height:36px"></a>
+<a class="hit" title="The race&#x27;s credits: 0 to 1,000,000" style="left:597px;top:818.2px;width:144px;height:36px"></a>
+<a class="hit" href="../editor/view.html" title="OK" style="left:687.12px;top:902.4px;width:53.88px;height:43.2px"></a>
+<a class="hit" href="../editor/view.html" title="Cancel" style="left:585.56px;top:902.4px;width:91.96px;height:43.2px"></a>
+</section>
+<script src="../../js/screen.js"></script>
+</body>
+</html>
