@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-// build-tokens.mjs: tokens/tokens.json -> css/tokens.css (the variables) and docs/tokens.js (the
-// same list for the docs page, a plain script so it loads from file:// too). No dependencies:
-// `node tools/build-tokens.mjs` (or `npm run build`). `--check` fails when either is stale.
+// build-tokens.mjs: tokens/tokens.json -> css/tokens.css, the variables. No dependencies:
+// `node tools/build-tokens.mjs` (or `npm run build`). `--check` fails when it is stale.
+// tools/build-pages.mjs takes the list of them (`list`) for the site.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'));
 const out = join(root, 'css/tokens.css');
-const outJs = join(root, 'docs/tokens.js');
 
-const lines = [], list = [];
+const lines = [];
+export const list = [];
 function walk(node, path) {
   if (node && typeof node === 'object' && '$value' in node) {
     const name = '--' + path.slice(1).filter((p, i, a) => !(p === 'default' && i === a.length - 1)).join('-');
@@ -38,15 +38,14 @@ for (const l of lines) {
 }
 css += '}\n';
 
-const js = `// GENERATED from tokens/tokens.json by tools/build-tokens.mjs: the tokens for the docs page.\n` +
-  `window.DS_TOKENS = ${JSON.stringify(list, null, 1)};\n`;
-
-if (process.argv.includes('--check')) {
-  const stale = [[out, css], [outJs, js]].filter(([f, t]) => { try { return readFileSync(f, 'utf8') !== t; } catch { return true; } });
-  if (stale.length) { console.error('stale: ' + stale.map(([f]) => f.slice(root.length + 1)).join(', ') + ': run npm run build'); process.exit(1); }
-  console.log('css/tokens.css and docs/tokens.js are up to date');
-} else {
-  writeFileSync(out, css);
-  writeFileSync(outJs, js);
-  console.log(`wrote css/tokens.css and docs/tokens.js (${list.length} tokens)`);
+function main() {
+  if (!process.argv.includes('--check')) {
+    writeFileSync(out, css);
+    console.log(`wrote css/tokens.css (${list.length} tokens)`);
+    return;
+  }
+  let have = ''; try { have = readFileSync(out, 'utf8'); } catch {}
+  if (have !== css) { console.error('stale: css/tokens.css: run npm run build'); process.exit(1); }
+  console.log('css/tokens.css is up to date');
 }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

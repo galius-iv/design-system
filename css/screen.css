@@ -1,4 +1,4 @@
-/* The game's screens and components as the game draws them (screens/, components/): written by
+/* The game's screens and components as the game draws them (screens/, samples/): written by
    tools/extract from what OpenDeadlock's own code drew. A <div> is one of its C functions, its
    class the function's name; in it the leaves: <i> a filled or framed box, <b> a text, <svg>
    lines, <img> a picture; .glass is css/components.css's. All are placed in the window's pixels at the size recorded. */
@@ -21,6 +21,6 @@
   background: linear-gradient(rgb(255 255 255 / .05), rgb(255 255 255 / .02)); border: 1px solid color-mix(in srgb, var(--cyan) 42%, transparent);
   outline: 1px solid color-mix(in srgb, var(--cyan) 18%, transparent); outline-offset: 1px; }
 .stage a.hit:hover::after { opacity: 1; transition-duration: var(--motion-hover-in); }
-.stage a.hit:active::after { background: rgb(0 0 0 / .24); border-color: color-mix(in srgb, var(--cyan) 90%, transparent); }
+.stage a.hit:active::after { background: linear-gradient(rgb(0 0 0 / .35), transparent) 0 0 / 100% 3px no-repeat, linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .18)); border: 1.5px solid; border-color: color-mix(in srgb, var(--cyan) 90%, transparent); }
 .stage a.hit.map { z-index: 1; }
 .stage a.hit.map::after { display: none; }

@@ -13,11 +13,6 @@
   }
   addEventListener('resize', fit); fit();
   if (held) for (const a of document.querySelectorAll('a.hit[href]')) a.href += '?size=' + held;
-  addEventListener('click', e => {
-    const a = e.target.closest('a.hit:not([href])');
-    if (!a) return;
-    a.classList.remove('flash'); void a.offsetWidth; a.classList.add('flash');
-  });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const shown = document.querySelector(`.stage[data-size="${document.body.dataset.size}"]`);

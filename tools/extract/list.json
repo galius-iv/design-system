@@ -14,6 +14,8 @@
  {"id": "lobby/hotseat", "title": "New game: hotseat, in teams", "group": "New game"},
  {"id": "lobby/seat-menu", "title": "New game: a seat's menu", "group": "New game"},
  {"id": "lobby/climate-menu", "title": "New game: the climate's menu", "group": "New game"},
+ {"id": "lobby/team-menu", "title": "New game: a seat's team", "group": "New game"},
+ {"id": "lobby/victory-menu", "title": "New game: how it is won", "group": "New game"},
  {"id": "planettraits/planet-open", "title": "New game: the planet's details", "group": "New game"},
  {"id": "lobby/race-screen", "title": "Choose a race", "group": "New game"},
  {"id": "mphost/lobby", "title": "Network game", "group": "New game"},

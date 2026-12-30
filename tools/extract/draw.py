@@ -90,8 +90,9 @@ def read(path, symbols):
                 mode=r[7], plus=r[8], angle=r[9], flip=r[10])
         elif k == 'back':
             add('back', (0, 0, r[2], r[3]), art=r[1])
-        elif k == 'hit':
-            hits.append({'kind': r[1], 'tag': r[2], 'id': r[3], 'box': tuple(r[4:8]), 'label': r[8]})
+        elif k in ('hit', 'now'):
+            hits.append({'kind': r[1], 'tag': r[2], 'id': r[3], 'box': tuple(r[4:8]), 'label': r[8], 'now': k == 'now',
+                         'by': [(symbols[str(f)][0], call) for f, call in r[9]]})
         else:
             raise ValueError(f'{path}: {k}')
     tidy(root)

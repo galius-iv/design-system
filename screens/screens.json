@@ -1,5 +1,5 @@
 {
- "game": "a42f84eb (2026-12-28)",
+ "game": "41766d36 (2026-12-29)",
  "screens": [
   {
    "id": "modern/menu",
@@ -144,6 +144,26 @@
   {
    "id": "lobby/climate-menu",
    "title": "New game: the climate's menu",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "lobby/team-menu",
+   "title": "New game: a seat's team",
+   "group": "New game",
+   "sizes": [
+    "wide",
+    "compact",
+    "portrait"
+   ]
+  },
+  {
+   "id": "lobby/victory-menu",
+   "title": "New game: how it is won",
    "group": "New game",
    "sizes": [
     "wide",

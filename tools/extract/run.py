@@ -9,7 +9,7 @@ with GCC, SDL3's development files, Pillow, Node 22 and a Chrome ($CHROME) for t
 
   patch.py    the recorder (rec.c) into the copy
   extract.py  plays the game's own UI scripts, off the screen, and keeps what was drawn
-  convert.py  writes screens/, components/ and art/ui/
+  convert.py  writes screens/, samples/ and art/ui/
   compare.py  every page in a browser against the game's own screenshot"""
 import argparse, glob, os, shutil, subprocess, sys, tempfile
 
@@ -55,7 +55,7 @@ def main():
         rev = subprocess.run(['git', '-C', a.game, 'log', '-1', '--format=%h (%cs)'], capture_output=True, text=True).stdout.strip()
         if py('extract.py', copy, '--out', rec) or py('convert.py', rec, '--game', rev):
             return 1
-        subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-docs.mjs')], check=True)
+        subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-pages.mjs')], check=True)
         if subprocess.run(['node', os.path.join(HERE, 'shoot.mjs'), pages]).returncode:
             return 1
         return py('compare.py', rec, pages)

@@ -1,0 +1,109 @@
+<script type="application/json">
+{"title": "Stepper", "group": "Controls", "about": "A number, one down or up.", "native": ["platform/modern_scr_trade.c:stepper", "platform/modern_scr_building.c:bp_step", "platform/modern_scr_assistant.c:ca_step"], "screens": ["hud/hud-bpanel", "research/frame-assistant", "trade/trade-offer"]}
+</script>
+<figure data-screen="trade/trade-offer" data-size="wide"><div class="sample" style="width:184px;height:62px;--u:1px">
+<div class="stepper" style="left:0px;top:0px;width:184px;height:62px">
+ <b style="left:0px;top:0px;font-size:13px;color:var(--text-faint);">Per Unit Price</b>
+ <i style="left:1px;top:23px;width:36px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:0px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:15.88px;top:27px;font-size:20px;color:var(--text);">-</b>
+ <i style="left:44px;top:22px;width:96px;height:40px;background:var(--tactical-field);"></i>
+ <i style="left:44px;top:22px;width:96px;height:40px;border:1px solid var(--edge-hi);"></i>
+ <b class="f1" style="left:84.27px;top:28px;font-size:19px;color:#ffffff;">12</b>
+ <i style="left:147px;top:23px;width:36px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:146px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:159.51px;top:27px;font-size:20px;color:var(--text);">+</b>
+</div>
+</div></figure>
+<figure data-screen="hud/hud-bpanel" data-size="wide"><div class="sample" style="width:32px;height:40px;--u:1px">
+<div class="bp_step" style="left:0px;top:0px;width:32px;height:40px">
+ <i style="left:1px;top:1px;width:30px;height:38px;background:color-mix(in srgb,var(--steel-1) 40%,#0000);border-radius:4px;"></i>
+ <i style="left:0px;top:0px;width:32px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:12.88px;top:5px;font-size:20px;color:color-mix(in srgb,var(--text) 35%,#0000);">-</b>
+</div>
+</div></figure>
+<figure data-screen="hud/hud-bpanel" data-size="wide"><div class="sample" style="width:32px;height:40px;--u:1px">
+<div class="bp_step" style="left:-0.2px;top:0px;width:33px;height:40px">
+ <i style="left:1.2px;top:1px;width:30px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:0.2px;top:0px;width:32px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:10.71px;top:5px;font-size:20px;color:var(--text);">+</b>
+</div>
+</div></figure>
+<figure data-screen="research/frame-assistant" data-size="wide"><div class="sample" style="width:32px;height:32px;--u:1px">
+<div class="ca_step" style="left:-0.3px;top:0px;width:33px;height:32px">
+ <i style="left:1.3px;top:1px;width:30px;height:30px;background:color-mix(in srgb,var(--steel-1) 40%,#0000);border-radius:3px;"></i>
+ <i style="left:0.3px;top:0px;width:32px;height:32px;border:1px solid var(--edge);border-radius:4px;"></i>
+ <b class="f1" style="left:13.49px;top:3px;font-size:18px;color:color-mix(in srgb,var(--text) 35%,#0000);">-</b>
+</div>
+</div></figure>
+<figure data-screen="research/frame-assistant" data-size="wide"><div class="sample" style="width:32px;height:32px;--u:1px">
+<div class="ca_step" style="left:-0.77px;top:0px;width:33px;height:32px">
+ <i style="left:1.77px;top:1px;width:30px;height:30px;background:var(--steel-1);border-radius:3px;"></i>
+ <i style="left:0.77px;top:0px;width:32px;height:32px;border:1px solid var(--edge);border-radius:4px;"></i>
+ <b class="f1" style="left:11.83px;top:3px;font-size:18px;color:var(--text);">+</b>
+</div>
+</div></figure>
+<section class="states" data-screen="trade/trade-offer">
+<figure data-state="rest"><div class="sample" style="width:184px;height:62px;--u:1px">
+<div class="stepper" style="left:0px;top:0px;width:184px;height:62px">
+ <b style="left:0px;top:0px;font-size:13px;color:var(--text-faint);">Per Unit Price</b>
+ <i style="left:1px;top:23px;width:36px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:0px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:15.88px;top:27px;font-size:20px;color:var(--text);">-</b>
+ <i style="left:44px;top:22px;width:96px;height:40px;background:var(--tactical-field);"></i>
+ <i style="left:44px;top:22px;width:96px;height:40px;border:1px solid var(--edge-hi);"></i>
+ <b class="f1" style="left:84.27px;top:28px;font-size:19px;color:#ffffff;">12</b>
+ <i style="left:147px;top:23px;width:36px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:146px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:159.51px;top:27px;font-size:20px;color:var(--text);">+</b>
+</div>
+</div></figure>
+<figure data-state="hover"><div class="sample" style="width:184px;height:62px;--u:1px">
+<div class="stepper" style="left:0px;top:0px;width:184px;height:62px">
+ <b style="left:0px;top:0px;font-size:13px;color:var(--text-faint);">Per Unit Price</b>
+ <i style="left:1px;top:23px;width:36px;height:38px;background:var(--steel-2);border-radius:4px;"></i>
+ <i style="left:0px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:15.88px;top:27px;font-size:20px;color:var(--text);">-</b>
+ <i style="left:44px;top:22px;width:96px;height:40px;background:var(--tactical-field);"></i>
+ <i style="left:44px;top:22px;width:96px;height:40px;border:1px solid var(--edge-hi);"></i>
+ <b class="f1" style="left:84.27px;top:28px;font-size:19px;color:#ffffff;">12</b>
+ <i style="left:147px;top:23px;width:36px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:146px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:159.51px;top:27px;font-size:20px;color:var(--text);">+</b>
+</div>
+<div class="mo_overlay" style="left:0px;top:22px;width:38px;height:40px">
+ <i style="left:0px;top:0px;width:38px;height:40px;background:linear-gradient(#ffffff0d,#ffffff05);"></i>
+ <i style="left:0px;top:0px;width:38px;height:40px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);border-top-color:color-mix(in srgb,var(--cyan) 55%,#0000);"></i>
+ <i style="left:-2px;top:-2px;width:42px;height:44px;border:1px solid color-mix(in srgb,var(--cyan) 18%,#0000);"></i>
+</div>
+</div></figure>
+<figure data-state="press"><div class="sample" style="width:184px;height:62px;--u:1px">
+<div class="stepper" style="left:0px;top:0px;width:184px;height:62px">
+ <b style="left:0px;top:0px;font-size:13px;color:var(--text-faint);">Per Unit Price</b>
+ <i style="left:1px;top:23px;width:36px;height:38px;background:var(--steel-2);border-radius:4px;"></i>
+ <i style="left:0px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:15.88px;top:27px;font-size:20px;color:var(--text);">-</b>
+ <i style="left:44px;top:22px;width:96px;height:40px;background:var(--tactical-field);"></i>
+ <i style="left:44px;top:22px;width:96px;height:40px;border:1px solid var(--edge-hi);"></i>
+ <b class="f1" style="left:84.27px;top:28px;font-size:19px;color:#ffffff;">12</b>
+ <i style="left:147px;top:23px;width:36px;height:38px;background:var(--steel-1);border-radius:4px;"></i>
+ <i style="left:146px;top:22px;width:38px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:159.51px;top:27px;font-size:20px;color:var(--text);">+</b>
+</div>
+<div class="mo_overlay" style="left:0px;top:22px;width:38px;height:40px">
+ <i style="left:0px;top:0px;width:38px;height:40px;background:linear-gradient(#ffffff0d,#ffffff05);"></i>
+ <i style="left:0px;top:0px;width:38px;height:40px;border:1px solid color-mix(in srgb,var(--cyan) 30%,#0000);border-top-color:color-mix(in srgb,var(--cyan) 55%,#0000);"></i>
+ <i style="left:-2px;top:-2px;width:42px;height:44px;border:1px solid color-mix(in srgb,var(--cyan) 18%,#0000);"></i>
+ <i style="left:0px;top:0px;width:38px;height:40px;background:linear-gradient(#0000004c,#0000002e);"></i>
+ <i style="left:0px;top:0px;width:38px;height:3px;background:linear-gradient(#00000059,#0000);"></i>
+ <i style="left:0px;top:0px;width:38px;height:40px;border:1.5px solid color-mix(in srgb,var(--cyan) 90%,#0000);"></i>
+</div>
+</div></figure>
+<figure data-state="off"><div class="sample" style="width:32px;height:40px;--u:1px">
+<div class="bp_step" style="left:0px;top:0px;width:32px;height:40px">
+ <i style="left:1px;top:1px;width:30px;height:38px;background:color-mix(in srgb,var(--steel-1) 40%,#0000);border-radius:4px;"></i>
+ <i style="left:0px;top:0px;width:32px;height:40px;border:1px solid var(--edge);border-radius:5px;"></i>
+ <b class="f1" style="left:12.88px;top:5px;font-size:20px;color:color-mix(in srgb,var(--text) 35%,#0000);">-</b>
+</div>
+</div></figure>
+</section>
