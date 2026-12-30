@@ -1,0 +1,39 @@
+{
+ "": "What a control that opens no screen does on a page (js/controls.js), by the C function that makes it. kind: one = one of several is chosen; box = a check box; text = typed into; step = a figure one down or up; slide = a value along a track; menu = one of a list. of: 1 = those made in one call of the function that calls it belong together, 0 = in one call of its own. split: of those, the ones of one height. only, not: controls by their label.",
+ "does": {
+  "seg": {"kind": "one"},
+  "seg_row": {"kind": "one"},
+  "or_list": {"kind": "one"},
+  "draw_tax": {"kind": "one"},
+  "draw_chat": {"kind": "one", "only": ["Insults", "Brags", "Complaints", "Praise", "Threats", "Custom", "Line"]},
+  "draw_orders": {"kind": "one", "not": ["Cancel"]},
+  "draw_race": {"kind": "one", "not": ["Close", "Help"]},
+  "draw_edter": {"kind": "one", "not": ["Territory colours", "Map seed", "Shape", "Terrain"]},
+  "draw_edtile": {"kind": "one", "split": true, "not": ["Cancel"]},
+  "draw_build_rows": {"kind": "one", "not": ["Slider"]},
+  "mk_rows": {"kind": "one"},
+  "m_card_pic": {"kind": "one", "of": 1},
+  "victory_card": {"kind": "one", "of": 1},
+  "check": {"kind": "box"},
+  "check_box": {"kind": "box"},
+  "check_row": {"kind": "box"},
+  "draw_build": {"kind": "box", "only": ["All or Producable"]},
+  "draw_addunits": {"kind": "box", "only": ["All or Producable"]},
+  "volume": {"kind": "slide"},
+  "stepper": {"kind": "step", "only": ["Lower price", "Raise price", "Fewer", "More"]},
+  "draw_move": {"kind": "step", "only": ["Fewer", "More"]},
+  "ml_dd": {"kind": "menu"},
+  "draw_control": {"kinds": {"H_SSW": "box", "H_SSEG": "one", "H_SSTEP": "step", "H_SSLIDE": "slide"}}
+ },
+ "typed": ["H_GFIELD", "H_NAME", "H_MP_ADDR", "H_MP_CODE"],
+ "typed too": {"ml_field": 1, "draw_keys": 1, "draw_save": 1},
+ "menus": {
+  "Team": [["No team"], ["Team 1"], ["Team 2"], ["Team 3"], ["Team 4"]],
+  "Level": [["Hog-Tied"], ["Hindered"], ["Fair Fight"], ["Boosted"], ["Supercharged"]],
+  "Size": [["Small", "20 × 20"], ["Medium", "25 × 25"], ["Large", "35 × 35"], ["Huge", "40 × 40"]],
+  "Victory": [["Manifest Destiny"], ["Conquest"], ["Shrine Wars"]],
+  "Shrines": [["Two Shrines"], ["Three Shrines"], ["Five Shrines"]],
+  "Held for": [["Three Turns"], ["Five Turns"], ["Eight Turns"]],
+  "Racial Abilitie": [["Standard Racial"], ["All Have Best"], ["No Abilities"]]
+ }
+}

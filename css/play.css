@@ -10,3 +10,15 @@ body[data-size="portrait"] > .stage[data-size="portrait"] { display: block; }
 @keyframes flash { from { background: color-mix(in srgb, var(--cyan) 40%, transparent); } }
 .hit.flash { animation: flash var(--motion-flash) ease-out; }
 @media (prefers-reduced-motion: reduce) { .hit.flash { animation: none; } }
+/* what js/controls.js puts on a screen: a field being typed into (game_field), a list (dd_draw) */
+.stage input.typing { position: absolute; z-index: 4; box-sizing: border-box; margin: 0; padding: 0; font-family: "Rajdhani", sans-serif; background: var(--tactical-field); border: 1px solid var(--cyan); border-radius: 0; outline: 0; }
+.stage .menu { z-index: 5; box-sizing: border-box; background: color-mix(in srgb, var(--steel-0) 99%, transparent); border: 1px solid var(--edge-hi); }
+.stage .menu button { position: absolute; left: 4px; right: 4px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 0; background: none; color: var(--text); font: 400 14px/18px "Rajdhani", sans-serif; text-align: left; cursor: pointer; }
+.stage .menu button:hover, .stage .menu button:focus-visible { background: var(--steel-2); outline: 0; }
+.stage .menu button.on { background: color-mix(in srgb, var(--blue) 15%, transparent); }
+.stage .menu small { display: block; font-size: 11.5px; line-height: 14px; color: var(--text-faint); }
+.stage .menu .chip { width: 20px; height: 20px; font: 600 12px/20px "Rajdhani", sans-serif; text-align: center; }
+.stage a.hit[data-do] { cursor: pointer; }
+.stage a.hit[data-do="text"] { cursor: text; }
+.stage a.hit[data-do="slide"] { touch-action: none; }
+.stage a.hit:focus-visible { outline: 1px solid var(--cyan); }

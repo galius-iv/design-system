@@ -17,8 +17,8 @@
     "markup/"
   ],
   "scripts": {
-    "build": "node tools/build-tokens.mjs && node tools/build-docs.mjs",
-    "check": "node tools/build-tokens.mjs --check && node tools/build-docs.mjs --check",
+    "build": "node tools/build-tokens.mjs && node tools/build-pages.mjs",
+    "check": "node tools/build-tokens.mjs --check && node tools/build-pages.mjs --check",
     "start": "python3 -m http.server 8791 --bind 127.0.0.1",
     "native:check": "node tools/native.mjs check",
     "native:push": "node tools/native.mjs push",

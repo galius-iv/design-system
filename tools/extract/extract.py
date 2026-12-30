@@ -13,11 +13,20 @@ def symbols(exe, records, out):
     rows = [l.split() for l in subprocess.run(['nm', exe], capture_output=True, text=True, check=True).stdout.splitlines()]
     at = [(int(r[0], 16), re.sub(r'\..*', '', r[2])) for r in rows if len(r) == 3 and r[1] in 'tT']
     base, name = next(a for a, n in at if n == 'rec_begin'), dict(at)
-    used = {json.loads(l)[1] for f in glob.glob(os.path.join(records, '*', '*.rec')) for l in open(f) if l.startswith('["(')}
+    used = set()
+    for f in glob.glob(os.path.join(records, '*', '*.rec')):
+        for l in open(f):
+            if l.startswith('["('):
+                used.add(int(l[5:-2]))
+            elif l.startswith(('["hit', '["now')):
+                used |= {fn for fn, _ in json.loads(l)[-1]}
     used = sorted(used)
     lines = subprocess.run(['addr2line', '-e', exe], input='\n'.join(hex(base + u) for u in used),
                            capture_output=True, text=True, check=True).stdout.splitlines()
-    json.dump({str(u): [name[base + u], *re.search(r'([^/]*):(\d+)', l).groups()] for u, l in zip(used, lines)}, open(out, 'w'), indent=0)
+    out_ = {str(u): [name[base + u], *re.search(r'([^/]*):(\d+)', l).groups()] for u, l in zip(used, lines)}
+    h = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(exe))), 'platform', 'modern.h'), encoding='latin-1').read()
+    out_['kinds'] = re.findall(r'\bH_[A-Z_]+\b', re.sub(r'/\*.*?\*/', '', re.search(r'enum \{\s*(H_ITEM.*?)\};', h, re.S)[1], flags=re.S))
+    json.dump(out_, open(out, 'w'), indent=0)
 
 
 def play(a, script, out):
@@ -64,6 +73,9 @@ def main():
                 rec = os.path.join(run, f'{shot}.{size}.modern.bmp.rec')
                 if os.path.exists(rec):
                     shutil.copy(rec, os.path.join(keep, f'{shot}.{size}.rec'))
+                    for f in glob.glob(os.path.join(run, f'{shot}.{size}.modern.bmp.*.*.rec')):     # its controls' states
+                        n, state = f.split('.')[-3:-1]
+                        shutil.copy(f, os.path.join(keep, f'{shot}.{size}.{n}.{state}.rec'))
                 else:
                     missing.append(f'{script}/{shot}.{size}')
     symbols(exe, os.path.join(out, 'records'), os.path.join(out, 'symbols.json'))

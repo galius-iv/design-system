@@ -6,11 +6,13 @@ Node 18 or later, nothing to install. `npm run check` must pass.
 
 1. **A colour, a size, a duration**: edit `tokens/tokens.json`, `npm run build`. The recorded screens use the tokens, so
    a colour shows on all of them at once.
-2. **A component**: change it in `css/components.css` and its example in `markup/NAME.html`, `npm run build`. The page shows it under what the
-   game draws today.
+2. **A component**: change it in `css/components.css` and its example in `markup/NAME.html`, `npm run build`. Its page
+   (`components/NAME.html`) shows it under what the game draws today.
 3. **A new screen or component**: build it with `css/components.css`; put a new component's example into `markup/` once the game draws it.
 
-`screens/`, `components/`, `art/ui/`, `docs/` and `css/tokens.css` are generated: a change made there is lost.
+4. **The site's own pages**: their words and layout are in `tools/build-pages.mjs`, `npm run build`.
+
+`screens/`, `samples/`, `art/ui/`, `js/menus.js`, `css/tokens.css`, `components/` and the pages beside this file are generated: a change made there is lost.
 
 ## Bring it into the game
 
@@ -35,3 +37,4 @@ It ends with the comparison: under 1.5% of a page's 16 x 16 tiles may differ fro
 - Which screens: `tools/extract/list.json`, by the game's UI script and shot (`tests/ui/` there).
 - Which component is which C function: `tools/extract/components.json`.
 - Which control opens which screen: `tools/extract/routes.json`, by the control's label.
+- What a control that opens none does on the page: `tools/extract/controls.json`, by the C function that makes it.

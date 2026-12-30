@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync } fr
 import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { components } from './build-docs.mjs';
+import { components } from './build-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), dry = args.includes('--dry-run');
@@ -77,7 +77,7 @@ for (const c of components()) for (const n of c.native) {
   const [file, fn] = n.split(':');
   const f = join(game, file);
   if (!existsSync(f) || !new RegExp(`^[a-zA-Z][^;\\n]*\\b${fn}\\(`, 'm').test(readFileSync(f, 'utf8')))
-    bad.push(`components/${c.id}.html: the game has no ${n}`);
+    bad.push(`samples/${c.id}.html: the game has no ${n}`);
 }
 
 for (const t of todo) t.places = uses(t.game) - (t.nat === 'literal' ? 0 : 1);

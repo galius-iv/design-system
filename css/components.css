@@ -1,6 +1,6 @@
 /* Components to build with: ordinary HTML and CSS that comes out as the game's own drawing does.
-   Every number is one the game's C code draws with (the Tactical look), read off components/,
-   which are cut from the game itself. When the two differ, components/ is right.
+   Every number is one the game's C code draws with (the Tactical look), read off samples/,
+   which are cut from the game itself. When the two differ, samples/ is right.
    Sizes are the game's u, --u: 1px on a page. Needs tokens.css and fonts.css. */
 .ds { font: 400 calc(15 * var(--u))/1.276 var(--font); color: var(--text); font-kerning: none; text-rendering: geometricPrecision; }
 .ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
@@ -26,7 +26,7 @@
   outline: 1px solid color-mix(in srgb, var(--cyan) 18%, transparent); outline-offset: calc(1 * var(--u));
 }
 .btn:hover::after, .menu-item:hover::after, .head-btn:hover::after, .check:hover::after, .dd:hover::after, .seg > *:hover::after, .stepper > button:hover::after, .tabs > *:hover::after, .pages > *:hover::after { opacity: 1; transition-duration: var(--motion-hover-in); }
-.btn:active::after, .menu-item:active::after, .head-btn:active::after, .stepper > button:active::after { background: rgb(0 0 0 / .24); border-color: color-mix(in srgb, var(--cyan) 90%, transparent); }
+.btn:active::after, .menu-item:active::after, .head-btn:active::after, .stepper > button:active::after { background: linear-gradient(rgb(0 0 0 / .35), transparent) 0 0 / 100% calc(3 * var(--u)) no-repeat, linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .18)); border: 1.5px solid color-mix(in srgb, var(--cyan) 90%, transparent); }
 :disabled::after, .off::after { display: none; }
 
 /* m_button */
@@ -38,6 +38,12 @@
 .ds .btn.danger { --c: var(--red); --t: #ffd1cd; --f: 18%; --bar: 100%; --w: 3; }
 .ds .btn.primary:hover, .ds .btn.danger:hover { --f: 28%; }
 .ds .btn:disabled { opacity: .4; pointer-events: none; }
+/* its work under way (m_busy_bar): lit, a bar running along its foot */
+.ds .btn.busy { --f: 24%; --bar: 100%; --t: #fff; overflow: hidden; pointer-events: none; }
+.ds .btn.busy.primary { --t: #c9ffd6; --f: 28%; } .ds .btn.busy.danger { --t: #ffd1cd; --f: 28%; }
+.ds .btn.busy::before { content: ""; position: absolute; left: 0; bottom: 0; width: 35%; height: max(2px, calc(3 * var(--u))); background: color-mix(in srgb, var(--c) 90%, transparent); animation: busy 1.1s linear infinite; }
+@keyframes busy { from { transform: translateX(-100%); } to { transform: translateX(286%); } }
+@media (prefers-reduced-motion: reduce) { .ds .btn.busy::before { animation: none; left: 32%; } }
 
 /* m_item: a line of the main menu */
 .ds .menu-item { display: flex; align-items: center; width: calc(400 * var(--u)); height: calc(46.24 * var(--u)); padding-left: calc(32 * var(--u));

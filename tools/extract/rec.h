@@ -3,6 +3,13 @@
 #ifndef REC_H
 #define REC_H
 void rec_begin(SDL_Renderer *ren, const char *shot, int w, int h, float u, int layout);
+/* a control's states (rec_states) */
+enum { REC_HOVER = 1, REC_PRESS, REC_BUSY };
+extern int rec_state;
+extern HIT rec_on;
+void rec_hit(HIT *h);
+void rec_now(SDL_FRect r, int kind, int tag, int id, const char *label);
+void rec_states(SDL_Renderer *ren, const char *shot, int w, int h, const HIT *hits, int n, float *mx, float *my, void (*draw)(void *), void *u);
 void rec_unit(float u, int layout);
 void rec_end(SDL_Renderer *ren, const HIT *hits, int n);
 void rec_in(void);                      /* until rec_out: not recorded, one picture instead */

@@ -4,7 +4,10 @@
    copy of the game by patch.py; platform/modern*.c are built with -finstrument-functions,
    whose two hooks are at the end. The map and the backdrops (rec_in, rec_out) are kept as one
    picture each. Written beside the shot: SHOT.rec, one JSON array per line; the pictures, by
-   their content's hash, in $REC_ART. */
+   their content's hash, in $REC_ART.
+   After it each control's states (rec_states): the screen drawn again with the pointer on the
+   control, held down on it, and with its work under way, SHOT.N.STATE.rec, without the pictures
+   of the backdrops. */
 #include <stdio.h>
 #include "win.h"
 #include "modern.h"
@@ -19,12 +22,23 @@ static FILE *g_f;
 static int g_in;
 static SDL_Texture *g_target;           /* the shot's: drawing into another is not the screen's */
 static SDL_Renderer *g_ren;
-static struct { void *fn; int out; } g_st[256];
-static int g_n;
+static struct { void *fn; int out, call; } g_st[256];
+static int g_n, g_calls;
+
+/* the state a control is drawn in: REC_HOVER, REC_PRESS, REC_BUSY on rec_on, 0 none */
+int rec_state;
+HIT rec_on;
+static struct { SDL_FRect r; int kind, tag, id, n; void *fn[8]; int call[8]; char label[64]; } g_now[32];
+static int g_nnow;
 
 static int on(void)
 {
     return g_f && !g_in && SDL_GetRenderTarget(g_ren) == g_target;
+}
+
+static long long addr(void *fn)
+{
+    return (long long)((char *)fn - (char *)rec_begin);
 }
 
 /* the functions entered since the last thing drawn */
@@ -33,7 +47,7 @@ static void open_fns(void)
     int i;
     for (i = 0; i < g_n && i < 256; i++)
         if (!g_st[i].out) {
-            fprintf(g_f, "[\"(\",%lld]\n", (long long)((char *)g_st[i].fn - (char *)rec_begin));
+            fprintf(g_f, "[\"(\",%lld]\n", addr(g_st[i].fn));
             g_st[i].out = 1;
         }
 }
@@ -86,8 +100,13 @@ static void save(SDL_Surface *s, char *out, size_t size)
 }
 
 /* the part of a texture drawn, whole pixels; `part` its place in what is saved */
+static struct { SDL_Texture *t; SDL_FRect src; char name[32]; } g_kept[512];
+static int g_nkept;                     /* what is saved already, while one screen's states are drawn */
+
 static int take(SDL_Texture *t, const SDL_FRect *src, SDL_FRect *part, char *out, size_t size)
 {
+    static const SDL_FRect none = { 0, 0, 0, 0 };
+    int i;
     float w, h, r = 1, g = 1, b = 1, a = 1, sc = 1;
     SDL_FRect s, all;
     SDL_Rect cut;
@@ -95,6 +114,9 @@ static int take(SDL_Texture *t, const SDL_FRect *src, SDL_FRect *part, char *out
     SDL_Texture *tmp, *was = SDL_GetRenderTarget(g_ren);
     SDL_Surface *px;
 
+    for (i = 0; rec_state && i < g_nkept; i++)
+        if (g_kept[i].t == t && !SDL_memcmp(&g_kept[i].src, src ? src : &none, sizeof none))
+            break;
     SDL_GetTextureSize(t, &w, &h);
     s = src ? *src : (SDL_FRect){ 0, 0, w, h };
     cut.x = (int)SDL_max(0, SDL_floorf(s.x + 0.01f));
@@ -103,6 +125,12 @@ static int take(SDL_Texture *t, const SDL_FRect *src, SDL_FRect *part, char *out
     cut.h = (int)SDL_min(h, SDL_ceilf(s.y + s.h - 0.01f)) - cut.y;
     if (cut.w <= 0 || cut.h <= 0)
         return 0;
+    if (rec_state && i < g_nkept) {
+        SDL_strlcpy(out, g_kept[i].name, size);
+        SDL_GetTextureColorModFloat(t, &r, &g, &b);
+        SDL_GetTextureAlphaModFloat(t, &a);
+        goto known;
+    }
     if (!(tmp = SDL_CreateTexture(g_ren, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_TARGET, cut.w, cut.h)))
         return 0;
     SDL_GetTextureColorModFloat(t, &r, &g, &b);
@@ -126,6 +154,11 @@ static int take(SDL_Texture *t, const SDL_FRect *src, SDL_FRect *part, char *out
     SDL_SetTextureAlphaModFloat(t, a);
     SDL_SetTextureColorModFloat(t, r, g, b);
     SDL_DestroyTexture(tmp);
+    if (rec_state && g_nkept < (int)SDL_arraysize(g_kept)) {
+        g_kept[g_nkept].t = t, g_kept[g_nkept].src = src ? *src : none;
+        SDL_strlcpy(g_kept[g_nkept++].name, out, sizeof g_kept[0].name);
+    }
+known:
     part->x = s.x - cut.x, part->y = s.y - cut.y, part->w = s.w, part->h = s.h;
     fprintf(g_f, "[\"tex\",\"%s\",%d,%d,[%.2f,%.2f,%.2f,%.2f],[%.4g,%.4g,%.4g,%.4g]", out, cut.w, cut.h,
             part->x, part->y, part->w, part->h, r, g, b, a);
@@ -233,7 +266,7 @@ static void part(SDL_FRect at)
     char name[32] = "";
     SDL_Surface *s;
 
-    if (on() && (s = SDL_RenderReadPixels(g_ren, &b)) != 0) {
+    if (on() && !rec_state && (s = SDL_RenderReadPixels(g_ren, &b)) != 0) {
         open_fns();
         save(s, name, sizeof name);
         fprintf(g_f, "[\"tex\",\"%s\",%d,%d,[0,0,%d,%d],[1,1,1,1],[%d,%d,%d,%d],1,0,0,0]\n", name, s->w, s->h, s->w, s->h, b.x, b.y, b.w, b.h);
@@ -285,7 +318,7 @@ void rec_out(SDL_Renderer *ren)
     char name[32] = "";
     SDL_Surface *s;
 
-    if (--g_in || !on())
+    if (--g_in || !on() || rec_state)
         return;
     open_fns();
     if ((s = SDL_RenderReadPixels(ren, 0)) != 0) {
@@ -304,7 +337,7 @@ void rec_begin(SDL_Renderer *ren, const char *shot, int w, int h, float u, int l
         return;
     g_ren = ren;
     g_target = SDL_GetRenderTarget(ren);
-    g_n = g_in = 0;
+    g_n = g_in = g_calls = g_nnow = 0;
     fprintf(g_f, "[\"shot\",%d,%d,%d]\n", modern_screen(), w, h);
     (void)u, (void)layout;
 }
@@ -315,6 +348,74 @@ void rec_unit(float u, int layout)
         fprintf(g_f, "[\"unit\",%.4f,%d]\n", u, layout);
 }
 
+/* the functions a control is made in, the nearest first, with the number of the call: controls
+   of one call belong together */
+static int within(void **fn, int *call, int max)
+{
+    int i, n = 0;
+    for (i = SDL_min(g_n, 256) - 1; i >= 0 && n < max; i--, n++)
+        fn[n] = g_st[i].fn, call[n] = g_st[i].call;
+    return n;
+}
+
+void rec_hit(HIT *h)
+{
+    h->nby = g_f ? within(h->by, h->byCall, 8) : 0;
+}
+
+/* the one of several that is chosen, which the game makes no target of */
+void rec_now(SDL_FRect r, int kind, int tag, int id, const char *label)
+{
+    if (!g_f || g_nnow == (int)SDL_arraysize(g_now))
+        return;
+    g_now[g_nnow].r = r, g_now[g_nnow].kind = kind, g_now[g_nnow].tag = tag, g_now[g_nnow].id = id;
+    g_now[g_nnow].n = within(g_now[g_nnow].fn, g_now[g_nnow].call, 8);
+    SDL_strlcpy(g_now[g_nnow++].label, label, sizeof g_now[0].label);
+}
+
+static void target(const char *k, SDL_FRect r, int kind, int tag, int id, const char *label, void *const *fn, const int *call, int n)
+{
+    int i;
+    fprintf(g_f, "[\"%s\",%d,%d,%d,%.2f,%.2f,%.2f,%.2f", k, kind, tag, id, r.x, r.y, r.w, r.h);
+    str(label), fputs(",[", g_f);
+    for (i = 0; i < n; i++)
+        fprintf(g_f, "%s[%lld,%d]", i ? "," : "", addr(fn[i]), call[i]);
+    fputs("]]\n", g_f);
+}
+
+/* each control of the screen just recorded, its states: `draw` draws the screen again. Of
+   those one function makes, the first few */
+void rec_states(SDL_Renderer *ren, const char *shot, int w, int h, const HIT *hits, int n, float *mx, float *my, void (*draw)(void *), void *u)
+{
+    static HIT all[1024];
+    char path[1024];
+    int i, k, like;
+    float x = *mx, y = *my;
+
+    n = SDL_min(n, (int)SDL_arraysize(all));
+    SDL_memcpy(all, hits, (size_t)n * sizeof *all);
+    g_nkept = 0;
+    for (i = 0; i < n; i++) {
+        SDL_FRect b = all[i].r;
+        if (all[i].kind == H_MAP || !all[i].nby || b.w * b.h > (float)w * (float)h * 0.12f)
+            continue;
+        for (k = like = 0; k < i; k++)
+            like += all[k].nby > 2 && all[i].nby > 2 && all[k].by[1] == all[i].by[1] && all[k].by[2] == all[i].by[2];   /* by[0]: m_hit */
+        if (like >= 4)
+            continue;
+        rec_on = all[i];
+        *mx = b.x + b.w / 2, *my = b.y + b.h / 2;
+        for (rec_state = REC_HOVER; rec_state <= REC_BUSY; rec_state++) {
+            SDL_snprintf(path, sizeof path, "%s.%d.%d", shot, i, rec_state);
+            rec_begin(ren, path, w, h, 0, 0);
+            draw(u);
+            rec_end(ren, hits, 0);
+        }
+    }
+    rec_state = 0;
+    *mx = x, *my = y;
+}
+
 void rec_end(SDL_Renderer *ren, const HIT *hits, int n)
 {
     int i;
@@ -322,11 +423,10 @@ void rec_end(SDL_Renderer *ren, const HIT *hits, int n)
     (void)ren;
     if (!g_f)
         return;
-    for (i = 0; i < n; i++) {
-        fprintf(g_f, "[\"hit\",%d,%d,%d,%.2f,%.2f,%.2f,%.2f", hits[i].kind, hits[i].tag, hits[i].id,
-                hits[i].r.x, hits[i].r.y, hits[i].r.w, hits[i].r.h);
-        str(hits[i].label), fputs("]\n", g_f);
-    }
+    for (i = 0; i < n; i++)
+        target("hit", hits[i].r, hits[i].kind, hits[i].tag, hits[i].id, hits[i].label, hits[i].by, hits[i].byCall, hits[i].nby);
+    for (i = 0; i < g_nnow && !rec_state; i++)
+        target("now", g_now[i].r, g_now[i].kind, g_now[i].tag, g_now[i].id, g_now[i].label, g_now[i].fn, g_now[i].call, g_now[i].n);
     fclose(g_f);
     g_f = 0;
 }
@@ -346,7 +446,7 @@ void __cyg_profile_func_enter(void *fn, void *site)
     else if (SDL_GetCurrentThreadID() != g_thread)
         return;
     if (g_n < 256)
-        g_st[g_n].fn = fn, g_st[g_n].out = 0;
+        g_st[g_n].fn = fn, g_st[g_n].out = 0, g_st[g_n].call = ++g_calls;
     g_n++;
 }
 
